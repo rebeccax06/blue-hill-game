@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "collectionEnabled": true,
+  "pre": { "enabled": false, "questions": [] },
+  "post": {
+    "enabled": true,
+    "questions": [
+      {
+        "id": "enjoyment",
+        "type": "rating",
+        "label": "How much did you enjoy the game? 1 — Not at all through 10 — A lot"
+      }
+    ]
+  }
+}

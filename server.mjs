@@ -1,7 +1,12 @@
 import { relatedComments } from "./public/discussion.js";
 import { createSpeech } from "./speech.mjs";
 import http from "node:http";
-import { dialogueNarrative, endingNarrative, mitigationNarrative } from "./public/narrative.js";
+import { surveyConfig, submitSurvey, MAX_SURVEY_BYTES } from "./surveys.mjs";
+import {
+  dialogueNarrative,
+  endingNarrative,
+  mitigationNarrative,
+} from "./public/narrative.js";
 import { requestClaude, DEFAULT_MODEL } from "./claude.mjs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -150,13 +155,15 @@ function offlineEnding(p) {
 }
 export async function handler(req, res) {
   try {
+    if (req.url === "/api/surveys" && req.method === "GET")
+      return send(res, 200, await surveyConfig());
     if (req.url === "/api/status")
       return send(res, 200, {
         ai: !!key,
         model: key ? process.env.CLAUDE_MODEL || DEFAULT_MODEL : null,
       });
     if (
-      ["/api/generate", "/api/speech"].includes(req.url) &&
+      ["/api/generate", "/api/speech", "/api/surveys"].includes(req.url) &&
       req.method === "POST"
     ) {
       if (
@@ -171,11 +178,33 @@ export async function handler(req, res) {
         ].includes(req.headers.origin)
       )
         return send(res, 403, { error: "Origin not allowed." });
-      let data = "";
+      const chunks = [];
+      let bytes = 0;
+      const limit = req.url === "/api/surveys" ? MAX_SURVEY_BYTES : 100000;
       for await (const chunk of req) {
-        data += chunk;
-        if (data.length > 100000)
+        const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+        bytes += buffer.length;
+        if (bytes > limit)
           return send(res, 413, { error: "Request too large." });
+        chunks.push(buffer);
+      }
+      const data = Buffer.concat(chunks).toString("utf8");
+      if (req.url === "/api/surveys") {
+        let body;
+        try {
+          body = JSON.parse(data);
+        } catch {
+          return send(res, 400, { error: "Invalid JSON." });
+        }
+        try {
+          return send(res, 200, await submitSurvey(body));
+        } catch (error) {
+          return send(res, error.status || 503, {
+            error: error.status
+              ? error.message
+              : "Responses could not be saved. Please retry.",
+          });
+        }
       }
       if (req.url === "/api/speech") {
         let body;

@@ -21,6 +21,8 @@ export const benefitQuestions = [
   "Who might carry more of its costs?",
   "Is there anything you would do to reduce those impacts without abandoning your main decision?",
 ];
+// Legacy text retained only to strip old prompts from saved/AI narratives.
+// Active surveys are configured on the server in data/surveys.json.
 export const feedbackQuestions = [
   "After seeing Blue Hill Avenue five years later, would you make the same decision again? Why or why not?",
   "How much did you enjoy the game? 1 — Not at all through 10 — A lot",

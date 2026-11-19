@@ -1,4 +1,5 @@
-import { mountBlockPlay, blockFeatures } from "./block-play.js";
+import { collectedGame } from "./collection.js";
+import { mountBlockPlay, featuresForBlock } from "./block-play.js";
 import { relatedComments } from "./discussion.js";
 import { createVoiceControls } from "./voice.js";
 import { createSectionExplorer } from "./explorer.js";
@@ -14,7 +15,6 @@ import { portrait, street, streetDesigns } from "./art.js";
 import {
   fresh,
   benefitQuestions,
-  feedbackQuestions,
   addAmendment,
   freeze,
   validPackage,
@@ -25,6 +25,10 @@ const blocks = await fetch("/explorer/sections.json").then((r) => r.json());
 let status = await fetch("/api/status")
   .then((r) => r.json())
   .catch(() => ({ ai: false }));
+const surveys = await fetch("/api/surveys").then((r) => {
+  if (!r.ok) throw Error("Survey configuration unavailable");
+  return r.json();
+});
 const storageKey = "bha-game-v1";
 let S;
 try {
@@ -32,6 +36,32 @@ try {
   if (!S || S.version !== 1) S = fresh();
 } catch {
   S = fresh();
+}
+// Keep saved visits compatible with the former named expert characters.
+const expertAliases = {
+  "Street Safety Specialist": "Jordan Ellis",
+  "Transit Operations Specialist": "Sam Rivera",
+  "Transportation Planner": "Alex Morgan",
+  "Curb Access Specialist": "Casey Brooks",
+  "Construction Specialist": "Taylor Reed",
+  "Housing and Community Specialist": "Jamie Bennett",
+  "Rababe Saadaoui": "Jordan Ellis",
+  "Eric Morris": "Sam Rivera",
+  "Dr. Chris Zegras": "Alex Morgan",
+  "Maya Patel": "Casey Brooks",
+  "Daniel Kim": "Taylor Reed",
+  "Aisha Grant": "Jamie Bennett",
+};
+for (const expert of S.experts || []) {
+  expert.name = expertAliases[expert.name] || expert.name;
+}
+if (S.active?.type === "experts") {
+  S.active.name = expertAliases[S.active.name] || S.active.name;
+}
+if (S.surveyVersion !== surveys.version) {
+  S.surveyVersion = surveys.version;
+  S.surveyAnswers = [];
+  S.surveyPhase = null;
 }
 S.block ||= blocks.sections[11];
 let preview = S.final?.option || S.initial || "B",
@@ -53,11 +83,16 @@ const sectionExplorer = createSectionExplorer({
   initialSection: S.block?.number || 12,
   onDone: (block) => {
     if (block && !S.frozen && !S.final) {
+      if (S.block?.number !== block.number) {
+        S.featureFocus = null;
+        S.proposalDetailsOpen = false;
+      }
       S.block = block;
       save();
     }
     explorerOpen = false;
-    if (S.stage === "welcome") go("opening");
+    if (S.stage === "welcome" && !S.preSurveyDone) startSurvey("pre");
+    else if (S.stage === "welcome") go("opening");
     else render();
   },
 });
@@ -177,9 +212,9 @@ function blockContext() {
 function visual() {
   const block = S.frozen ? S.final?.block : S.block;
   if (S.frozen && ["ending", "feedback"].includes(S.stage)) {
-    return `<aside class="visual outcome-visual" aria-label="Your street five years later"><span class="eyebrow">Your street · Five years later</span><h3>${esc(block?.title || "Blue Hill Avenue")}</h3><div class="street-card">${beforeAfterStreet(S.final, view, reveal.progress)}</div><p class="micro">Illustration of your final policy approach and commitments. Exact block geometry is shown in the proposal drawing.</p>${block ? `<details><summary>Compare with the actual proposal</summary><img class="outcome-proposal" src="${esc(block.plan?.clear || block.drawing)}" alt="Actual proposal for ${esc(block.title)}"><a href="${esc(block.slide)}" target="_blank" rel="noopener">Open original slide ↗</a></details>` : ""}</aside>`;
+    return `<aside class="visual outcome-visual" aria-label="Your street five years later"><span class="eyebrow">Your street · Five years later</span><h3>${esc(block?.title || "Blue Hill Avenue")}</h3><div class="street-card">${beforeAfterStreet(S.final, view, reveal.progress)}</div><p class="micro">Illustration of your final policy approach and commitments. Exact block geometry is shown in the proposal drawing.</p>${block ? `<details class="outcome-block-comparison"><summary>Compare with your block’s 3D proposal</summary><div id="block-play-root"></div></details>` : ""}</aside>`;
   }
-  if (block?.number === 12)
+  if (block?.plan)
     return `<aside class="visual visual-block"><div id="block-play-root"></div><div class="block-policy"><span class="eyebrow">${S.frozen ? "Your final policy approach" : "Simulated policy approach"}</span><strong>${esc(C.options.find((o) => o.id === (draftFinal?.option || selected || S.final?.option || S.initial || preview))?.title)}</strong><span>${(draftFinal?.amendments || S.final?.amendments || []).length} commitments selected</span></div>${button(S.frozen || S.final ? "Inspect avenue" : "Change focus block", "choose-block", busy, "secondary")}</aside>`;
 
   const isOutcome = S.frozen && ["ending", "feedback"].includes(S.stage);
@@ -289,12 +324,17 @@ function packageSummary() {
 }
 function amendments() {
   const list = `<p class="micro">Choose zero, one, or two. All amendments are available with every base option. Shared street space limits what can be achieved together.</p><div class="amendments">${C.amendments.map((a) => `<label class="amendment"><input type="checkbox" data-amendment="${a.id}" ${draftFinal.amendments.includes(a.id) ? "checked" : ""}><span><strong>${a.id}. ${esc(a.name)}</strong><small>${esc(a.tradeoff)}</small></span></label>`).join("")}</div>`;
-  return S.block?.number === 12
+  return S.block?.plan
     ? `<p class="micro">Select a feature on your block to choose related commitments.</p><details><summary>Browse all 13 commitments</summary>${list}</details>`
     : list;
 }
+function collectionNotice() {
+  return surveys.collectionEnabled
+    ? '<p class="micro collection-notice">When you finish, your survey answers, game choices, written reflections, field notes, and text conversations with characters will be saved under a random session ID. Please avoid personal details.</p>'
+    : "";
+}
 function welcome() {
-  return `<section class="welcome"><div><span class="eyebrow orange">A youth planning simulation</span><h1>Blue Hill Avenue</h1><p class="intro-copy">Who gets the street? Step into a youth planning fellow’s shoes and help shape the future of Blue Hill Avenue.</p><div class="button-row">${button("Explore the avenue <span>↗</span>", "begin")}</div><p class="promise">15–20 minutes</p></div><div class="scene"><span class="scene-label">BLUE HILL AVENUE · BOSTON, MA</span>${street("B")}</div></section><section class="welcome-bottom"><article><span class="num">01</span><div><h3>Compare three options</h3><p>Explore three approaches to the same limited street space.</p></div></article><article><span class="num">02</span><div><h3>Talk with residents</h3><p>Ask your own questions. Hear what a redesign means for everyday life.</p></div></article><article><span class="num">03</span><div><h3>Review the outcome</h3><p>Make a recommendation. Return five years later to see its consequences.</p></div></article></section>${footer()}`;
+  return `<section class="welcome"><div><span class="eyebrow orange">A youth planning simulation</span><h1>Blue Hill Avenue</h1><p class="intro-copy">Who gets the street? Step into a youth planning fellow’s shoes and help shape the future of Blue Hill Avenue.</p><p class="ai-disclaimer"><strong>AI disclaimer</strong> This game uses AI to generate dialogue and simulated outcomes. Characters are fictional, and AI responses may contain errors. This is an educational simulation, not an official city proposal or a prediction of real events.</p>${collectionNotice()}<div class="button-row">${button("Explore the avenue <span>↗</span>", "begin")}</div><p class="promise">15–20 minutes</p></div><div class="scene"><span class="scene-label">BLUE HILL AVENUE · BOSTON, MA</span>${street("B")}</div></section><section class="welcome-bottom"><article><span class="num">01</span><div><h3>Compare three options</h3><p>Explore three approaches to the same limited street space.</p></div></article><article><span class="num">02</span><div><h3>Talk with neighbors</h3><p>Ask your own questions. Hear what a redesign means for everyday life.</p></div></article><article><span class="num">03</span><div><h3>Review the outcome</h3><p>Make a recommendation. Return five years later to see its consequences.</p></div></article></section>${footer()}`;
 }
 function sourceDiscussion(person) {
   const matches = relatedComments(discussion, person, "", 5);
@@ -310,15 +350,20 @@ function commentCards(comments) {
         .join("")
     : "<p>No matching comments.</p>";
 }
+function personStatistic(p) {
+  const stat = p.statistic;
+  if (!stat) return "";
+  return `<aside class="person-statistic" aria-label="Related statistic"><span class="eyebrow">By the numbers</span><p>${esc(stat.text)}</p><a href="${esc(stat.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(stat.sourceLabel)} ↗</a></aside>`;
+}
 function menu(type) {
   const isExpert = type === "experts",
     list = C[type],
     done = S[type];
-  return `<span class="eyebrow">${isExpert ? "Specialized information" : "The people behind the plan"}</span><h2 tabindex="-1">${isExpert ? "Consult experts" : "Choose residents to interview"}</h2><p>${isExpert ? "The people you met told you what this decision could mean for their lives. Now you can ask for specialized information. You may consult up to three experts. Experts will not tell you which option to choose." : "You have made your first choice. But a design that makes sense on a map may feel very different to someone who has to live with it. Eight people want to talk with you. You only have time to meet three. Who do you want to hear from?"}</p><p class="counter">${done.length} of 3 ${isExpert ? "optional consultations" : "resident interviews"} completed · Choose ${isExpert ? "an expert or move on" : "one person to meet next"}.</p><div class="people-grid">${list
+  return `<span class="eyebrow">${isExpert ? "Specialized information" : "The people behind the plan"}</span><h2 tabindex="-1">${isExpert ? "Consult experts" : "Choose people to interview"}</h2><p>${isExpert ? "The people you met told you what this decision could mean for their lives. Now you can ask for specialized information. You may consult up to three experts. Experts will not tell you which option to choose." : `You have made your first choice. But a design that makes sense on a map may feel very different to someone who has to live with it. ${C.people.length} people want to talk with you. You only have time to meet three. Who do you want to hear from?`}</p><p class="counter">${done.length} of 3 ${isExpert ? "optional consultations" : "interviews"} completed · Choose ${isExpert ? "an expert or move on" : "one person to meet next"}.</p><div class="people-grid">${list
     .filter((p) => !done.some((d) => d.name === p.name))
     .map(
       (p) =>
-        `<button class="person-card" data-person="${esc(p.name)}" data-type="${type}">${portrait([...C.people, ...C.experts].findIndex((x) => x.name === p.name))}<h3>${esc(p.name)}</h3><span class="role">${esc(p.role)}</span><p>${esc(p.description)}</p><small>${esc((discussion.peopleTopics[p.name] || []).join(" · "))}</small></button>`,
+        `<article class="person-card"><button class="person-choice" data-person="${esc(p.name)}" data-type="${type}">${portrait([...C.people, ...C.experts].findIndex((x) => x.name === p.name))}<h3>${esc(p.name)}</h3><span class="role">${esc(p.role)}</span><p>${esc(p.description)}</p><small>${esc((discussion.peopleTopics[p.name] || []).join(" · "))}</small></button>${personStatistic(p)}</article>`,
     )
     .join(
       "",
@@ -334,7 +379,7 @@ function interview() {
       : S.people.length === 3
         ? "Move on to experts"
         : "Meet the next person";
-  return `${!rec ? `<div class="button-row">${button(S.active.type === "experts" ? "← Choose another expert" : "← Choose another resident", "back-to-people", busy, "secondary")}</div>` : ""}<div class="person-head">${portrait(index, true)}<div><span class="eyebrow">A simulated conversation</span><h2 tabindex="-1">${esc(p.name)}</h2><span class="role">${esc(p.role)}</span></div></div>${sourceDiscussion(p.name)}<div class="dialogue"><div class="bubble quote">“${esc(p.intro)}”</div>${S.conversation.map((m) => `<div class="bubble ${m.role === "you" ? "you" : ""}"><small>${m.role === "you" ? "You" : esc(p.name)}</small><div class="${m.role === "you" ? "" : "markdown"}">${m.role === "you" ? esc(m.text) : renderMarkdown(dialogueNarrative(m.text))}</div></div>`).join("")}${busy ? '<div class="busy" role="status">Listening and composing a response…</div>' : ""}${!rec ? input(`What would you like to ask ${p.name}?`, "ask", `Ask ${p.name.split(" ")[0]} about what matters to you…`) : !rec.followup ? `<p class="micro">You may ask ${esc(p.name)} one brief follow-up, or ${S.active.type === "experts" ? "choose another expert or move on" : S.people.length === 3 ? "move on to experts" : "move on to your next person"}.</p>${input("One brief follow-up (optional)", "followup", "What would you like to clarify?")}<div class="button-row">${button(next + " →", "next-person", busy, "secondary")}</div>` : `<div class="button-row">${button(next + " →", "next-person", busy)}</div>`}</div>`;
+  return `${!rec ? `<div class="button-row">${button(S.active.type === "experts" ? "← Choose another expert" : "← Choose another person", "back-to-people", busy, "secondary")}</div>` : ""}<div class="person-head">${portrait(index, true)}<div><span class="eyebrow">A simulated conversation</span><h2 tabindex="-1">${esc(p.name)}</h2><span class="role">${esc(p.role)}</span></div></div>${personStatistic(p)}${sourceDiscussion(p.name)}<div class="dialogue"><div class="bubble quote">“${esc(p.intro)}”</div>${S.conversation.map((m) => `<div class="bubble ${m.role === "you" ? "you" : ""}"><small>${m.role === "you" ? "You" : esc(p.name)}</small><div class="${m.role === "you" ? "" : "markdown"}">${m.role === "you" ? esc(m.text) : renderMarkdown(dialogueNarrative(m.text))}</div></div>`).join("")}${busy ? '<div class="busy" role="status">Listening and composing a response…</div>' : ""}${!rec ? input(`What would you like to ask ${p.name}?`, "ask", `Ask ${p.name.split(" ")[0]} about what matters to you…`) : !rec.followup ? `<p class="micro">You may ask ${esc(p.name)} one brief follow-up, or ${S.active.type === "experts" ? "choose another expert or move on" : S.people.length === 3 ? "move on to experts" : "move on to your next person"}.</p>${input("One brief follow-up (optional)", "followup", "What would you like to clarify?")}<div class="button-row">${button(next + " →", "next-person", busy, "secondary")}</div>` : `<div class="button-row">${button(next + " →", "next-person", busy)}</div>`}</div>`;
 }
 function panel() {
   switch (S.stage) {
@@ -369,9 +414,10 @@ function panel() {
     case "mitigation":
       return `<span class="eyebrow">Before the city moves forward</span><h2 tabindex="-1">Make your commitments clear.</h2>${packageSummary()}${S.mitigationReview ? `<div class="text-block markdown">${renderMarkdown(mitigationNarrative(S.mitigationReview))}</div><p>Do you want to include any changes from your reflections? Review and confirm your whole package; nothing is added automatically.</p><div class="button-row">${button("Revise recommendation", "revise", busy, "secondary")}${button("Keep this package · see five years later →", "implement", busy)}</div>` : retryPanel("mitigation", "Review possible changes raised in your reflections before implementing.")}`;
     case "ending":
-      return `<span class="eyebrow orange">Five years later</span><h2 tabindex="-1">Your street, five years later</h2>${packageSummary()}<p class="quote">${endingTransition}</p>${S.ending ? `<div class="text-block markdown">${renderMarkdown(endingNarrative(S.ending))}</div>${input(S.reasonPending ? "What is your reason? You can also pass." : feedbackQuestions[0], "feedback", "Would you make the same choice? Tell us why, or pass.")}` : retryPanel("ending", "Returning to the avenue…")}`;
+      return `<span class="eyebrow orange">Five years later</span><h2 tabindex="-1">Your street, five years later</h2>${packageSummary()}<p class="quote">${endingTransition}</p>${S.ending ? `<div class="text-block markdown">${renderMarkdown(endingNarrative(S.ending))}</div>${button("Continue →", "post-survey", busy)}` : retryPanel("ending", "Returning to the avenue…")}`;
+    case "preSurvey":
     case "feedback":
-      return `<span class="eyebrow">A moment to look back · ${S.feedback.length + 1} of 4</span><h2 tabindex="-1">${S.feedback.length === 1 ? "How was the experience?" : S.feedback.length === 2 ? "What would you change?" : "Who else belongs here?"}</h2>${S.feedback.length === 1 ? `<p>${esc(feedbackQuestions[1])}</p><form data-submit="rating"><div class="rating">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-rating="${i + 1}" class="${rating === i + 1 ? "selected" : ""}">${i + 1}</button>`).join("")}</div><div class="button-row"><button class="primary" ${rating ? "" : "disabled"}>Record rating →</button>${button("Pass", "pass-rating", false, "secondary")}</div></form>` : input(feedbackQuestions[S.feedback.length], "feedback", "Your thoughts, “none,” or “pass”…")}`;
+      return surveyPanel();
     default:
       return "";
   }
@@ -565,8 +611,9 @@ function bind() {
       (el.onclick = () => {
         S.active = { name: el.dataset.person, type: el.dataset.type };
         S.featureFocus =
-          blockFeatures.find((f) => f.people.includes(S.active.name))?.id ||
-          S.featureFocus;
+          featuresForBlock(S.block).find((f) =>
+            f.people.includes(S.active.name),
+          )?.id || S.featureFocus;
         S.conversation = [];
         go("interview");
       }),
@@ -680,7 +727,10 @@ async function action(a) {
     explorerOpen = true;
     return render();
   }
+  if (a === "post-survey")
+    return startSurvey(S.stage === "preSurvey" ? "pre" : "post");
   if (a === "begin") {
+    if (!S.preSurveyDone) return startSurvey("pre");
     explorerOpen = true;
     return render();
   }
@@ -786,10 +836,6 @@ async function action(a) {
     return;
   }
   if (a.startsWith("generate-")) return generate(a.slice(9));
-  if (a === "pass-rating") {
-    S.feedback.push("pass");
-    return go("feedback");
-  }
   if (a === "notes") return openNotes();
   if (a === "restart") return restart();
 }
@@ -807,13 +853,8 @@ function finishPackage() {
   } else go("benefits");
 }
 async function submit(type, text) {
-  if (type === "rating") {
-    if (!rating) return;
-    S.feedback.push(String(rating));
-    rating = null;
-    go("feedback");
-    return;
-  }
+  if (type === "survey" || type === "rating")
+    return answerSurvey(type === "rating" ? rating : text);
   if (!text) return;
   if (type === "ask" || type === "followup") {
     const followup = type === "followup",
@@ -894,30 +935,81 @@ async function submit(type, text) {
     go("mitigation");
     return generate("mitigation");
   }
-  if (type === "feedback") {
-    if (
-      S.feedback.length === 0 &&
-      !S.reasonPending &&
-      !/^(pass|unsure|decline|prefer not|skip)\b/i.test(text) &&
-      !/\b(because|since|reason|due to|so that)\b/i.test(text) &&
-      text.split(/\s+/).length < 16
-    ) {
-      S.reconsiderAnswer = text;
-      S.reasonPending = true;
-      draft = "";
+}
+function surveyPanel() {
+  const phase = S.stage === "preSurvey" ? "pre" : "post";
+  S.surveyPhase = phase;
+  S.surveyAnswers ||= [];
+  const questions = surveys[phase].enabled ? surveys[phase].questions : [];
+  const q = questions[S.surveyAnswers.length];
+  if (!q)
+    return `<h2>Ready to continue</h2>${button("Save and continue →", "post-survey", busy)}`;
+  return `<span class="eyebrow">${phase === "pre" ? "Before you play" : "How was the experience?"} · ${S.surveyAnswers.length + 1} of ${questions.length}</span><h2>${esc(q.label)}</h2>${q.type === "rating" ? `<form data-submit="rating"><div class="rating">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-rating="${i + 1}" class="${rating === i + 1 ? "selected" : ""}">${i + 1}</button>`).join("")}</div><button class="primary" ${rating && !busy ? "" : "disabled"}>Continue →</button></form>` : input(q.label, "survey", "Your answer…")}${collectionNotice()}`;
+}
+async function startSurvey(phase) {
+  S.sessionId ||= crypto.randomUUID();
+  if (S.surveyPhase !== phase) {
+    S.surveyPhase = phase;
+    S.surveyAnswers = [];
+  }
+  const questions = surveys[phase].enabled ? surveys[phase].questions : [];
+  if (!surveys[phase].enabled) S.surveyAnswers = [];
+  go(phase === "pre" ? "preSurvey" : "feedback");
+  if (S.surveyAnswers.length >= questions.length) await finishSurvey(phase);
+}
+async function answerSurvey(value) {
+  if (busy || value === null || value === undefined || value === "") return;
+  const phase = S.surveyPhase;
+  const q = surveys[phase].questions[S.surveyAnswers.length];
+  if (!q) return finishSurvey(phase);
+  S.surveyAnswers.push({ id: q.id, value });
+  rating = null;
+  save();
+  if (S.surveyAnswers.length === surveys[phase].questions.length)
+    await finishSurvey(phase);
+  else render();
+}
+async function finishSurvey(phase) {
+  busy = true;
+  try {
+    const settingsResponse = await fetch("/api/surveys");
+    if (!settingsResponse.ok)
+      throw Error("Could not check response collection. Please retry.");
+    const settings = await settingsResponse.json();
+    if (settings.collectionEnabled) {
+      const response = await fetch("/api/surveys", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId: S.sessionId,
+          phase,
+          version: surveys.version,
+          answers: S.surveyAnswers,
+          game: collectedGame(S, C),
+        }),
+      });
+      if (!response.ok) {
+        if (response.status === 413)
+          throw Error(
+            "This game record is too large to submit. Download your field notes to keep a copy.",
+          );
+        throw Error("Could not save your responses. Please retry.");
+      }
+    }
+    if (phase === "pre") {
+      S.preSurveyDone = true;
+      S.stage = "welcome";
+      explorerOpen = true;
       save();
-      render();
-      const label = $(".question-label");
-      if (label) label.textContent = "What is your reason? You can also pass.";
-      return;
+    } else {
+      S.feedback = S.surveyAnswers.map((a) => a.value);
+      go("complete");
     }
-    if (S.reasonPending) {
-      text = `${S.reconsiderAnswer}\nReason: ${text}`;
-      S.reasonPending = false;
-    }
-    note(feedbackQuestions[S.feedback.length], text);
-    S.feedback.push(text);
-    return go(S.feedback.length === 4 ? "complete" : "feedback");
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    busy = false;
+    render();
   }
 }
 function openNotes() {
