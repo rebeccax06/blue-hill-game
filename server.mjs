@@ -1,3 +1,4 @@
+import { surveySaveFailure } from "./survey-errors.mjs";
 import { relatedComments } from "./public/discussion.js";
 import { createSpeech } from "./speech.mjs";
 import http from "node:http";
@@ -199,10 +200,15 @@ export async function handler(req, res) {
         try {
           return send(res, 200, await submitSurvey(body));
         } catch (error) {
-          return send(res, error.status || 503, {
-            error: error.status
-              ? error.message
-              : "Responses could not be saved. Please retry.",
+          const failure = surveySaveFailure(error);
+          if (failure.status >= 500)
+            console.error("Survey save failed", {
+              code: failure.code,
+              detailCode: failure.detailCode,
+            });
+          return send(res, failure.status, {
+            error: failure.message,
+            code: failure.code,
           });
         }
       }

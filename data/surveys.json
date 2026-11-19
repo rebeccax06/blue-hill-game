@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "collectionEnabled": true,
+  "collectionEnabled": false,
   "pre": { "enabled": false, "questions": [] },
   "post": {
     "enabled": true,

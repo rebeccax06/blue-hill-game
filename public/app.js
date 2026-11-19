@@ -972,28 +972,36 @@ async function answerSurvey(value) {
 async function finishSurvey(phase) {
   busy = true;
   try {
-    const settingsResponse = await fetch("/api/surveys");
-    if (!settingsResponse.ok)
-      throw Error("Could not check response collection. Please retry.");
-    const settings = await settingsResponse.json();
-    if (settings.collectionEnabled) {
-      const response = await fetch("/api/surveys", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sessionId: S.sessionId,
-          phase,
-          version: surveys.version,
-          answers: S.surveyAnswers,
-          game: collectedGame(S, C),
-        }),
-      });
-      if (!response.ok) {
-        if (response.status === 413)
+    // With no pre-game answers there is nothing to save. A disabled pre
+    // survey must not make database availability a prerequisite for playing.
+    // Post-game collection still saves the full record even with no questions.
+    if (phase === "post" || S.surveyAnswers.length > 0) {
+      const settingsResponse = await fetch("/api/surveys");
+      if (!settingsResponse.ok)
+        throw Error("Could not check response collection. Please retry.");
+      const settings = await settingsResponse.json();
+      if (settings.collectionEnabled) {
+        const response = await fetch("/api/surveys", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sessionId: S.sessionId,
+            phase,
+            version: surveys.version,
+            answers: S.surveyAnswers,
+            game: collectedGame(S, C),
+          }),
+        });
+        if (!response.ok) {
+          if (response.status === 413)
+            throw Error(
+              "This game record is too large to submit. Download your field notes to keep a copy.",
+            );
+          const failure = await response.json().catch(() => null);
           throw Error(
-            "This game record is too large to submit. Download your field notes to keep a copy.",
+            failure?.error || "Could not save your responses. Please retry.",
           );
-        throw Error("Could not save your responses. Please retry.");
+        }
       }
     }
     if (phase === "pre") {

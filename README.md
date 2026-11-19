@@ -109,7 +109,7 @@ Without `DATABASE_URL`, records are saved privately in `data/responses/` (gitign
 
 Stored fields: random session ID, survey version and question labels, survey answers, server timestamp, initial/final option, final amendment IDs, starting priority IDs, consulted character/expert names, and final block ID. The `game` JSON also contains `transcripts` (each character’s introduction, the player’s question, reply, and optional follow-up), pressure response/reason, reflection, benefit/cost answers, generated synthesis/review/outcome, and field notes. No separate transcript switch is needed. Collection-on notices appear before play and in the survey. Audio, API keys, source plans, and arbitrary browser state are not stored; typed or dictated text may include whatever participants enter.
 
-Submission happens at each survey phase’s completion (including skipped/disabled survey phases), not on every message. The full played record is saved with the post-game phase; abandoned games are not automatically uploaded. The browser rechecks the collection switch before uploading, and the server checks it again before storage. Setting collection off stops future research writes and does not delete previously collected data. Anonymous sessions persist on that browser until a new game is started. Submission failures retain the local record for retry.
+Pre-game answers are saved when the pre-survey is completed; an empty or disabled pre-survey skips storage so it cannot block starting the game. The post-game record is saved at completion even when post-survey questions are disabled, not on every message. The full played record is saved with the post-game phase; abandoned games are not automatically uploaded. The browser rechecks the collection switch before uploading, and the server checks it again before storage. Setting collection off stops future research writes and does not delete previously collected data. Anonymous sessions persist on that browser until a new game is started. Submission failures retain the local record for retry.
 
 The existing `game` JSONB column stores this additional data, so no new database migration is required. Records are capped at 1 MiB per submission, with bounded text/array fields; oversized records are rejected rather than silently truncated. One upsert per session/phase makes retries replace the same record, and the PostgreSQL connection pool is capped at five connections per backend process. For large studies, monitor database size, page through exports, and archive old records as needed. Capacity depends on average transcript size, query patterns, database storage, and compute; no production load benchmark has been run.
 
@@ -122,3 +122,17 @@ The existing `game` JSONB column stores this additional data, so no new database
 With a database configured, write failures never silently fall back to files; the player can retry. Pre/post answers share the anonymous `session_id`; the primary key makes retries update the existing phase record. Survey responses and game choices are stored in JSONB columns for flexible questions and SQL analysis. RLS is enabled and browser roles have no table access. Use the trusted database credentials only on the backend. Existing local response files are not migrated automatically.
 
 Official connection guidance: https://supabase.com/docs/guides/database/connecting-to-postgres
+
+
+### Troubleshooting response saves
+
+Save failures retain local answers for retry. Render logs report `Survey save failed` with safe diagnostic codes, without connection strings or player text:
+
+- `DB_AUTH`: check the database password and pooler username in `DATABASE_URL`.
+- `DB_TLS`: configure the Supabase CA certificate; keep certificate verification enabled.
+- `DB_SCHEMA`: run the table migration in the same Supabase project used by `DATABASE_URL`.
+- `DB_PERMISSION`: check that the backend database role can insert/update `game_responses`.
+- `DB_CONNECTION` / `DB_CONFIG`: check the pooler hostname, port, database name, and project availability.
+- `FILE_STORAGE`: check write access or disk space for local file storage.
+
+Validation failures are shown directly in the browser, including stale survey versions. If using a custom domain, set `PUBLIC_ORIGIN` to the game’s exact origin; Render’s normal URL is allowed via `RENDER_EXTERNAL_URL`.

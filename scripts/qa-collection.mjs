@@ -141,13 +141,21 @@ try {
     await evaluate('document.querySelector(".collection-notice").textContent'),
     /text conversations/,
   );
+  // Empty/disabled pre-surveys must not block the first step on database writes.
+  await evaluate(`const realFetch=window.fetch; window.startupResearchPosts=0; window.fetch=(url,options)=> {
+    if(url==='/api/surveys' && options?.method==='POST') {window.startupResearchPosts++;return Promise.resolve(new Response('{}',{status:503}));}
+    return realFetch(url,options);
+  };`);
+  await click('[data-action="begin"]');
+  await wait('document.querySelectorAll("[data-map-section]").length===20');
+  assert.equal(await evaluate("window.startupResearchPosts"), 0);
   const seed = async (stage = "feedback") => {
     const session = await evaluate(`(async () => {
       const {fresh} = await import('/engine.js');
       const {sections} = await (await fetch('/explorer/sections.json')).json();
       const state = {...fresh(), sessionId:crypto.randomUUID(), surveyVersion:'1', preSurveyDone:true, initial:'B',
         block:sections[14], final:{option:'C',amendments:[1],block:sections[14]}, frozen:true,
-        stage:${JSON.stringify(stage)}, surveyPhase:'post', surveyAnswers:[],
+        stage:${JSON.stringify(stage)}, surveyPhase:${JSON.stringify(stage === "preSurvey" ? "pre" : "post")}, surveyAnswers:[],
         priorities:[0,2], people:[{name:'Malik',question:'What about trees? 🌳',answer:'Shade helps.',resolved:true,followup:{question:'And access?',answer:'Access helps too.'}}],
         experts:[], reflection:'More shade',pressure:{response:'Keep transit',reason:'Reliability'}, benefits:['Riders','Drivers','Access'],
         notes:[{title:'My reflection',text:'More shade'}],ending:'A simulated outcome.'};
@@ -166,6 +174,36 @@ try {
     join(process.env.RESPONSE_DATA_DIR, `${session}-post.json`);
   const saved = async (session) =>
     JSON.parse(await readFile(fileFor(session), "utf8"));
+  // Real pre-game answers still require a successful save, with retry support.
+  config.pre = {
+    enabled: true,
+    questions: [{ id: "before", type: "text", label: "Your starting views?" }],
+  };
+  await writeFile(process.env.SURVEY_CONFIG_PATH, JSON.stringify(config));
+  const before = await seed("preSurvey");
+  await evaluate(`const realFetch=window.fetch; let failOnce=true; window.fetch=(url,options)=> {
+    if(url==='/api/surveys' && options?.method==='POST' && failOnce) {failOnce=false;return Promise.resolve(new Response('{}',{status:503}));}
+    return realFetch(url,options);
+  }; document.querySelector('#answer').value='My starting view';`);
+  await click('form[data-submit="survey"] button.primary');
+  await wait('document.querySelector("[data-action=post-survey]")');
+  assert.equal(
+    await evaluate(
+      'JSON.parse(localStorage.getItem("bha-game-v1")).surveyAnswers[0].value',
+    ),
+    "My starting view",
+  );
+  await click('[data-action="post-survey"]');
+  await wait('document.querySelectorAll("[data-map-section]").length===20');
+  const preRecord = JSON.parse(
+    await readFile(
+      join(process.env.RESPONSE_DATA_DIR, `${before}-pre.json`),
+      "utf8",
+    ),
+  );
+  assert.equal(preRecord.answers[0].value, "My starting view");
+  config.pre = { enabled: false, questions: [] };
+  await writeFile(process.env.SURVEY_CONFIG_PATH, JSON.stringify(config));
   const first = await seed();
   await evaluate(`const realFetch=window.fetch; let failOnce=true; window.testResearchRequests=[]; window.fetch=async (url,options)=> {
     if(url==='/api/surveys' && options?.method==='POST' && failOnce) {failOnce=false;return Promise.resolve(new Response('{}',{status:503}));}
@@ -228,7 +266,7 @@ try {
   assert.deepEqual((await saved(noQuestions)).answers, []);
   assert.deepEqual(errors, []);
   console.log(
-    "Collection browser QA passed: complete transcripts, intros, follow-ups and reflections; failed-write retry; live switch off blocks upload; disabled questions still save enabled game data.",
+    "Collection browser QA passed: empty pre-survey startup, real pre-answer retry, complete transcripts, intros, follow-ups and reflections; failed-write retry; live switch off blocks upload; disabled questions still save enabled game data.",
   );
 } finally {
   socket?.close();
