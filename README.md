@@ -4,7 +4,7 @@ An interactive implementation of the Bluehill Avenue game.
 
 ## Run locally
 
-Requires Node.js 22.9 or later.
+Requires Node.js 22.13 or later with built-in SQLite and FTS5.
 
 ```sh
 npm install
@@ -32,6 +32,12 @@ PORT=3000
 Restart the server. The street panel will say **Claude dialogue connected**. The key stays on the server; never put it in a browser file. The implementation uses the [Claude Messages API](https://platform.claude.com/docs/en/api/messages/create). The model is configurable with CLAUDE_MODEL. ANTHROPIC_API_KEY is also accepted.
 
 Without a key, the game runs in **offline preview mode**. Characters explicitly share prerecorded introductions rather than claiming to generate answers. Synthesis and outcomes are assembled from the source and actual recorded choices. Live API calls were not tested without a configured key.
+
+### Papers for expert interviews
+
+The original PDFs live in `UROP Papers/`. The searchable SQLite database, `data/papers.sqlite`, contains their extracted text, filename, and PDF page numbers. Each live expert question runs a full-text search and sends up to four passages to Claude. A follow-up can revisit the previous source. Each study citation opens a passage with the supporting words highlighted. Research in other cities can inform discussion, but a block-specific forecast requires local evidence.
+
+To add or replace a paper, put its text-based PDF in `UROP Papers/` and run `npm run papers:import`. The importer uses Python 3, PyMuPDF (`python3 -m pip install pymupdf`), and SQLite with FTS5. Scanned PDFs need OCR first. The game can run directly from the included database, without Python or an embeddings service. Include the updated database in your deployment. Re-imports reuse unchanged papers and preserve earlier citation links. The two Word files are meeting notes and are outside the research index.
 
 ## Text and voice
 
@@ -91,19 +97,25 @@ Progress and notes are saved in this browser's local storage. AI mode sends the 
 npm test
 ```
 
-Tests cover completion gates, unresolved follow-ups, the two-amendment cap, frozen-package snapshots, content completeness, visual variations, static/API routes, and transparent offline behavior. The section explorer was also checked in headless Chrome at desktop and mobile widths. Run `node scripts/qa-neighborhood.mjs` for all 20 full 3D models, cameras, highlighting, source comparison, and mobile checks. `node scripts/qa-game-3d.mjs` checks the in-game views for all blocks, interviews, commitments, frozen outcomes, and mobile layouts. `node scripts/qa-collection.mjs` checks transcript submission, retries, collection controls, and question-free collection using temporary local storage. `node scripts/qa-explorer.mjs` covers the longer game journey; set `CHROME_PATH` if Chrome is installed elsewhere. Screenshots are saved in your system temporary directory.
+Tests cover completion gates, unresolved follow-ups, the two-amendment cap, frozen-package snapshots, content completeness, visual variations, static/API routes, and transparent offline behavior. The section explorer was also checked in headless Chrome at desktop and mobile widths. Run `node scripts/qa-neighborhood.mjs` for all 20 full 3D models, cameras, highlighting, source comparison, and mobile checks. `node scripts/qa-game-3d.mjs` checks the in-game views for all blocks, interviews, commitments, frozen outcomes, and mobile layouts. `node scripts/qa-admin.mjs` checks admin login, live collection controls, persistence, and mobile layout. `node scripts/qa-collection.mjs` checks transcript submission, retries, collection controls, and question-free collection using temporary local storage. `node scripts/qa-explorer.mjs` covers the longer game journey; set `CHROME_PATH` if Chrome is installed elsewhere. Screenshots are saved in your system temporary directory.
 
 Source text: `data/specification.txt`. Browser content: `public/content.json`. Original Word file is not required at runtime.
 
 ## Surveys and response storage
 
-Edit **`data/surveys.json` on the server**, outside `public/`. It is read for each configuration request and submission; no frontend edit or rebuild is needed. New visits load the updated configuration. Existing open tabs should reload after changes. Increment `version` whenever questions change; stale submissions are rejected instead of being assigned to different questions.
+Use **`/admin`** on your game’s URL to turn collection on or off. Sign in, change **Save player data**, and click **Save collection setting**. Supabase stores the setting across deployments; changes take effect for future saves without editing JSON or redeploying. Turning collection off does not delete existing records.
 
-- `collectionEnabled`: the single switch for saving survey answers and the full game record, including text transcripts, follow-ups, reflections, and field notes. When false, the backend stores none of this data. Surveys and local play can still run with storage off.
+One-time setup: run `supabase/migrations/002_game_settings.sql` in Supabase’s SQL Editor and set `ADMIN_PASSWORD` (at least 12 characters) in Render’s environment, then deploy the admin-page code. The migration starts collection off. Local development on `127.0.0.1` accepts any password when `ADMIN_PASSWORD` is unset. Sessions use an eight-hour signed, HttpOnly, SameSite cookie, with secure cookies over HTTPS and rate-limited password attempts.
+
+Open **Survey questions** in `/admin`, then select **Pre-game** or **Post-game** to edit prompts, choose answer types, add or remove questions, and control whether that survey appears. **Save questions** applies both tabs together and creates a new survey version. Reload existing game tabs after edits.
+
+The post-game survey can ask players to rate how well each person they interviewed or consulted addressed each of their starting priorities. The **Post-game** tab controls these 1–10 ratings.
+
+For Supabase, run `supabase/migrations/003_survey_questions.sql` after migration 002 to enable editing. The editor starts from **`data/surveys.json`** and saves an override to Supabase or to a private `survey-questions.json` next to the local collection settings file.
+
+- `collectionEnabled`: the initial collection default until an admin setting exists. The `/admin` switch then overrides this value for survey answers and the full game record, including text transcripts, follow-ups, reflections, and field notes. Surveys and local play can still run with storage off.
 - `pre.enabled` / `post.enabled`: independently show or skip surveys before play and after the five-year outcome.
 - `questions`: ordered questions with a unique stable `id`, `label`, and `type` (`rating` for integer 1–10, or `text`). Default: no pre-game questions; only enjoyment 1–10 afterward.
-
-For example, set `pre.enabled` to `true` and its questions to `[{"id":"prior_view","type":"text","label":"What matters most to you about Blue Hill Avenue?"}]`. There are no player-facing controls for these settings. The browser receives only the survey settings necessary to render the questions; the server validates submissions against its own configuration.
 
 Without `DATABASE_URL`, records are saved privately in `data/responses/` (gitignored). Use a persistent disk and set `RESPONSE_DATA_DIR` when deploying with file storage; ephemeral hosting will lose files on redeploy. There is no public endpoint to read responses; inspect/export files on the server or use your database tools.
 
@@ -111,7 +123,7 @@ Stored fields: random session ID, survey version and question labels, survey ans
 
 Pre-game answers are saved when the pre-survey is completed; an empty or disabled pre-survey skips storage so it cannot block starting the game. The post-game record is saved at completion even when post-survey questions are disabled, not on every message. The full played record is saved with the post-game phase; abandoned games are not automatically uploaded. The browser rechecks the collection switch before uploading, and the server checks it again before storage. Setting collection off stops future research writes and does not delete previously collected data. Anonymous sessions persist on that browser until a new game is started. Submission failures retain the local record for retry.
 
-The existing `game` JSONB column stores this additional data, so no new database migration is required. Records are capped at 1 MiB per submission, with bounded text/array fields; oversized records are rejected rather than silently truncated. One upsert per session/phase makes retries replace the same record, and the PostgreSQL connection pool is capped at five connections per backend process. For large studies, monitor database size, page through exports, and archive old records as needed. Capacity depends on average transcript size, query patterns, database storage, and compute; no production load benchmark has been run.
+The existing `game` JSONB column stores transcript data. The separate `game_settings` table stores the organizer’s collection switch. Records are capped at 1 MiB per submission, with bounded text/array fields; oversized records are rejected rather than silently truncated. One upsert per session/phase makes retries replace the same record, and the PostgreSQL connection pool is capped at five connections per backend process. For large studies, monitor database size, page through exports, and archive old records as needed. Capacity depends on average transcript size, query patterns, database storage, and compute; no production load benchmark has been run.
 
 ### Supabase (recommended hosted storage)
 
@@ -120,6 +132,8 @@ The existing `game` JSONB column stores this additional data, so no new database
 3. Restart the Node server. Submit a survey and check **Table Editor → game_responses**.
 
 With a database configured, write failures never silently fall back to files; the player can retry. Pre/post answers share the anonymous `session_id`; the primary key makes retries update the existing phase record. Survey responses and game choices are stored in JSONB columns for flexible questions and SQL analysis. RLS is enabled and browser roles have no table access. Use the trusted database credentials only on the backend. Existing local response files are not migrated automatically.
+
+For local testing without `DATABASE_URL`, the admin setting is saved in private, gitignored `data/collection-settings.json` (or `COLLECTION_SETTINGS_PATH`). This file may be lost on hosted redeployments; use Supabase for persistent hosted controls. If settings cannot be read during a database outage, the game remains readable and completed answers are retained for retry rather than silently dropped.
 
 Official connection guidance: https://supabase.com/docs/guides/database/connecting-to-postgres
 

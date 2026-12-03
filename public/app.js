@@ -1,4 +1,5 @@
 import { collectedGame } from "./collection.js";
+import { questionsForSurvey } from "./survey-questions.js";
 import { mountBlockPlay, featuresForBlock } from "./block-play.js";
 import { relatedComments } from "./discussion.js";
 import { createVoiceControls } from "./voice.js";
@@ -22,41 +23,43 @@ import {
 const C = await fetch("/content.json").then((r) => r.json());
 const discussion = await fetch("/comment-index.json").then((r) => r.json());
 const blocks = await fetch("/explorer/sections.json").then((r) => r.json());
-let status = await fetch("/api/status")
-  .then((r) => r.json())
-  .catch(() => ({ ai: false }));
+let testPlay = false;
+const testPlayPreference = "bha-admin-allow-skipping";
+try {
+  testPlay = localStorage.getItem(testPlayPreference) === "on";
+} catch {
+  // Game progress already falls back to memory if storage is unavailable.
+}
+const testPlayAPI = "/api/admin/test-play";
+const testPlayReady =
+  testPlay && (await fetch(testPlayAPI).then((res) => res.ok).catch(() => false));
+if (testPlay && !testPlayReady) {
+  window.addEventListener("storage", (event) => {
+    if (event.key === testPlayPreference && event.newValue !== "on")
+      location.reload();
+  });
+  window.addEventListener("focus", async () => {
+    const ready = await fetch(testPlayAPI).then((res) => res.ok).catch(() => false);
+    if (ready) location.reload();
+  });
+}
+const status = await fetch("/api/status")
+  .then(async (r) => {
+    const data = r.ok ? await r.json() : null;
+    return { ai: typeof data?.ai === "boolean" ? data.ai : null };
+  })
+  .catch(() => ({ ai: null }));
 const surveys = await fetch("/api/surveys").then((r) => {
   if (!r.ok) throw Error("Survey configuration unavailable");
   return r.json();
 });
-const storageKey = "bha-game-v1";
+const storageKey = testPlay ? "bha-test-game-v1" : "bha-game-v1";
 let S;
 try {
   S = JSON.parse(localStorage.getItem(storageKey));
   if (!S || S.version !== 1) S = fresh();
 } catch {
   S = fresh();
-}
-// Keep saved visits compatible with the former named expert characters.
-const expertAliases = {
-  "Street Safety Specialist": "Jordan Ellis",
-  "Transit Operations Specialist": "Sam Rivera",
-  "Transportation Planner": "Alex Morgan",
-  "Curb Access Specialist": "Casey Brooks",
-  "Construction Specialist": "Taylor Reed",
-  "Housing and Community Specialist": "Jamie Bennett",
-  "Rababe Saadaoui": "Jordan Ellis",
-  "Eric Morris": "Sam Rivera",
-  "Dr. Chris Zegras": "Alex Morgan",
-  "Maya Patel": "Casey Brooks",
-  "Daniel Kim": "Taylor Reed",
-  "Aisha Grant": "Jamie Bennett",
-};
-for (const expert of S.experts || []) {
-  expert.name = expertAliases[expert.name] || expert.name;
-}
-if (S.active?.type === "experts") {
-  S.active.name = expertAliases[S.active.name] || S.active.name;
 }
 if (S.surveyVersion !== surveys.version) {
   S.surveyVersion = surveys.version;
@@ -74,7 +77,7 @@ let preview = S.final?.option || S.initial || "B",
   rating = null;
 const $ = (s) => document.querySelector(s),
   app = $("#app");
-const voiceControls = createVoiceControls({ app, toast });
+const voiceControls = testPlay ? null : createVoiceControls({ app, toast });
 const view = "perspective";
 const reveal = createStreetReveal();
 let explorerOpen = false;
@@ -151,13 +154,15 @@ function footer() {
 }
 const button = (text, action, disabled = false, cls = "primary") =>
   `<button type="button" class="${cls}" data-action="${action}" ${disabled ? "disabled" : ""}>${text}</button>`;
+const skipQuestion = (type) =>
+  testPlayReady ? button("Skip question", `test-skip-${type}`, busy, "secondary") : "";
 function input(
   label,
   action,
   placeholder = "Write in your own words…",
   extra = "",
 ) {
-  return `<form data-submit="${action}"><label class="question-label" for="answer">${esc(label)}</label><textarea id="answer" name="answer" placeholder="${esc(placeholder)}" maxlength="2000" required ${busy ? "disabled" : ""}>${esc(draft)}</textarea>${extra}<div class="button-row"><button class="primary" type="submit" ${busy ? "disabled" : ""}>${busy ? "Thinking…" : "Send response"} <span>↗</span></button></div></form>`;
+  return `<form data-submit="${action}"><label class="question-label" for="answer">${esc(label)}</label><textarea id="answer" name="answer" placeholder="${esc(placeholder)}" maxlength="2000" required ${busy ? "disabled" : ""}>${esc(draft)}</textarea>${extra}<div class="button-row"><button class="primary" type="submit" ${busy ? "disabled" : ""}>${busy ? "Thinking…" : "Send response"} <span>↗</span></button>${skipQuestion(action)}</div></form>`;
 }
 function stageNum() {
   return (
@@ -247,9 +252,9 @@ function visual() {
   const details = design.details
     .map((text) => /* HTML */ `<li>${esc(text)}</li>`)
     .join("");
-  const connectionLabel = status.ai
-    ? "Claude dialogue connected"
-    : "Offline preview · prerecorded character perspectives";
+  const connectionLabel = status.ai === null
+      ? "Dialogue status unavailable"
+      : status.ai ? "Claude dialogue connected" : "Offline preview · prerecorded character perspectives";
 
   return /* HTML */ ` <aside class="visual">
     ${blockContext()}
@@ -329,6 +334,7 @@ function amendments() {
     : list;
 }
 function collectionNotice() {
+  if (testPlay) return "";
   return surveys.collectionEnabled
     ? '<p class="micro collection-notice">When you finish, your survey answers, game choices, written reflections, field notes, and text conversations with characters will be saved under a random session ID. Please avoid personal details.</p>'
     : "";
@@ -443,7 +449,7 @@ function taskWorkspace() {
 function render() {
   disposeBlockPlay();
   disposeBlockPlay = () => {};
-  voiceControls.sync();
+  voiceControls?.sync();
   sectionExplorer.unmount();
   if (explorerOpen) {
     app.innerHTML = '<div id="section-explorer-root"></div>';
@@ -453,7 +459,11 @@ function render() {
   } else if (S.stage === "complete") {
     app.innerHTML = `${stepper()}<section class="complete"><h1>Thanks for playing<br>the game!</h1><p>Your choices and field notes are saved on this device.</p>${packageSummary()}<div class="button-row" style="justify-content:center">${button("Read my field notes", "notes", false, "secondary")}${button("Play again ↗", "restart")}</div></section>${footer()}`;
   } else app.innerHTML = `${stepper()}${taskWorkspace()}${footer()}`;
-  voiceControls.mount();
+  if (testPlay)
+    app.insertAdjacentHTML("afterbegin", testPlayReady
+      ? `<div class="collection-notice"><span class="micro">Admin test play · Excluded from study collection</span> ${button("Ask someone", "test-interview", busy, "secondary")}</div>`
+      : `<div class="micro collection-notice"><p>Test play needs an active admin session. <a href="/admin">Sign in to Admin</a> to continue testing.</p>${button("Switch to regular play", "exit-test-play", false, "secondary")}</div>`);
+  voiceControls?.mount();
   bind();
   const blockRoot = $("#block-play-root");
   if (blockRoot)
@@ -682,15 +692,18 @@ function rememberDraft() {
   if ($("#answer")) draft = $("#answer").value;
 }
 async function api(kind, extra = {}) {
+  if (testPlay && !testPlayReady) throw Error("Sign in to Admin to continue testing.");
   busy = true;
   render();
   try {
-    const res = await fetch("/api/generate", {
+    const res = await fetch(testPlay ? testPlayAPI : "/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kind, state: S, ...extra }),
     });
     const data = await res.json();
+    if (testPlay && res.status === 401)
+      throw Error("Your admin session ended. Sign in to Admin to continue testing.");
     if (!res.ok) throw Error(data.error || "Unable to complete this response.");
     return data.text;
   } finally {
@@ -716,12 +729,61 @@ async function generate(kind) {
     toast(e.message);
   }
 }
+function openTestInterview() {
+  const choices = (people) => people.map(p => `<option value="${esc(p.name)}">${esc(p.name)} · ${esc(p.role)}</option>`).join("");
+  modal(`<h2>Ask someone</h2><form id="test-interview"><label for="test-speaker">Resident or expert</label>
+    <select id="test-speaker"><optgroup label="Experts">${choices(C.experts)}</optgroup><optgroup label="Residents">${choices(C.people)}</optgroup></select>
+    <div id="test-transcript" class="dialogue" aria-live="polite"></div>
+    <label for="test-question">Your question</label><textarea id="test-question" required maxlength="2000"></textarea>
+    <button type="submit" class="primary">Ask question</button></form>`);
+  const form = $("#test-interview"), speaker = $("#test-speaker"), question = $("#test-question"), transcript = $("#test-transcript");
+  const submitButton = form.querySelector("button");
+  const history = [];
+  speaker.onchange = () => {
+    history.length = 0;
+    transcript.replaceChildren();
+    question.value = "";
+  };
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const text = question.value.trim();
+    if (!text || busy) return;
+    speaker.disabled = question.disabled = submitButton.disabled = true;
+    submitButton.textContent = "Answering…";
+    try {
+      const answer = await api("dialogue", { person: speaker.value, question: text, followup: history.length > 0, history: history.slice(-2) });
+      history.push({ role: "you", text }, { role: "speaker", text: answer });
+      transcript.insertAdjacentHTML("beforeend", `<div class="bubble you"><small>You</small><p>${esc(text)}</p></div><div class="bubble"><small>${esc(speaker.value)}</small><div class="markdown">${renderMarkdown(dialogueNarrative(answer))}</div></div>`);
+      question.value = "";
+    } catch (error) {
+      toast(error.message);
+    } finally {
+      speaker.disabled = question.disabled = submitButton.disabled = false;
+      submitButton.textContent = "Ask question";
+      render();
+      if (form.isConnected && $("#modal").open) question.focus();
+    }
+  };
+}
+
 async function action(a) {
+  if (a === "exit-test-play") {
+    localStorage.removeItem(testPlayPreference);
+    location.reload();
+    return;
+  }
   if (a === "replay-street") {
     reveal.play();
     return;
   }
   if (busy) return;
+  if (testPlayReady && a === "test-interview") return openTestInterview();
+  if (testPlayReady && a.startsWith("test-skip-")) {
+    const type = a.slice("test-skip-".length);
+    if (type === "rating") return answerSurvey(5);
+    if (type === "pressure") pressureChoice ??= 0;
+    return submit(type, "[Skipped in admin test play]", true);
+  }
   if (a === "choose-block") {
     rememberDraft();
     explorerOpen = true;
@@ -852,7 +914,7 @@ function finishPackage() {
     generate("mitigation");
   } else go("benefits");
 }
-async function submit(type, text) {
+async function submit(type, text, skipped = false) {
   if (type === "survey" || type === "rating")
     return answerSurvey(type === "rating" ? rating : text);
   if (!text) return;
@@ -864,7 +926,7 @@ async function submit(type, text) {
       person = S.active.name;
     draft = text;
     try {
-      const answer = await api("dialogue", {
+      const answer = skipped ? "Interview question skipped." : await api("dialogue", {
         person,
         question,
         followup,
@@ -936,15 +998,30 @@ async function submit(type, text) {
     return generate("mitigation");
   }
 }
+function activeSurveyQuestions(phase) {
+  return questionsForSurvey(
+    surveys,
+    phase,
+    {
+      people: (S.people || []).map(({ name }) => name),
+      experts: (S.experts || []).map(({ name }) => name),
+      priorities: S.priorities || [],
+    },
+    C.priorities,
+  );
+}
 function surveyPanel() {
   const phase = S.stage === "preSurvey" ? "pre" : "post";
   S.surveyPhase = phase;
   S.surveyAnswers ||= [];
-  const questions = surveys[phase].enabled ? surveys[phase].questions : [];
+  const questions = activeSurveyQuestions(phase);
   const q = questions[S.surveyAnswers.length];
   if (!q)
     return `<h2>Ready to continue</h2>${button("Save and continue →", "post-survey", busy)}`;
-  return `<span class="eyebrow">${phase === "pre" ? "Before you play" : "How was the experience?"} · ${S.surveyAnswers.length + 1} of ${questions.length}</span><h2>${esc(q.label)}</h2>${q.type === "rating" ? `<form data-submit="rating"><div class="rating">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-rating="${i + 1}" class="${rating === i + 1 ? "selected" : ""}">${i + 1}</button>`).join("")}</div><button class="primary" ${rating && !busy ? "" : "disabled"}>Continue →</button></form>` : input(q.label, "survey", "Your answer…")}${collectionNotice()}`;
+  const priority = q.priority
+    ? `<p><strong>Your priority:</strong> ${esc(q.priority)}</p><p class="micro">1 = Not at all · 10 = Very well</p>`
+    : "";
+  return `<span class="eyebrow">${phase === "pre" ? "Before you play" : "How was the experience?"} · ${S.surveyAnswers.length + 1} of ${questions.length}</span><h2>${esc(q.label)}</h2>${priority}${q.type === "rating" ? `<form data-submit="rating"><div class="rating">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-rating="${i + 1}" class="${rating === i + 1 ? "selected" : ""}">${i + 1}</button>`).join("")}</div><button class="primary" ${rating && !busy ? "" : "disabled"}>Continue →</button>${skipQuestion("rating")}</form>` : input(q.label, "survey", "Your answer…")}${collectionNotice()}`;
 }
 async function startSurvey(phase) {
   S.sessionId ||= crypto.randomUUID();
@@ -952,7 +1029,7 @@ async function startSurvey(phase) {
     S.surveyPhase = phase;
     S.surveyAnswers = [];
   }
-  const questions = surveys[phase].enabled ? surveys[phase].questions : [];
+  const questions = activeSurveyQuestions(phase);
   if (!surveys[phase].enabled) S.surveyAnswers = [];
   go(phase === "pre" ? "preSurvey" : "feedback");
   if (S.surveyAnswers.length >= questions.length) await finishSurvey(phase);
@@ -960,13 +1037,13 @@ async function startSurvey(phase) {
 async function answerSurvey(value) {
   if (busy || value === null || value === undefined || value === "") return;
   const phase = S.surveyPhase;
-  const q = surveys[phase].questions[S.surveyAnswers.length];
+  const questions = activeSurveyQuestions(phase);
+  const q = questions[S.surveyAnswers.length];
   if (!q) return finishSurvey(phase);
   S.surveyAnswers.push({ id: q.id, value });
   rating = null;
   save();
-  if (S.surveyAnswers.length === surveys[phase].questions.length)
-    await finishSurvey(phase);
+  if (S.surveyAnswers.length === questions.length) await finishSurvey(phase);
   else render();
 }
 async function finishSurvey(phase) {
@@ -975,11 +1052,15 @@ async function finishSurvey(phase) {
     // With no pre-game answers there is nothing to save. A disabled pre
     // survey must not make database availability a prerequisite for playing.
     // Post-game collection still saves the full record even with no questions.
-    if (phase === "post" || S.surveyAnswers.length > 0) {
+    if (!testPlay && (phase === "post" || S.surveyAnswers.length > 0)) {
       const settingsResponse = await fetch("/api/surveys");
       if (!settingsResponse.ok)
         throw Error("Could not check response collection. Please retry.");
       const settings = await settingsResponse.json();
+      if (settings.collectionAvailable === false)
+        throw Error(
+          "Could not check response collection. Your answers remain on this device; please retry.",
+        );
       if (settings.collectionEnabled) {
         const response = await fetch("/api/surveys", {
           method: "POST",
@@ -1038,9 +1119,15 @@ function openNotes() {
 }
 $("#journal").onclick = openNotes;
 $("#settings").onclick = () => {
+  const dialogueStatus = status.ai === null
+      ? "The game could not check the server’s dialogue status. Reload to check again."
+      : status.ai
+        ? "Claude dialogue is connected. Questions and game context are sent to Claude to generate responses."
+        : "The server is running in offline preview mode. Configure CLAUDE_API_KEY on the server and restart it to enable live dialogue.";
   modal(
-    `<span class="eyebrow">Game settings</span><h2>Game settings</h2><p>Your progress saves automatically in this browser. You can close the tab and come back to the current question.</p><p>${status.ai ? "Claude dialogue is connected. Questions and game context are sent to Claude to generate responses." : "You are in offline preview mode. Characters share prerecorded perspectives rather than generated answers. To enable live AI, configure CLAUDE_API_KEY in the server’s .env file and restart it."}</p><p class="micro">All characters and outcomes are simulated. No answers are submitted to Boston or the MBTA.</p><div class="button-row">${button("Start a new game", "reset", false, "secondary")}</div>`,
+    `<span class="eyebrow">Game settings</span><h2>Game settings</h2><p>Your progress saves automatically in this browser. You can close the tab and come back to the current question.</p><p>${dialogueStatus}</p><p class="micro">All characters and outcomes are simulated. No answers are submitted to Boston or the MBTA.</p><div class="button-row">${testPlay ? button("Switch to regular play", "exit-test-play") : ""}${button("Start a new game", "reset", false, "secondary")}</div>`,
   );
+  if (testPlay) $('#modal [data-action="exit-test-play"]').onclick = () => action("exit-test-play");
   $('#modal [data-action="reset"]').onclick = restart;
 };
 function restart() {

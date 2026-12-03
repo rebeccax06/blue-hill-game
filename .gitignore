@@ -3,3 +3,7 @@ node_modules/
 .DS_Store
 /info/
 /data/responses/
+
+/data/collection-settings.json
+/data/survey-questions.json
+/UROP Papers

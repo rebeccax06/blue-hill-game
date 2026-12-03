@@ -264,6 +264,36 @@ try {
   await wait('document.querySelector(".complete")');
   assert.equal((await saved(noQuestions)).game.transcripts.length, 1);
   assert.deepEqual((await saved(noQuestions)).answers, []);
+
+  config.post = { enabled: true, priorityRatings: true, questions: [] };
+  await writeFile(process.env.SURVEY_CONFIG_PATH, JSON.stringify(config));
+  const withRatings = await seed();
+  for (const priority of [
+    "Bus speed and reliability",
+    "Traffic and congestion",
+  ]) {
+    await wait(
+      `document.querySelector(".panel")?.textContent.includes(${JSON.stringify(priority)})`,
+    );
+    assert.ok(
+      await evaluate(
+        'document.querySelector(".panel h2").textContent.includes("Malik")',
+      ),
+    );
+    await vote();
+  }
+  await wait('document.querySelector(".complete")');
+  assert.deepEqual(
+    (await saved(withRatings)).answers.map(({ person, priorityId, value }) => [
+      person,
+      priorityId,
+      value,
+    ]),
+    [
+      ["Malik", 0, 8],
+      ["Malik", 2, 8],
+    ],
+  );
   assert.deepEqual(errors, []);
   console.log(
     "Collection browser QA passed: empty pre-survey startup, real pre-answer retry, complete transcripts, intros, follow-ups and reflections; failed-write retry; live switch off blocks upload; disabled questions still save enabled game data.",

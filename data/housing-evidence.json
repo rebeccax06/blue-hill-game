@@ -1,0 +1,67 @@
+[
+  {
+    "id": "orange-line-rents",
+    "author": "Brown (2016)",
+    "title": "Rubber Tires for Residents: Bus Rapid Transit and Changing Neighborhoods in Los Angeles, California",
+    "file": "Brown, 2016.pdf",
+    "page": 1,
+    "doi": "10.3141/2539-01",
+    "claim": "Between 2000 and 2013, median rents and home values rose more near Los Angeles’s Orange Line bus rapid transit stations than in neighborhoods farther away.",
+    "excerpt": "Orange Line–adjacent areas experienced greater increases in educational attainment, home values, and median rents than did areas farther from stations",
+    "limit": "This compares neighborhoods over time. It does not track which individual renters moved or predict rent changes on Blue Hill Avenue."
+  },
+  {
+    "id": "rail-eviction-filings",
+    "author": "Delmelle, Nilsson & Bryant (2021)",
+    "title": "Investigating Transit-Induced Displacement Using Eviction Data",
+    "file": "Delmelle e al., 2021.pdf",
+    "page": 2,
+    "doi": "10.1080/10511482.2020.1815071",
+    "claim": "In a study of four US cities, three showed no statistically clear change in eviction filings after rail stations opened. The spike in St. Louis coincided with the financial crisis.",
+    "excerpt": "In three of the four cities, the effect of the opening of the station on eviction rates was insignificant. Eviction rates did spike in St. Louis immediately following the opening of the line, but this time period also coincided with the financial crisis.",
+    "limit": "The study used court filings. A renter who leaves after a rent increase may never appear in those records."
+  },
+  {
+    "id": "charlotte-household-moves",
+    "author": "Schmidt & Bardaka (2026)",
+    "title": "Transit-induced household migration: A survival analysis of heterogeneous income effects near urban rail corridors",
+    "file": "Schmidt & Bardaka, 2026.pdf",
+    "page": 1,
+    "doi": "10.1016/j.tra.2026.105140",
+    "claim": "Near Charlotte’s newer Blue Line extension, the share of low-income residents fell mainly because more middle-income households moved in. Lower- and middle-income households were actually less likely to move out in the first four years of service.",
+    "excerpt": "On the newer Extension, low- and middle-income households were 6-10% less likely to move out in the first four years after the light rail began operating. However, the share of low-income residents living near stations still declined, mainly due to medium-income household in-migration.",
+    "limit": "This finding applies to the extension and its early years. The study found different patterns on the original line."
+  },
+  {
+    "id": "los-angeles-construction",
+    "author": "Ray (2017)",
+    "title": "Open for business? Effects of Los Angeles Metro Rail construction on adjacent businesses",
+    "file": "Ray, 2017.pdf",
+    "page": 1,
+    "doi": "10.5198/jtlu.2017.932",
+    "claim": "During construction of part of the Los Angeles Red Line, businesses within 400 meters of stations where crews dug up the street were less likely to survive.",
+    "excerpt": "business survival was significantly lower among businesses within 400 meters of stations, where cut and cover construction was used.",
+    "limit": "The study looked at subway excavation. It could not establish that lost revenue explained the business closures."
+  },
+  {
+    "id": "charlotte-shops",
+    "author": "Liu & Bardaka (2025)",
+    "title": "Exploring the effects of urban rail on the survival of nearby businesses",
+    "file": "Liu & Bardaka, 2025.pdf",
+    "page": 1,
+    "doi": "10.1016/j.tranpol.2025.04.011",
+    "claim": "In Charlotte, specialty retailers between one-eighth and one-quarter mile from light rail stations had a lower risk of closing five to ten years after service began.",
+    "excerpt": "Specialty retailers (NAICS code 45) located between 0.125 and 0.25 miles from a station experience a 58% reduction in closure risk five to ten years after the beginning of light rail operation.",
+    "limit": "This result concerns a particular type of store, distance, and time period. It measures closures, not sales or commercial rents."
+  },
+  {
+    "id": "housing-protections",
+    "author": "Freemark et al. (2025)",
+    "title": "Guide to Identify and Mitigate the Negative Effects of Gentrification Caused by Transportation Investment",
+    "file": "Freemark et al., 2025.pdf",
+    "page": 74,
+    "claim": "A transportation research team lists rental assistance and investment in affordable housing among the options communities can pair with a transit project.",
+    "excerpt": "Invest in subsidized affordable housing, rental assistance, and ownership support in association with transportation projects.",
+    "limit": "Table 5.1 in this interim report lists potential approaches. The authors did not compare their effectiveness or rank them."
+  }
+]

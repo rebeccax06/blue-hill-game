@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap");
+@import url("/fonts.css");
 :root {
   --paper: #f7f5ed;
   --ink: #263e35;
@@ -6,7 +6,6 @@
   --green: #234f43;
   --line: #dcded2;
   --orange: #cb6946;
-  --serif: "Libre Caslon Display", Georgia, serif;
 }
 * {
   box-sizing: border-box;
@@ -15,10 +14,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font:
-    15px/1.6 "DM Sans",
-    system-ui,
-    sans-serif;
+  font: 15px/1.6 var(--sans);
 }
 button,
 a,
@@ -85,6 +81,39 @@ header {
 .duration {
   font-size: 12px;
   color: var(--muted);
+}
+.admin-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.admin-link:hover {
+  background: #e7e9df;
+  border-color: var(--green);
+}
+@media (max-width: 480px) {
+  body > header {
+    height: auto;
+    min-height: 78px;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-block: 10px;
+  }
+  .header-right {
+    flex-wrap: wrap;
+  }
+  .admin-link {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
 }
 .quiet {
   border: 0;
@@ -2786,4 +2815,21 @@ dialog::backdrop {
   line-height: 1.6;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.research-page {
+  max-width: 48rem;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+.research-page blockquote {
+  margin: 1rem 0;
+  border-left: 3px solid var(--green);
+  padding-left: 1rem;
+}
+
+#test-interview select {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
 }

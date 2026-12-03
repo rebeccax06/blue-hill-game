@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Study settings · Blue Hill Avenue</title>
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/" id="back-to-game">← Back to Blue Hill Avenue</a><span>Study settings</span>
+    </header>
+    <span id="signout-tooltip" role="status"></span>
+    <main>
+      <p class="eyebrow">For study organizers</p>
+      <h1>Study settings</h1>
+      <p class="intro">Manage survey questions and response collection.</p>
+      <form id="login" hidden>
+        <label for="password">Admin password</label>
+        <div class="password-field">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-describedby="password-error"
+            required
+          />
+          <button
+            type="button"
+            id="password-visibility"
+            aria-controls="password"
+            aria-label="Show password"
+            title="Show password"
+          >
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z" />
+              <circle cx="12" cy="12" r="2.5" />
+              <path class="eye-slash" d="m4 4 16 16" />
+            </svg>
+          </button>
+        </div>
+        <p
+          id="password-error"
+          class="password-error error-message"
+          role="alert"
+        ></p>
+        <button type="submit">Sign in</button>
+      </form>
+      <section id="settings" hidden aria-label="Study settings">
+        <form id="controls">
+          <div class="control">
+            <div>
+              <label for="collection">Save player data</label>
+              <p>
+                Survey answers, game choices, text conversations, reflections,
+                and field notes.
+              </p>
+            </div>
+            <div class="collection-switch">
+              <input type="checkbox" id="collection" role="switch" />
+              <span id="state" aria-hidden="true"></span>
+            </div>
+          </div>
+          <button type="submit" id="save" aria-live="polite" disabled>
+            Save collection setting
+          </button>
+          <p id="collection-status" role="status"></p>
+        </form>
+        <p id="migration" class="notice" hidden>
+          One-time setup: run
+          <code>supabase/migrations/002_game_settings.sql</code> in the Supabase
+          SQL Editor, then reload this page.
+        </p>
+        <form id="survey-editor" novalidate>
+          <h2>Survey questions</h2>
+          <fieldset id="survey-fields" aria-label="Edit survey questions">
+            <div class="phase-picker" role="group" aria-label="Survey phase">
+              <button type="button" data-phase="pre" aria-pressed="true">
+                Pre-game
+              </button>
+              <button type="button" data-phase="post" aria-pressed="false">
+                Post-game
+              </button>
+            </div>
+            <label class="visibility">
+              <input id="survey-enabled" type="checkbox" role="switch" />
+              Show this survey to players
+            </label>
+            <label class="visibility" id="priority-ratings-control" hidden>
+              <input id="priority-ratings" type="checkbox" role="switch" />
+              Ask how each person addressed the player’s priorities
+            </label>
+            <div id="questions"></div>
+            <button type="button" class="quiet" id="add-question">
+              + Add question
+            </button>
+            <button type="submit" id="save-questions" aria-live="polite" disabled>
+              Save questions
+            </button>
+          </fieldset>
+          <p id="question-status" role="status"></p>
+        </form>
+        <section aria-label="Game testing">
+          <label class="visibility">
+            <input id="allow-skipping" type="checkbox" role="switch" aria-describedby="allow-skipping-help" />
+            Allow skipping questions
+          </label>
+          <p class="muted" id="allow-skipping-help">
+            Applies in this browser when you open or reload the game.
+            Jump to any resident or expert. Questions you ask use the game’s dialogue connection. Test sessions are excluded from study collection.
+          </p>
+        </section>
+        <button id="logout" class="quiet" type="button">Sign out</button>
+      </section>
+      <p id="status" role="status" aria-live="polite">Checking settings…</p>
+    </main>
+    <script src="/admin.js" type="module"></script>
+  </body>
+</html>

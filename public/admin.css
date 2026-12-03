@@ -1,0 +1,314 @@
+@import url("/fonts.css");
+
+:root {
+  font-family: var(--sans);
+  color: #24483b;
+  background: #f6f5ed;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem clamp(1rem, 5vw, 4rem);
+  border-bottom: 1px solid #d9dfd2;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+}
+header span,
+.muted {
+  color: #5c6c61;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+main {
+  max-width: 680px;
+  margin: 4rem auto;
+  padding: 0 1.25rem;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+h1 {
+  font: normal clamp(2rem, 6vw, 3rem)/1.15 var(--serif);
+  margin: 0.6rem 0;
+}
+.intro {
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+form,
+section {
+  border-radius: 16px;
+}
+#login,
+#settings {
+  padding: 1.5rem;
+  background: #fffef8;
+  border: 1px solid #d5dece;
+}
+label {
+  display: block;
+  font-weight: 600;
+}
+.password-field {
+  position: relative;
+  margin: 0.6rem 0 1rem;
+}
+#signout-tooltip {
+  position: fixed;
+  z-index: 2;
+  inset-block-end: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.55rem 0.8rem 0.55rem 2rem;
+  border-radius: 8px;
+  background: #183e30;
+  color: white;
+  box-shadow: 0 4px 14px #183e3040;
+  font-size: 0.95rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+#signout-tooltip:empty {
+  opacity: 0;
+}
+#signout-tooltip::before {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.85rem;
+  width: 0.35rem;
+  height: 0.65rem;
+  border: solid #d2f1d8;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-60%) rotate(45deg);
+  content: "";
+}
+#password {
+  width: 100%;
+  padding: 0.8rem 3.25rem 0.8rem 0.8rem;
+  border: 1px solid #a8b8a8;
+  border-radius: 7px;
+  font: inherit;
+}
+#password-visibility {
+  position: absolute;
+  inset-inline-end: 3px;
+  inset-block: 3px;
+  display: grid;
+  width: 44px;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  color: #285640;
+}
+#password-visibility .eye-slash {
+  display: none;
+}
+#password[type="text"] + #password-visibility .eye-slash {
+  display: inline;
+}
+#password-visibility:hover {
+  background: #edf0e7;
+}
+#password[aria-invalid="true"],
+.question textarea[aria-invalid="true"] {
+  border-color: #a42b26;
+}
+.error-message {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #e6b7b2;
+  border-radius: 7px;
+  color: #8e221d;
+  background: #fff0ed;
+}
+.error-message:empty,
+#collection-status:empty,
+#question-status:empty {
+  display: none;
+}
+.password-error {
+  position: relative;
+  width: fit-content;
+  margin-top: -0.5rem;
+}
+.password-error::before {
+  position: absolute;
+  top: -5px;
+  left: 1rem;
+  width: 8px;
+  height: 8px;
+  border-left: 1px solid #e6b7b2;
+  border-top: 1px solid #e6b7b2;
+  background: #fff0ed;
+  transform: rotate(45deg);
+  content: "";
+}
+button {
+  padding: 0.8rem 1.2rem;
+  background: #285640;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  font: 600 0.95rem var(--sans);
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.control {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+.control p {
+  margin: 0.5rem 0 0;
+  line-height: 1.5;
+  color: #5c6c61;
+}
+.control input {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  accent-color: #285640;
+  cursor: pointer;
+}
+.collection-switch {
+  display: grid;
+  justify-items: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+#save {
+  margin-top: 1rem;
+}
+.quiet {
+  background: transparent;
+  color: #285640;
+  border: 1px solid #ccd7c5;
+  margin-top: 0.5rem;
+}
+.notice {
+  padding: 1rem;
+  background: #f3ead2;
+  line-height: 1.6;
+}
+code {
+  overflow-wrap: anywhere;
+}
+#status {
+  line-height: 1.6;
+  min-height: 1.5rem;
+}
+#survey-editor {
+  border-top: 1px solid #d5dece;
+  border-radius: 0;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+}
+#survey-editor h2 {
+  margin: 0 0 1rem;
+  font: normal 1.75rem/1.15 var(--serif);
+}
+#survey-fields {
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+.phase-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: #edf0e7;
+  border-radius: 10px;
+}
+.phase-picker button[aria-pressed="false"] {
+  background: transparent;
+  color: #285640;
+}
+.visibility {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+.visibility input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: #285640;
+}
+.question {
+  padding: 1rem;
+  background: #f6f5ed;
+  border: 1px solid #d5dece;
+  border-radius: 10px;
+  margin: 0 0 0.75rem;
+}
+.question textarea,
+.question select {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  border: 1px solid #a8b8a8;
+  border-radius: 6px;
+  color: inherit;
+  background: #fffef8;
+  font: inherit;
+  font-weight: 400;
+}
+.question textarea {
+  width: 100%;
+  resize: vertical;
+}
+.question-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+#question-status {
+  margin: 0.5rem 0;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #c18142;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 480px) {
+  main {
+    margin: 2rem auto;
+  }
+  #login,
+  #settings {
+    padding: 1.1rem;
+  }
+  header span {
+    display: none;
+  }
+}

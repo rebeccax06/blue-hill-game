@@ -1,0 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap");
+
+:root {
+  --sans: "DM Sans", system-ui, sans-serif;
+  --serif: "Libre Caslon Display", Georgia, serif;
+}

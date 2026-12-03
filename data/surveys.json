@@ -1,9 +1,10 @@
 {
-  "version": "1",
+  "version": "2",
   "collectionEnabled": false,
   "pre": { "enabled": false, "questions": [] },
   "post": {
     "enabled": true,
+    "priorityRatings": true,
     "questions": [
       {
         "id": "enjoyment",

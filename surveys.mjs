@@ -1,15 +1,25 @@
+import {
+  collectionControl,
+  responseDatabase,
+  saveSurveyOverride,
+  surveyOverride,
+} from "./survey-settings.mjs";
+import { randomUUID } from "node:crypto";
+import { questionsForSurvey } from "./public/survey-questions.js";
+import content from "./public/content.json" with { type: "json" };
 import { readFile, mkdir, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 const configPath =
   process.env.SURVEY_CONFIG_PATH ||
   new URL("./data/surveys.json", import.meta.url);
-export async function surveyConfig() {
-  const config = JSON.parse(await readFile(configPath, "utf8"));
-  if (
-    typeof config.version !== "string" ||
-    typeof config.collectionEnabled !== "boolean"
-  )
+function validateQuestions(config) {
+  if (typeof config?.version !== "string")
     throw Error("Invalid survey configuration");
+  if (
+    config.post?.priorityRatings !== undefined &&
+    typeof config.post.priorityRatings !== "boolean"
+  )
+    throw Error("Invalid priority rating setting");
   for (const phase of ["pre", "post"]) {
     const survey = config[phase];
     if (
@@ -21,6 +31,7 @@ export async function surveyConfig() {
     const ids = new Set();
     for (const q of survey.questions) {
       if (
+        typeof q?.id !== "string" ||
         !/^[a-zA-Z0-9_-]{1,64}$/.test(q.id) ||
         ids.has(q.id) ||
         !["text", "rating"].includes(q.type) ||
@@ -31,9 +42,77 @@ export async function surveyConfig() {
       ids.add(q.id);
     }
   }
+}
+let pendingSurveySave = Promise.resolve();
+export function editSurveyQuestions(body) {
+  const save = pendingSurveySave.then(async () => {
+    try {
+      validateQuestions(body);
+    } catch (error) {
+      throw Object.assign(error, { status: 400 });
+    }
+    const previous = await surveyOverride();
+    const defaults = JSON.parse(await readFile(configPath, "utf8"));
+    const current = previous ?? defaults;
+    if (body.version !== current.version)
+      throw Object.assign(
+        Error("Questions changed. Reload Admin and try again."),
+        { status: 409 },
+      );
+    const clean = ({ enabled, questions }) => ({
+      enabled,
+      questions: questions.map(({ id, label, type }) => ({
+        id,
+        label: label.trim(),
+        type,
+      })),
+    });
+    const config = {
+      version: randomUUID(),
+      pre: clean(body.pre),
+      post: {
+        ...clean(body.post),
+        priorityRatings:
+          body.post.priorityRatings ??
+          current.post.priorityRatings ??
+          defaults.post.priorityRatings,
+      },
+    };
+    await saveSurveyOverride(config, previous?.version ?? null);
+    return config;
+  });
+  pendingSurveySave = save.catch(() => {});
+  return save;
+}
+export async function surveyConfig() {
+  const config = JSON.parse(await readFile(configPath, "utf8"));
+  if (typeof config.collectionEnabled !== "boolean")
+    throw Error("Invalid survey configuration");
+  validateQuestions(config);
+  try {
+    const questions = await surveyOverride();
+    if (questions) {
+      validateQuestions(questions);
+      const { version, pre, post } = questions;
+      Object.assign(config, {
+        version,
+        pre,
+        post: {
+          ...post,
+          priorityRatings: post.priorityRatings ?? config.post.priorityRatings,
+        },
+      });
+    }
+    const control = await collectionControl();
+    if (control.collectionEnabled !== null)
+      config.collectionEnabled = control.collectionEnabled;
+  } catch {
+    // Keep the game readable during storage outages, but never discard data
+    // by treating an unknown collection setting as an intentional opt-out.
+    config.collectionAvailable = false;
+  }
   return config;
 }
-let postgres;
 export const responseUpsert = `
   insert into public.game_responses
     (session_id, phase, survey_version, received_at, answers, game)
@@ -147,6 +226,13 @@ export async function submitSurvey(body) {
     throw Object.assign(Error(message), { status: 400 });
   };
   const config = await surveyConfig();
+  if (config.collectionAvailable === false)
+    throw Object.assign(
+      Error(
+        "Could not check response collection. Your answers remain on this device; please retry.",
+      ),
+      { status: 503 },
+    );
   if (!config.collectionEnabled) return { stored: false };
   if (Buffer.byteLength(JSON.stringify(body) || "", "utf8") > MAX_SURVEY_BYTES)
     throw Object.assign(
@@ -161,9 +247,13 @@ export async function submitSurvey(body) {
     fail("Invalid session");
   if (body.version !== config.version)
     fail("Survey changed. Reload the game before answering.");
-  const questions = config[body.phase].enabled
-    ? config[body.phase].questions
-    : [];
+  const game = validateCollectedGame(body.game);
+  const questions = questionsForSurvey(
+    config,
+    body.phase,
+    game,
+    content.priorities,
+  );
   if (!Array.isArray(body.answers) || body.answers.length !== questions.length)
     fail("Invalid answers");
   const answers = questions.map((q, i) => {
@@ -187,24 +277,10 @@ export async function submitSurvey(body) {
     version: config.version,
     receivedAt: new Date().toISOString(),
     answers,
-    game: validateCollectedGame(body.game),
+    game,
   };
   if (process.env.DATABASE_URL) {
-    if (!postgres) {
-      const { Pool } = await import("pg");
-      postgres = new Pool({
-        connectionString: process.env.DATABASE_URL,
-        max: 5,
-        connectionTimeoutMillis: 5000,
-        idleTimeoutMillis: 30000,
-        query_timeout: 10000,
-      });
-      // Prevent idle connection errors from crashing the game server.
-      postgres.on("error", () =>
-        console.error("Idle PostgreSQL connection failed"),
-      );
-    }
-    await storePostgresResponse(record, postgres);
+    await storePostgresResponse(record, await responseDatabase());
   } else {
     const directory =
       process.env.RESPONSE_DATA_DIR ||
