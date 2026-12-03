@@ -183,9 +183,8 @@ function originAllowed(req) {
 }
 export async function handler(req, res) {
   try {
-    if (await handleSurveyAdmin(req, res, originAllowed, (body) =>
-      generate(body, { offline: body?.kind !== "dialogue" }),
-    )) return;
+    if (await handleSurveyAdmin(req, res, originAllowed, (body) => generate(body)))
+      return;
     if (req.url === "/api/surveys" && req.method === "GET")
       return send(res, 200, await surveyConfig());
     if (req.url === "/api/status")

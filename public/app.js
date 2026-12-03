@@ -696,14 +696,12 @@ async function api(kind, extra = {}) {
   busy = true;
   render();
   try {
-    const res = await fetch(testPlay ? testPlayAPI : "/api/generate", {
+    const res = await fetch("/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kind, state: S, ...extra }),
     });
     const data = await res.json();
-    if (testPlay && res.status === 401)
-      throw Error("Your admin session ended. Sign in to Admin to continue testing.");
     if (!res.ok) throw Error(data.error || "Unable to complete this response.");
     return data.text;
   } finally {

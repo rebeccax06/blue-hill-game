@@ -158,8 +158,8 @@ export async function handleSurveyAdmin(req, res, originAllowed, generatePreview
         const body = await jsonBody(req, 100000);
         try {
           send(res, 200, await generatePreview(body));
-        } catch {
-          send(res, 400, { error: "Could not generate the test response." });
+        } catch (error) {
+          send(res, 502, { error: error.message });
         }
       }
       return true;
