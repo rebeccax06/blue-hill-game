@@ -2827,9 +2827,3 @@ dialog::backdrop {
   border-left: 3px solid var(--green);
   padding-left: 1rem;
 }
-
-#test-interview select {
-  width: 100%;
-  padding: 0.5rem;
-  font: inherit;
-}

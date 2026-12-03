@@ -461,7 +461,7 @@ function render() {
   } else app.innerHTML = `${stepper()}${taskWorkspace()}${footer()}`;
   if (testPlay)
     app.insertAdjacentHTML("afterbegin", testPlayReady
-      ? `<div class="collection-notice"><span class="micro">Admin test play · Excluded from study collection</span> ${button("Ask someone", "test-interview", busy, "secondary")}</div>`
+      ? `<p class="micro collection-notice">Admin test play · Excluded from study collection</p>`
       : `<div class="micro collection-notice"><p>Test play needs an active admin session. <a href="/admin">Sign in to Admin</a> to continue testing.</p>${button("Switch to regular play", "exit-test-play", false, "secondary")}</div>`);
   voiceControls?.mount();
   bind();
@@ -729,43 +729,6 @@ async function generate(kind) {
     toast(e.message);
   }
 }
-function openTestInterview() {
-  const choices = (people) => people.map(p => `<option value="${esc(p.name)}">${esc(p.name)} · ${esc(p.role)}</option>`).join("");
-  modal(`<h2>Ask someone</h2><form id="test-interview"><label for="test-speaker">Resident or expert</label>
-    <select id="test-speaker"><optgroup label="Experts">${choices(C.experts)}</optgroup><optgroup label="Residents">${choices(C.people)}</optgroup></select>
-    <div id="test-transcript" class="dialogue" aria-live="polite"></div>
-    <label for="test-question">Your question</label><textarea id="test-question" required maxlength="2000"></textarea>
-    <button type="submit" class="primary">Ask question</button></form>`);
-  const form = $("#test-interview"), speaker = $("#test-speaker"), question = $("#test-question"), transcript = $("#test-transcript");
-  const submitButton = form.querySelector("button");
-  const history = [];
-  speaker.onchange = () => {
-    history.length = 0;
-    transcript.replaceChildren();
-    question.value = "";
-  };
-  form.onsubmit = async (event) => {
-    event.preventDefault();
-    const text = question.value.trim();
-    if (!text || busy) return;
-    speaker.disabled = question.disabled = submitButton.disabled = true;
-    submitButton.textContent = "Answering…";
-    try {
-      const answer = await api("dialogue", { person: speaker.value, question: text, followup: history.length > 0, history: history.slice(-2) });
-      history.push({ role: "you", text }, { role: "speaker", text: answer });
-      transcript.insertAdjacentHTML("beforeend", `<div class="bubble you"><small>You</small><p>${esc(text)}</p></div><div class="bubble"><small>${esc(speaker.value)}</small><div class="markdown">${renderMarkdown(dialogueNarrative(answer))}</div></div>`);
-      question.value = "";
-    } catch (error) {
-      toast(error.message);
-    } finally {
-      speaker.disabled = question.disabled = submitButton.disabled = false;
-      submitButton.textContent = "Ask question";
-      render();
-      if (form.isConnected && $("#modal").open) question.focus();
-    }
-  };
-}
-
 async function action(a) {
   if (a === "exit-test-play") {
     localStorage.removeItem(testPlayPreference);
@@ -777,7 +740,6 @@ async function action(a) {
     return;
   }
   if (busy) return;
-  if (testPlayReady && a === "test-interview") return openTestInterview();
   if (testPlayReady && a.startsWith("test-skip-")) {
     const type = a.slice("test-skip-".length);
     if (type === "rating") return answerSurvey(5);

@@ -283,14 +283,6 @@ try {
   await click("#allow-skipping");
   await click("#back-to-game");
   await wait('!!document.querySelector("[data-action=begin]")');
-  await click("[data-action=test-interview]");
-  await evaluate(`document.querySelector("#test-speaker").value = "Jamie Bennett";
-    document.querySelector("#test-question").value = "Could rents go up?";
-    document.querySelector("#test-interview").requestSubmit();`);
-  await wait('!!document.querySelector("#test-transcript a")');
-  assert.match(await evaluate('document.querySelector("#test-transcript a").getAttribute("href")'), /^\/research\//);
-  await evaluate('document.querySelector("#modal").close()');
-
   await click("[data-action=begin]");
   await wait('!!document.querySelector("[data-action=test-skip-survey]")');
   await click("[data-action=test-skip-survey]");
