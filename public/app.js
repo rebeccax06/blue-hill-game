@@ -5,6 +5,7 @@ import { relatedComments } from "./discussion.js";
 import { createVoiceControls } from "./voice.js";
 import { createSectionExplorer } from "./explorer.js";
 import {
+  briefReply,
   dialogueNarrative,
   endingNarrative,
   endingTransition,
@@ -375,6 +376,14 @@ function menu(type) {
       "",
     )}</div>${isExpert ? `<div class="button-row">${button(done.length ? "Move on to public pressure →" : "No experts — move on →", "stop-experts", busy, "secondary")}</div>` : ""}`;
 }
+function dialogueBubbles(messages, name) {
+  return messages
+    .map(
+      (m) =>
+        `<div class="bubble ${m.role === "you" ? "you" : ""}"><small>${m.role === "you" ? "You" : esc(name)}</small><div class="${m.role === "you" ? "" : "markdown"}">${m.role === "you" ? esc(m.text) : renderMarkdown(dialogueNarrative(m.text))}</div></div>`,
+    )
+    .join("");
+}
 function interview() {
   const p = [...C.people, ...C.experts].find((x) => x.name === S.active.name),
     index = [...C.people, ...C.experts].indexOf(p);
@@ -385,7 +394,11 @@ function interview() {
       : S.people.length === 3
         ? "Move on to experts"
         : "Meet the next person";
-  return `${!rec ? `<div class="button-row">${button(S.active.type === "experts" ? "← Choose another expert" : "← Choose another person", "back-to-people", busy, "secondary")}</div>` : ""}<div class="person-head">${portrait(index, true)}<div><span class="eyebrow">A simulated conversation</span><h2 tabindex="-1">${esc(p.name)}</h2><span class="role">${esc(p.role)}</span></div></div>${personStatistic(p)}${sourceDiscussion(p.name)}<div class="dialogue"><div class="bubble quote">“${esc(p.intro)}”</div>${S.conversation.map((m) => `<div class="bubble ${m.role === "you" ? "you" : ""}"><small>${m.role === "you" ? "You" : esc(p.name)}</small><div class="${m.role === "you" ? "" : "markdown"}">${m.role === "you" ? esc(m.text) : renderMarkdown(dialogueNarrative(m.text))}</div></div>`).join("")}${busy ? '<div class="busy" role="status">Listening and composing a response…</div>' : ""}${!rec ? input(`What would you like to ask ${p.name}?`, "ask", `Ask ${p.name.split(" ")[0]} about what matters to you…`) : !rec.followup ? `<p class="micro">You may ask ${esc(p.name)} one brief follow-up, or ${S.active.type === "experts" ? "choose another expert or move on" : S.people.length === 3 ? "move on to experts" : "move on to your next person"}.</p>${input("One brief follow-up (optional)", "followup", "What would you like to clarify?")}<div class="button-row">${button(next + " →", "next-person", busy, "secondary")}</div>` : `<div class="button-row">${button(next + " →", "next-person", busy)}</div>`}</div>`;
+  const earlier = rec
+    ? `<div class="convo-summary"><p class="micro">So far</p><p><strong>You:</strong> ${esc(briefReply(rec.question))}</p><p><strong>${esc(p.name)}:</strong> ${esc(briefReply(rec.answer))}</p></div>`
+    : "";
+  const shown = rec ? S.conversation.slice(2) : S.conversation;
+  return `${!rec ? `<div class="button-row">${button(S.active.type === "experts" ? "← Choose another expert" : "← Choose another person", "back-to-people", busy, "secondary")}</div>` : ""}<div class="person-head">${portrait(index, true)}<div><span class="eyebrow">A simulated conversation</span><h2 tabindex="-1">${esc(p.name)}</h2><span class="role">${esc(p.role)}</span></div></div>${personStatistic(p)}${sourceDiscussion(p.name)}<div class="dialogue"><div class="bubble quote">“${esc(p.intro)}”</div>${earlier}${dialogueBubbles(shown, p.name)}${busy ? '<div class="busy" role="status">Listening and composing a response…</div>' : ""}${!rec ? input(`What would you like to ask ${p.name}?`, "ask", `Ask ${p.name.split(" ")[0]} about what matters to you…`) : !rec.followup ? `<p class="micro">You may ask ${esc(p.name)} one brief follow-up, or ${S.active.type === "experts" ? "choose another expert or move on" : S.people.length === 3 ? "move on to experts" : "move on to your next person"}.</p>${input("Your follow-up", "followup", "What would you like to clarify?")}<div class="button-row">${button(next + " →", "next-person", busy, "secondary")}</div>` : `<div class="button-row">${button(next + " →", "next-person", busy)}</div>`}</div>`;
 }
 function panel() {
   switch (S.stage) {

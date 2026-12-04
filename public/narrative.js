@@ -28,6 +28,25 @@ export function endingNarrative(value) {
     .trim();
 }
 
+// The follow-up screen keeps one short reminder of the exchange already shown.
+export function briefReply(value) {
+  const plain = String(value ?? "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/[*_`>#]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (plain.length <= 180) return plain;
+  const window = plain.slice(0, 180);
+  const end = Math.max(
+    window.lastIndexOf(". "),
+    window.lastIndexOf("! "),
+    window.lastIndexOf("? "),
+  );
+  if (end >= 60) return window.slice(0, end + 1);
+  return `${window.trimEnd()}…`;
+}
+
 // Follow-up invitations belong to the form, never to a character's reply.
 export function dialogueNarrative(value) {
   return String(value ?? "")

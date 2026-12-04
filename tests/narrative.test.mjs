@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  briefReply,
   dialogueNarrative,
   endingNarrative,
   endingTransition,
@@ -49,6 +50,19 @@ test("construction transition appears once, including in saved endings with both
     assert.equal(screen.split(endingTransition).length - 1, 1);
     assert.equal(screen.split(prompt).length - 1, 1);
   }
+});
+
+test("follow-up summary keeps one short reminder of the earlier reply", () => {
+  assert.equal(briefReply("Short stops still matter."), "Short stops still matter.");
+  assert.equal(
+    briefReply(
+      "Rents rose faster nearby [Brown, PDF p. 9](/research/abc?start=1&end=4). Evictions did not.",
+    ),
+    "Rents rose faster nearby Brown, PDF p. 9. Evictions did not.",
+  );
+  const long = "Reliability improved for riders. ".repeat(20);
+  assert.ok(briefReply(long).length <= 181);
+  assert.match(briefReply(long), /Reliability improved for riders\./);
 });
 
 test("character replies omit UI-owned follow-up offers, including saved replies", () => {

@@ -548,6 +548,19 @@ p {
   border-top: 1px solid var(--line);
   padding-top: 20px;
 }
+.convo-summary {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: #f4f1ea;
+  border-left: 3px solid var(--line);
+}
+.convo-summary p {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+.convo-summary p:last-child {
+  margin-bottom: 0;
+}
 .bubble {
   font-size: 13px;
   padding: 17px 19px;
