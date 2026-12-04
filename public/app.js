@@ -394,11 +394,7 @@ function interview() {
       : S.people.length === 3
         ? "Move on to experts"
         : "Meet the next person";
-  const earlier = rec
-    ? `<div class="convo-summary"><p class="micro">So far</p><p><strong>You:</strong> ${esc(briefReply(rec.question))}</p><p><strong>${esc(p.name)}:</strong> ${esc(briefReply(rec.answer))}</p></div>`
-    : "";
-  const shown = rec ? S.conversation.slice(2) : S.conversation;
-  return `${!rec ? `<div class="button-row">${button(S.active.type === "experts" ? "← Choose another expert" : "← Choose another person", "back-to-people", busy, "secondary")}</div>` : ""}<div class="person-head">${portrait(index, true)}<div><span class="eyebrow">A simulated conversation</span><h2 tabindex="-1">${esc(p.name)}</h2><span class="role">${esc(p.role)}</span></div></div>${personStatistic(p)}${sourceDiscussion(p.name)}<div class="dialogue"><div class="bubble quote">“${esc(p.intro)}”</div>${earlier}${dialogueBubbles(shown, p.name)}${busy ? '<div class="busy" role="status">Listening and composing a response…</div>' : ""}${!rec ? input(`What would you like to ask ${p.name}?`, "ask", `Ask ${p.name.split(" ")[0]} about what matters to you…`) : !rec.followup ? `<p class="micro">You may ask ${esc(p.name)} one brief follow-up, or ${S.active.type === "experts" ? "choose another expert or move on" : S.people.length === 3 ? "move on to experts" : "move on to your next person"}.</p>${input("Your follow-up", "followup", "What would you like to clarify?")}<div class="button-row">${button(next + " →", "next-person", busy, "secondary")}</div>` : `<div class="button-row">${button(next + " →", "next-person", busy)}</div>`}</div>`;
+  return `${!rec ? `<div class="button-row">${button(S.active.type === "experts" ? "← Choose another expert" : "← Choose another person", "back-to-people", busy, "secondary")}</div>` : ""}<div class="person-head">${portrait(index, true)}<div><span class="eyebrow">A simulated conversation</span><h2 tabindex="-1">${esc(p.name)}</h2><span class="role">${esc(p.role)}</span></div></div>${personStatistic(p)}${sourceDiscussion(p.name)}<div class="dialogue"><div class="bubble quote">“${esc(p.intro)}”</div>${dialogueBubbles(S.conversation, p.name)}${busy ? '<div class="busy" role="status">Listening and composing a response…</div>' : ""}${!rec ? input(`What would you like to ask ${p.name}?`, "ask", `Ask ${p.name.split(" ")[0]} about what matters to you…`) : !rec.followup ? `<p class="micro">You may ask ${esc(p.name)} one brief follow-up, or ${S.active.type === "experts" ? "choose another expert or move on" : S.people.length === 3 ? "move on to experts" : "move on to your next person"}.</p>${input("One brief follow-up (optional)", "followup", "What would you like to clarify?")}<div class="button-row">${button(next + " →", "next-person", busy, "secondary")}</div>` : `<div class="button-row">${button(next + " →", "next-person", busy)}</div>`}</div>`;
 }
 function panel() {
   switch (S.stage) {
@@ -983,6 +979,14 @@ function activeSurveyQuestions(phase) {
     C.priorities,
   );
 }
+function conversationReminder(name) {
+  const record = [...S.people, ...S.experts].find((p) => p.name === name);
+  if (!record) return "";
+  const follow = record.followup
+    ? `<p><strong>Follow-up:</strong> ${esc(briefReply(record.followup.question))} — ${esc(briefReply(record.followup.answer))}</p>`
+    : "";
+  return `<div class="convo-summary"><p class="micro">Your conversation</p><p><strong>You:</strong> ${esc(briefReply(record.question))}</p><p><strong>${esc(name)}:</strong> ${esc(briefReply(record.answer))}</p>${follow}</div>`;
+}
 function surveyPanel() {
   const phase = S.stage === "preSurvey" ? "pre" : "post";
   S.surveyPhase = phase;
@@ -994,7 +998,15 @@ function surveyPanel() {
   const priority = q.priority
     ? `<p><strong>Your priority:</strong> ${esc(q.priority)}</p><p class="micro">1 = Not at all · 10 = Very well</p>`
     : "";
-  return `<span class="eyebrow">${phase === "pre" ? "Before you play" : "How was the experience?"} · ${S.surveyAnswers.length + 1} of ${questions.length}</span><h2>${esc(q.label)}</h2>${priority}${q.type === "rating" ? `<form data-submit="rating"><div class="rating">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-rating="${i + 1}" class="${rating === i + 1 ? "selected" : ""}">${i + 1}</button>`).join("")}</div><button class="primary" ${rating && !busy ? "" : "disabled"}>Continue →</button>${skipQuestion("rating")}</form>` : input(q.label, "survey", "Your answer…")}${collectionNotice()}`;
+  const summary =
+    phase === "post" &&
+    q.person &&
+    !questions
+      .slice(0, S.surveyAnswers.length)
+      .some((item) => item.person === q.person)
+      ? conversationReminder(q.person)
+      : "";
+  return `<span class="eyebrow">${phase === "pre" ? "Before you play" : "How was the experience?"} · ${S.surveyAnswers.length + 1} of ${questions.length}</span><h2>${esc(q.label)}</h2>${priority}${summary}${q.type === "rating" ? `<form data-submit="rating"><div class="rating">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-rating="${i + 1}" class="${rating === i + 1 ? "selected" : ""}">${i + 1}</button>`).join("")}</div><button class="primary" ${rating && !busy ? "" : "disabled"}>Continue →</button>${skipQuestion("rating")}</form>` : input(q.label, "survey", "Your answer…")}${collectionNotice()}`;
 }
 async function startSurvey(phase) {
   S.sessionId ||= crypto.randomUUID();

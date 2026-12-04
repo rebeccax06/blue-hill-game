@@ -28,7 +28,7 @@ export function endingNarrative(value) {
     .trim();
 }
 
-// The follow-up screen keeps one short reminder of the exchange already shown.
+// The end-of-game survey keeps one short reminder of each conversation.
 export function briefReply(value) {
   const plain = String(value ?? "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
