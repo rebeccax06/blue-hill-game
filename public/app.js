@@ -443,20 +443,48 @@ function welcome() {
 function sourceDiscussion(person) {
   const matches = relatedComments(discussion, person, "", 5);
   return `<details class="source-discussion">
-      <summary>Community discussion behind this perspective (${matches.length} related comments)</summary>
-      <p class="micro">${escapeHtml(discussion.method)}</p>
+      <summary>What real people have said (${matches.length} comments)</summary>
+      <p class="micro">Comments from Reddit and two public meetings. They are opinions, not facts, and the characters are fictional.</p>
+      <details class="comment-method"><summary>About these sources</summary><p class="micro">${escapeHtml(discussion.method)}</p></details>
       <label>Search all comments <input type="search" data-comment-search="${escapeHtml(person)}" placeholder="Try rent, bus, parking…"></label>
       <div data-comment-results>${commentCards(matches)}
       </div>
     </details>`;
 }
+function commentText(text) {
+  if (text.length <= 280) return `<p>${escapeHtml(text)}</p>`;
+  const excerpt = text.slice(0, 240).replace(/\s+\S*$/, "");
+  return `<details class="comment-text"><summary><span class="comment-excerpt">${escapeHtml(excerpt)}… </span><span class="comment-more"></span></summary><p>${escapeHtml(text)}</p></details>`;
+}
 function commentCards(comments) {
+  const date = (iso) =>
+    iso
+      ? new Date(`${iso}T12:00`).toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })
+      : "";
   return comments.length
     ? comments
-        .map(
-          (c) =>
-            `<article class="source-comment"><small>${c.kind === "meeting" ? `${escapeHtml(c.thread)} · public Q&amp;A notes, paragraph ${c.row}` : `Workbook row ${c.row} · ID ${escapeHtml(c.sourceId)} · ${escapeHtml(c.thread)}${c.replyTo ? ` · reply to ${escapeHtml(c.replyTo)}` : ""}`}</small><p>${escapeHtml(c.text)}</p><small>${escapeHtml(c.author)} · ${escapeHtml(c.date)} · Suggested topics: ${escapeHtml(c.topics.join(", "))}</small></article>`,
-        )
+        .map((c) => {
+          const meeting = c.kind === "meeting";
+          const badge = meeting ? c.thread.split(" at ")[0] : "Reddit";
+          const detail = meeting
+            ? `${c.thread} · ${c.author} · paragraph ${c.row}`
+            : `${c.author} on “${c.thread}” · row ${c.row}`;
+          const topics = c.topics
+            .slice(0, 4)
+            .map((t) => `<span>${escapeHtml(t)}</span>`);
+          if (c.topics.length > 4)
+            topics.push(`<span>+${c.topics.length - 4} more</span>`);
+          return `<article class="source-comment">
+            <p class="comment-head"><span class="comment-badge${meeting ? " meeting" : ""}">${escapeHtml(badge)}</span> ${escapeHtml(date(c.date))}</p>
+            ${commentText(c.text)}
+            <p class="comment-topics" title="${escapeHtml(c.topics.join(", "))}">${topics.join("")}</p>
+            <small>${escapeHtml(detail)}</small>
+          </article>`;
+        })
         .join("")
     : "<p>No matching comments.</p>";
 }

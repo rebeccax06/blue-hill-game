@@ -2477,6 +2477,69 @@ dialog::backdrop {
 .source-comment small {
   color: #52645b;
 }
+.source-comment p {
+  margin: 0.4rem 0;
+  overflow-wrap: anywhere;
+}
+.comment-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.comment-badge {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #e8eee9;
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.comment-badge.meeting {
+  background: #f6e3d9;
+  color: #8a3f22;
+}
+.comment-text > summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+}
+.comment-text > summary::-webkit-details-marker {
+  display: none;
+}
+.comment-more::after {
+  content: "Read more";
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.comment-text[open] .comment-excerpt {
+  display: none;
+}
+.comment-text[open] .comment-more::after {
+  content: "Show less";
+}
+.comment-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.comment-topics span {
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.comment-method {
+  margin: 0.25rem 0 1rem;
+}
+.comment-method > summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--green);
+}
 [data-playback] {
   display: flex;
   flex-wrap: wrap;
