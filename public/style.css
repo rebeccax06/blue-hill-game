@@ -527,7 +527,17 @@ p {
   margin-bottom: 20px;
 }
 .back-row {
-  margin: 0 0 24px;
+  justify-content: flex-start;
+  margin: 0 0 20px;
+}
+.back-row .secondary {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin: 0;
+  line-height: 1;
 }
 .portrait {
   width: 60px;

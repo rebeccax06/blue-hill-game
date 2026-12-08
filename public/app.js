@@ -596,7 +596,11 @@ function interview() {
       : game.people.length === 3
         ? "Move on to experts"
         : "Meet the next person";
-  return `${!rec ? `<div class="button-row back-row">${button(game.active.type === "experts" ? "← Choose another expert" : "← Choose another person", "back-to-people", busy, "secondary")}</div>` : ""}<div class="person-head">${portrait(index, true)}
+  const backLabel =
+    game.active.type === "experts"
+      ? "Choose another expert"
+      : "Choose another person";
+  return `${!rec ? `<div class="button-row back-row"><button type="button" class="secondary" data-action="back-to-people" ${busy ? "disabled" : ""}><span aria-hidden="true">←</span>${escapeHtml(backLabel)}</button></div>` : ""}<div class="person-head">${portrait(index, true)}
       <div>
         <span class="eyebrow">A simulated conversation</span>
         <h2 tabindex="-1">${escapeHtml(p.name)}</h2>
