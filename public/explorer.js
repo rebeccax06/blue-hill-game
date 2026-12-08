@@ -150,7 +150,7 @@ function sectionDetail(section, views, active, selectedIndex, sectionCount) {
             <h3 id="interactive-plan-title">Picture this stretch of the avenue</h3>
           </div>
           <div class="interactive-plan"></div>
-          <p class="plan-source-note">Full 3D neighborhood model: proposal markings follow this drawing, with actual Boston GIS building footprints and available 2010 heights aligned at named intersections. Facades, trees, vehicles, and missing building heights are illustrative. Clear plan and aerial context preserve the original design geometry.</p>
+          <p class="plan-source-note">Trees and vehicles are illustrative. Clear plan and aerial views show the original drawing.</p>
         </section>
         <section class="source-plan-card" aria-label="Original project drawing">
           <div class="compare-card-heading">

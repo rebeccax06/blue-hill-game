@@ -6,7 +6,8 @@ Sources:
     public Q&A, with long paragraphs split at each new speaker. The officials'
     presentations go to the experts' research index instead (index-papers.py).
 
-Topic tags are keyword suggestions, not verified coding. Standard library only.
+Keyword patterns are only a fallback. Reviewed topics in
+data/comment-topic-review.json replace them. Standard library only.
 """
 
 import datetime
@@ -20,13 +21,15 @@ from meeting_notes import INFO, MEETINGS, qa_paragraphs
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "public/comment-index.json"
+REVIEW = ROOT / "data/comment-topic-review.json"
 
 WORKBOOK = "Reddit comments BHA.xlsx"
 NEW_SPEAKER = re.compile(r"\s+(?=(?:Next Qs?|Next|Q|Comment/not question):\s)")
 
 TOPIC_PATTERNS = {
     "Bus": r"\bbus(?:es)?\b|\b28\b|\btransit\b",
-    "Rail": r"\brail\b|subway|trolley|\btrain",
+    # OL and OLX are the Orange Line and a proposed Orange Line extension.
+    "Rail": r"\brail\b|subway|trolley|\btrain|\borange[-\s]+lines?\b|\bOLX\b|\bOL\b",
     "Reliability": r"reliab|late|delay|slow|commut|wait|frequen",
     "Parking": r"park|loading|deliver|curb",
     "Traffic": r"traffic|congest|driv|\bcars?\b",
@@ -78,6 +81,39 @@ def topics_for(text):
         for topic, pattern in TOPIC_PATTERNS.items()
         if re.search(pattern, text, re.I)
     ]
+
+
+def load_review():
+    review = json.loads(REVIEW.read_text())
+    topics = review.get("topics")
+    if not isinstance(topics, dict):
+        raise SystemExit(f"{REVIEW.name} needs a topics object.")
+    return topics
+
+
+def apply_review(comments, codebook):
+    """Use the reading in comment-topic-review.json, in codebook order."""
+    reviews = load_review()
+    allowed = [item["code"] for item in codebook]
+    known = set(allowed)
+    reviewed = 0
+    for comment in comments:
+        chosen = reviews.get(comment["id"])
+        if chosen is None:
+            print(f"No reviewed topics for {comment['id']}; using keyword suggestions.")
+            continue
+        unknown = [topic for topic in chosen if topic not in known]
+        if unknown:
+            raise SystemExit(
+                f"{comment['id']} has topics that are not in the codebook: "
+                + ", ".join(unknown)
+            )
+        comment["topics"] = [topic for topic in allowed if topic in chosen]
+        reviewed += 1
+    unused = sorted(set(reviews) - {comment["id"] for comment in comments})
+    if unused:
+        print("Review entries not in this index: " + ", ".join(unused))
+    return reviewed
 
 
 def read_workbook(path):
@@ -183,18 +219,21 @@ def main():
     ]
     reddit = reddit_comments(comment_rows)
     meetings = [comment for m in MEETINGS for comment in meeting_comments(m)]
+    comments = reddit + meetings
+    reviewed = apply_review(comments, codebook)
     index = {
         "sources": [WORKBOOK] + [meeting["file"] for meeting in MEETINGS],
         "method": (
             "Reddit comments and the public Q&A at two meetings in September 2026. "
             "Meeting entries are note-takers’ summaries of what was said, not transcripts. "
-            "Topics are keyword suggestions using the supplied codebook, not verified coding "
-            "or a representative survey. Characters are fictional and are not the "
-            "commenters or speakers."
+            "Each comment was read against the codebook: a topic is included when the "
+            "comment is about that issue, not merely because a keyword appears. "
+            "Topics are not a representative survey. Characters are fictional and are "
+            "not the commenters or speakers."
         ),
         "codebook": codebook,
         "peopleTopics": people_topics(),
-        "comments": reddit + meetings,
+        "comments": comments,
     }
     OUTPUT.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
     threads = {comment["thread"] for comment in reddit}
@@ -202,6 +241,7 @@ def main():
     print(
         f"Indexed {len(meetings)} meeting-notes entries from {len(MEETINGS)} meetings."
     )
+    print(f"Applied reviewed topics to {reviewed} of {len(comments)} comments.")
 
 
 if __name__ == "__main__":

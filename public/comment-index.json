@@ -4,7 +4,7 @@
     "BHA town meeting_CZ.docx",
     "BHA Town Hall Notes_RS (1).docx"
   ],
-  "method": "Reddit comments and the public Q&A at two meetings in September 2026. Meeting entries are note-takers’ summaries of what was said, not transcripts. Topics are keyword suggestions using the supplied codebook, not verified coding or a representative survey. Characters are fictional and are not the commenters or speakers.",
+  "method": "Reddit comments and the public Q&A at two meetings in September 2026. Meeting entries are note-takers’ summaries of what was said, not transcripts. Each comment was read against the codebook: a topic is included when the comment is about that issue, not merely because a keyword appears. Topics are not a representative survey. Characters are fictional and are not the commenters or speakers.",
   "codebook": [
     {
       "code": "Displacement",
@@ -207,13 +207,11 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Future planning",
         "Bus",
         "Rail",
-        "Displacement",
-        "Affordability",
-        "Representation",
-        "Urgency",
-        "Future planning"
+        "Bus vs. rail",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -245,7 +243,8 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Neighborhood identity"
+        "Gentrification",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -265,7 +264,7 @@
         "Affordability",
         "Gentrification",
         "Engagement",
-        "Neighborhood identity"
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -280,7 +279,10 @@
       "date": "2026-09-29",
       "note": "reply to 4",
       "replyTo": "4",
-      "topics": [],
+      "topics": [
+        "Displacement",
+        "Affordability"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -295,9 +297,9 @@
       "note": "reply to  5",
       "replyTo": "5",
       "topics": [
-        "Bus",
         "Displacement",
-        "Affordability"
+        "Affordability",
+        "Bus"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -313,7 +315,8 @@
       "note": "reply to 6",
       "replyTo": "6",
       "topics": [
-        "Displacement"
+        "Displacement",
+        "Affordability"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -329,8 +332,6 @@
       "note": "reply to 7",
       "replyTo": "7",
       "topics": [
-        "Reliability",
-        "Displacement",
         "Affordability"
       ],
       "kind": "reddit",
@@ -363,7 +364,7 @@
       "note": "reply to 5",
       "replyTo": "5",
       "topics": [
-        "Neighborhood identity"
+        "Representation"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -378,7 +379,10 @@
       "date": "2026-09-29",
       "note": "reply to 3",
       "replyTo": "3",
-      "topics": [],
+      "topics": [
+        "Delay",
+        "Polarization"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -393,8 +397,7 @@
       "note": "reply to 3",
       "replyTo": "3",
       "topics": [
-        "Displacement",
-        "Trust"
+        "Displacement"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -412,8 +415,7 @@
       "topics": [
         "Displacement",
         "Affordability",
-        "Gentrification",
-        "Neighborhood identity"
+        "Gentrification"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -429,11 +431,12 @@
       "note": "reply to 12",
       "replyTo": "12",
       "topics": [
-        "Traffic",
         "Displacement",
         "Affordability",
+        "Gentrification",
         "Equity",
-        "Neighborhood identity"
+        "Traffic",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -451,8 +454,8 @@
       "topics": [
         "Displacement",
         "Affordability",
-        "Trust",
-        "Representation"
+        "Gentrification",
+        "Equity"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -470,7 +473,6 @@
       "topics": [
         "Displacement",
         "Affordability",
-        "Funding",
         "Polarization"
       ],
       "kind": "reddit",
@@ -487,8 +489,9 @@
       "note": "reply to 16",
       "replyTo": "16",
       "topics": [
-        "Reliability",
-        "Representation"
+        "Equity",
+        "Polarization",
+        "Responsibility"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -506,8 +509,7 @@
       "topics": [
         "Displacement",
         "Affordability",
-        "Gentrification",
-        "Funding"
+        "Gentrification"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -524,7 +526,7 @@
       "replyTo": "18",
       "topics": [
         "Affordability",
-        "Trust",
+        "Polarization",
         "Funding"
       ],
       "kind": "reddit",
@@ -542,9 +544,10 @@
       "replyTo": "19",
       "topics": [
         "Displacement",
+        "Affordability",
+        "Future planning",
         "Representation",
-        "Neighborhood identity",
-        "Future planning"
+        "Neighborhood identity"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -561,10 +564,9 @@
       "replyTo": "20",
       "topics": [
         "Displacement",
-        "Affordability",
         "Gentrification",
+        "Equity",
         "Neighborhood identity",
-        "Access",
         "Polarization"
       ],
       "kind": "reddit",
@@ -598,7 +600,6 @@
       "note": "reply to 3",
       "replyTo": "3",
       "topics": [
-        "Reliability",
         "Media framing"
       ],
       "kind": "reddit",
@@ -614,7 +615,9 @@
       "date": "2026-09-29",
       "note": "reply to 23",
       "replyTo": "23",
-      "topics": [],
+      "topics": [
+        "Polarization"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -659,7 +662,7 @@
       "topics": [
         "Engagement",
         "Representation",
-        "Future planning"
+        "Media framing"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -731,8 +734,6 @@
       "note": "reply to 31",
       "replyTo": "31",
       "topics": [
-        "Reliability",
-        "Urgency",
         "Media framing"
       ],
       "kind": "reddit",
@@ -749,9 +750,9 @@
       "note": "reply to 32",
       "replyTo": "32",
       "topics": [
-        "Neighborhood identity",
-        "Urgency",
-        "Responsibility"
+        "Gentrification",
+        "Race",
+        "Media framing"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -781,12 +782,11 @@
       "note": "reply to 34",
       "replyTo": "34",
       "topics": [
-        "Rail",
-        "Displacement",
         "Gentrification",
+        "Rail",
         "Engagement",
-        "Neighborhood identity",
-        "Urgency"
+        "Race",
+        "Media framing"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -802,7 +802,7 @@
       "note": "reply to 35",
       "replyTo": "35",
       "topics": [
-        "Access"
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -819,9 +819,7 @@
       "replyTo": null,
       "topics": [
         "Displacement",
-        "Affordability",
-        "Representation",
-        "Neighborhood identity",
+        "Equity",
         "Funding"
       ],
       "kind": "reddit",
@@ -839,10 +837,9 @@
       "replyTo": "37",
       "topics": [
         "Displacement",
-        "Representation",
+        "Future planning",
         "Equity",
-        "Neighborhood identity",
-        "Future planning"
+        "Neighborhood identity"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -859,8 +856,8 @@
       "replyTo": "38",
       "topics": [
         "Displacement",
-        "Gentrification",
-        "Representation"
+        "Affordability",
+        "Gentrification"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -876,9 +873,8 @@
       "note": "reply to 37",
       "replyTo": "37",
       "topics": [
-        "Displacement",
-        "Affordability",
-        "Representation",
+        "Gentrification",
+        "Race",
         "Neighborhood identity"
       ],
       "kind": "reddit",
@@ -910,7 +906,9 @@
       "date": "2026-09-29",
       "note": "reply to 40",
       "replyTo": "40",
-      "topics": [],
+      "topics": [
+        "Race"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -925,8 +923,7 @@
       "note": "reply to 42",
       "replyTo": "42",
       "topics": [
-        "Displacement",
-        "Affordability",
+        "Race",
         "Neighborhood identity"
       ],
       "kind": "reddit",
@@ -942,7 +939,9 @@
       "date": "2026-09-29",
       "note": "reply to 43",
       "replyTo": "43",
-      "topics": [],
+      "topics": [
+        "Polarization"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -988,7 +987,7 @@
       "replyTo": null,
       "topics": [
         "Rail",
-        "Reliability"
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1004,14 +1003,13 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Gentrification",
         "Bus",
         "Rail",
-        "Displacement",
-        "Gentrification",
-        "Representation",
-        "Neighborhood identity",
-        "Funding",
-        "Media framing"
+        "Bus vs. rail",
+        "Trust",
+        "Polarization",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1029,7 +1027,6 @@
       "topics": [
         "Engagement",
         "Representation",
-        "Neighborhood identity",
         "Evidence"
       ],
       "kind": "reddit",
@@ -1046,15 +1043,12 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Gentrification",
         "Bus",
         "Rail",
-        "Reliability",
-        "Safety",
-        "Displacement",
-        "Gentrification",
-        "Trust",
+        "Bus vs. rail",
         "Engagement",
-        "Future planning",
+        "Trust",
         "Media framing"
       ],
       "kind": "reddit",
@@ -1072,7 +1066,8 @@
       "replyTo": "50",
       "topics": [
         "Bus",
-        "Rail"
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1090,9 +1085,10 @@
       "topics": [
         "Bus",
         "Rail",
+        "Bus vs. rail",
         "Trust",
-        "Representation",
         "Equity",
+        "Polarization",
         "Funding"
       ],
       "kind": "reddit",
@@ -1109,7 +1105,11 @@
       "note": "reply to 52",
       "replyTo": "52",
       "topics": [
-        "Representation",
+        "Urgency",
+        "Future planning",
+        "Bus",
+        "Rail",
+        "Bus vs. rail",
         "Funding"
       ],
       "kind": "reddit",
@@ -1125,7 +1125,9 @@
       "date": "2026-09-29",
       "note": "reply to 53",
       "replyTo": "53",
-      "topics": [],
+      "topics": [
+        "Rail"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -1140,9 +1142,10 @@
       "note": "reply to 54",
       "replyTo": "54",
       "topics": [
+        "Gentrification",
         "Bus",
-        "Displacement",
-        "Gentrification"
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1160,6 +1163,7 @@
       "topics": [
         "Bus",
         "Rail",
+        "Bus vs. rail",
         "Polarization"
       ],
       "kind": "reddit",
@@ -1176,7 +1180,8 @@
       "note": "reply to 56",
       "replyTo": "56",
       "topics": [
-        "Bus"
+        "Bus",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1192,7 +1197,6 @@
       "note": "reply to 52",
       "replyTo": "52",
       "topics": [
-        "Bus",
         "Media framing"
       ],
       "kind": "reddit",
@@ -1210,7 +1214,7 @@
       "replyTo": "52",
       "topics": [
         "Rail",
-        "Trust"
+        "Responsibility"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1225,7 +1229,9 @@
       "date": "2026-09-29",
       "note": "reply to 59",
       "replyTo": "59",
-      "topics": [],
+      "topics": [
+        "Engagement"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -1241,7 +1247,7 @@
       "replyTo": "60",
       "topics": [
         "Rail",
-        "Trust"
+        "Responsibility"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1275,7 +1281,8 @@
       "replyTo": "62",
       "topics": [
         "Bus",
-        "Rail"
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1290,7 +1297,9 @@
       "date": "2026-09-29",
       "note": "reply to 63",
       "replyTo": "63",
-      "topics": [],
+      "topics": [
+        "Polarization"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -1306,7 +1315,6 @@
       "replyTo": "65",
       "topics": [
         "Representation",
-        "Funding",
         "Media framing"
       ],
       "kind": "reddit",
@@ -1322,7 +1330,9 @@
       "date": "2026-09-29",
       "note": "reply to 50",
       "replyTo": "50",
-      "topics": [],
+      "topics": [
+        "Media framing"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -1339,7 +1349,6 @@
       "topics": [
         "Engagement",
         "Representation",
-        "Funding",
         "Media framing"
       ],
       "kind": "reddit",
@@ -1357,6 +1366,7 @@
       "replyTo": "50",
       "topics": [
         "Representation",
+        "Media framing",
         "Polarization"
       ],
       "kind": "reddit",
@@ -1373,10 +1383,10 @@
       "note": "reply to 68",
       "replyTo": "68",
       "topics": [
-        "Rail",
-        "Trust",
-        "Engagement",
         "Future planning",
+        "Rail",
+        "Engagement",
+        "Trust",
         "Media framing"
       ],
       "kind": "reddit",
@@ -1393,6 +1403,7 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Rail",
         "Funding"
       ],
       "kind": "reddit",
@@ -1409,11 +1420,11 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Future planning",
         "Bus",
         "Rail",
-        "Funding",
-        "Future planning",
-        "Access"
+        "Bus vs. rail",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1429,8 +1440,8 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Trust",
         "Engagement",
+        "Trust",
         "Representation"
       ],
       "kind": "reddit",
@@ -1462,7 +1473,9 @@
       "date": "2026-09-29",
       "note": "reply to 73",
       "replyTo": "73",
-      "topics": [],
+      "topics": [
+        "Engagement"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -1477,25 +1490,21 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Gentrification",
         "Bus",
         "Rail",
-        "Reliability",
-        "Parking",
-        "Traffic",
-        "Safety",
-        "Bikes",
-        "Accessibility",
-        "Displacement",
-        "Gentrification",
-        "Trust",
         "Engagement",
+        "Trust",
         "Representation",
         "Neighborhood identity",
-        "Funding",
-        "Urgency",
+        "Safety",
+        "Traffic",
+        "Bikes",
+        "Accessibility",
         "Access",
         "Media framing",
-        "Responsibility"
+        "Responsibility",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1512,10 +1521,10 @@
       "replyTo": "75",
       "topics": [
         "Bus",
-        "Reliability",
+        "Engagement",
         "Trust",
-        "Funding",
-        "Urgency"
+        "Reliability",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1531,9 +1540,9 @@
       "note": "reply to 75",
       "replyTo": "75",
       "topics": [
-        "Bus",
         "Displacement",
         "Affordability",
+        "Engagement",
         "Trust",
         "Representation",
         "Responsibility"
@@ -1552,13 +1561,10 @@
       "note": "reply to 75",
       "replyTo": "75",
       "topics": [
+        "Safety",
         "Parking",
         "Traffic",
-        "Safety",
-        "Bikes",
-        "Displacement",
-        "Affordability",
-        "Trust"
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1575,7 +1581,7 @@
       "replyTo": null,
       "topics": [
         "Gentrification",
-        "Representation"
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1591,8 +1597,8 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Engagement",
-        "Representation"
+        "Delay",
+        "Engagement"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1609,9 +1615,10 @@
       "replyTo": "80",
       "topics": [
         "Bus",
+        "Safety",
         "Parking",
         "Traffic",
-        "Safety"
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1655,6 +1662,7 @@
       "note": "reply to 80",
       "replyTo": "80",
       "topics": [
+        "Delay",
         "Funding"
       ],
       "kind": "reddit",
@@ -1671,10 +1679,10 @@
       "note": "reply to 80",
       "replyTo": "80",
       "topics": [
-        "Reliability",
+        "Delay",
         "Representation",
         "Race",
-        "Delay"
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1691,8 +1699,9 @@
       "replyTo": "85",
       "topics": [
         "Bus",
+        "Engagement",
         "Trust",
-        "Engagement"
+        "Representation"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1708,7 +1717,6 @@
       "note": "reply to 86",
       "replyTo": "86",
       "topics": [
-        "Representation",
         "Race",
         "Neighborhood identity"
       ],
@@ -1742,17 +1750,13 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Future planning",
         "Bus",
         "Rail",
-        "Reliability",
-        "Traffic",
+        "Bus vs. rail",
+        "Representation",
         "Safety",
         "Bikes",
-        "Displacement",
-        "Affordability",
-        "Representation",
-        "Urgency",
-        "Delay",
         "Access"
       ],
       "kind": "reddit",
@@ -1785,12 +1789,14 @@
       "note": "reply to 90",
       "replyTo": "90",
       "topics": [
-        "Traffic",
-        "Safety",
-        "Bikes",
-        "Neighborhood identity",
         "Future planning",
-        "Access"
+        "Equity",
+        "Neighborhood identity",
+        "Safety",
+        "Traffic",
+        "Bikes",
+        "Access",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1820,7 +1826,8 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Bikes"
+        "Bikes",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1836,8 +1843,10 @@
       "note": "reply to 93",
       "replyTo": "93",
       "topics": [
+        "Trust",
+        "Equity",
         "Bikes",
-        "Trust"
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1912,7 +1921,8 @@
       "replyTo": null,
       "topics": [
         "Bus",
-        "Rail"
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -1929,8 +1939,8 @@
       "replyTo": null,
       "topics": [
         "Rail",
-        "Traffic",
         "Safety",
+        "Traffic",
         "Bikes"
       ],
       "kind": "reddit",
@@ -1949,24 +1959,20 @@
       "topics": [
         "Bus",
         "Rail",
-        "Reliability",
-        "Parking",
-        "Traffic",
-        "Safety",
-        "Accessibility",
-        "Displacement",
-        "Affordability",
-        "Trust",
+        "Bus vs. rail",
         "Engagement",
+        "Trust",
         "Representation",
         "Race",
-        "Neighborhood identity",
-        "Funding",
-        "Evidence",
+        "Safety",
+        "Parking",
+        "Traffic",
+        "Accessibility",
         "Access",
         "Media framing",
+        "Evidence",
         "Polarization",
-        "Responsibility"
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2015,9 +2021,7 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Bus",
-        "Engagement",
-        "Funding",
+        "Representation",
         "Media framing"
       ],
       "kind": "reddit",
@@ -2034,6 +2038,7 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Delay",
         "Funding"
       ],
       "kind": "reddit",
@@ -2051,9 +2056,8 @@
       "replyTo": null,
       "topics": [
         "Bus",
-        "Parking",
-        "Traffic",
         "Safety",
+        "Traffic",
         "Accessibility",
         "Access"
       ],
@@ -2072,9 +2076,7 @@
       "replyTo": "106",
       "topics": [
         "Bus",
-        "Displacement",
-        "Affordability",
-        "Media framing"
+        "Rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2089,7 +2091,9 @@
       "date": "2026-09-11",
       "note": "reply to 107",
       "replyTo": "107",
-      "topics": [],
+      "topics": [
+        "Rail"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -2105,12 +2109,8 @@
       "replyTo": "106",
       "topics": [
         "Bus",
-        "Traffic",
         "Safety",
-        "Displacement",
-        "Affordability",
-        "Trust",
-        "Urgency"
+        "Traffic"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2126,22 +2126,18 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Future planning",
         "Bus",
         "Rail",
-        "Reliability",
-        "Parking",
-        "Safety",
-        "Displacement",
-        "Affordability",
-        "Trust",
+        "Bus vs. rail",
         "Engagement",
-        "Representation",
-        "Neighborhood identity",
-        "Funding",
-        "Urgency",
-        "Delay",
+        "Trust",
+        "Equity",
+        "Reliability",
         "Access",
-        "Media framing"
+        "Media framing",
+        "Polarization",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2157,18 +2153,19 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Bus",
-        "Rail",
-        "Traffic",
-        "Safety",
-        "Trust",
-        "Engagement",
-        "Representation",
-        "Neighborhood identity",
-        "Funding",
         "Urgency",
         "Future planning",
-        "Responsibility"
+        "Bus",
+        "Rail",
+        "Bus vs. rail",
+        "Engagement",
+        "Trust",
+        "Representation",
+        "Equity",
+        "Neighborhood identity",
+        "Safety",
+        "Traffic",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2184,8 +2181,11 @@
       "note": "reply to 111",
       "replyTo": "111",
       "topics": [
+        "Delay",
         "Bus",
-        "Rail"
+        "Rail",
+        "Bus vs. rail",
+        "Engagement"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2201,10 +2201,11 @@
       "note": "reply to 112",
       "replyTo": "112",
       "topics": [
+        "Future planning",
         "Bus",
         "Rail",
-        "Urgency",
-        "Responsibility"
+        "Bus vs. rail",
+        "Engagement"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2221,7 +2222,6 @@
       "replyTo": null,
       "topics": [
         "Bus",
-        "Reliability",
         "Parking"
       ],
       "kind": "reddit",
@@ -2238,6 +2238,7 @@
       "note": "reply to 114",
       "replyTo": "114",
       "topics": [
+        "Urgency",
         "Trust",
         "Funding"
       ],
@@ -2255,10 +2256,9 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Parking",
-        "Bikes",
         "Trust",
-        "Neighborhood identity"
+        "Parking",
+        "Bikes"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2274,12 +2274,10 @@
       "note": "reply to 116",
       "replyTo": "116",
       "topics": [
+        "Delay",
         "Parking",
         "Traffic",
-        "Bikes",
-        "Trust",
-        "Representation",
-        "Neighborhood identity"
+        "Bikes"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2295,7 +2293,7 @@
       "note": "reply to 117",
       "replyTo": "117",
       "topics": [
-        "Urgency"
+        "Bikes"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2311,10 +2309,8 @@
       "note": "reply to 116",
       "replyTo": "116",
       "topics": [
-        "Parking",
         "Safety",
         "Bikes",
-        "Neighborhood identity",
         "Access"
       ],
       "kind": "reddit",
@@ -2330,7 +2326,10 @@
       "date": "2026-09-05",
       "note": "reply to 119",
       "replyTo": "119",
-      "topics": [],
+      "topics": [
+        "Safety",
+        "Access"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -2344,7 +2343,9 @@
       "date": "2026-09-05",
       "note": "",
       "replyTo": null,
-      "topics": [],
+      "topics": [
+        "Safety"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -2359,7 +2360,8 @@
       "note": "reply to 121",
       "replyTo": "121",
       "topics": [
-        "Parking"
+        "Parking",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2422,7 +2424,9 @@
       "date": "2026-09-05",
       "note": "reply to 125",
       "replyTo": "125",
-      "topics": [],
+      "topics": [
+        "Bikes"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -2437,6 +2441,7 @@
       "note": "reply to 126",
       "replyTo": "126",
       "topics": [
+        "Bikes",
         "Media framing"
       ],
       "kind": "reddit",
@@ -2453,9 +2458,7 @@
       "note": "reply to 126",
       "replyTo": "126",
       "topics": [
-        "Bikes",
-        "Displacement",
-        "Affordability"
+        "Bikes"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2471,7 +2474,9 @@
       "note": "reply to 128",
       "replyTo": "128",
       "topics": [
-        "Rail"
+        "Rail",
+        "Safety",
+        "Bikes"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2488,9 +2493,9 @@
       "replyTo": null,
       "topics": [
         "Bus",
-        "Reliability",
+        "Trust",
         "Traffic",
-        "Trust"
+        "Reliability"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2506,7 +2511,8 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Bikes"
+        "Bikes",
+        "Media framing"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2522,10 +2528,10 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Parking",
-        "Traffic",
+        "Trust",
         "Safety",
-        "Trust"
+        "Parking",
+        "Traffic"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2541,7 +2547,6 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Reliability",
         "Bikes"
       ],
       "kind": "reddit",
@@ -2576,11 +2581,11 @@
       "note": "reply to 134",
       "replyTo": "134",
       "topics": [
-        "Traffic",
         "Engagement",
         "Representation",
         "Equity",
-        "Race"
+        "Race",
+        "Traffic"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2596,11 +2601,12 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Parking",
-        "Safety",
-        "Bikes",
         "Neighborhood identity",
-        "Access"
+        "Safety",
+        "Parking",
+        "Bikes",
+        "Access",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2616,8 +2622,9 @@
       "note": "reply to 136",
       "replyTo": "136",
       "topics": [
+        "Safety",
         "Traffic",
-        "Safety"
+        "Access"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2634,7 +2641,8 @@
       "replyTo": "137",
       "topics": [
         "Safety",
-        "Neighborhood identity"
+        "Traffic",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2650,13 +2658,11 @@
       "note": "reply to 136",
       "replyTo": "136",
       "topics": [
-        "Bus",
-        "Parking",
-        "Safety",
         "Displacement",
         "Affordability",
-        "Representation",
+        "Bus",
         "Neighborhood identity",
+        "Safety",
         "Access"
       ],
       "kind": "reddit",
@@ -2673,11 +2679,11 @@
       "note": "reply to 139",
       "replyTo": "139",
       "topics": [
-        "Parking",
-        "Traffic",
         "Displacement",
         "Affordability",
-        "Neighborhood identity"
+        "Parking",
+        "Traffic",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2712,7 +2718,8 @@
       "topics": [
         "Bus",
         "Traffic",
-        "Bikes"
+        "Bikes",
+        "Access"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2729,7 +2736,8 @@
       "replyTo": null,
       "topics": [
         "Bus",
-        "Traffic"
+        "Traffic",
+        "Access"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2761,9 +2769,8 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Bus",
-        "Reliability",
         "Affordability",
+        "Bus",
         "Polarization"
       ],
       "kind": "reddit",
@@ -2780,7 +2787,8 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Bus"
+        "Bus",
+        "Media framing"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2796,19 +2804,18 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Bus",
-        "Reliability",
-        "Parking",
-        "Safety",
-        "Bikes",
-        "Affordability",
-        "Trust",
-        "Representation",
-        "Neighborhood identity",
-        "Funding",
         "Urgency",
         "Delay",
-        "Media framing"
+        "Bus",
+        "Rail",
+        "Bus vs. rail",
+        "Trust",
+        "Representation",
+        "Safety",
+        "Parking",
+        "Bikes",
+        "Polarization",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2826,7 +2833,8 @@
       "topics": [
         "Bus",
         "Representation",
-        "Equity"
+        "Equity",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2842,12 +2850,9 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Bus",
-        "Reliability",
-        "Traffic",
         "Affordability",
-        "Urgency",
-        "Delay"
+        "Bus",
+        "Traffic"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2864,7 +2869,8 @@
       "replyTo": null,
       "topics": [
         "Bus",
-        "Rail"
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2880,8 +2886,11 @@
       "note": "reply to 150",
       "replyTo": "150",
       "topics": [
+        "Urgency",
+        "Future planning",
         "Bus",
-        "Rail"
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2898,7 +2907,9 @@
       "replyTo": "151",
       "topics": [
         "Bus",
-        "Rail"
+        "Rail",
+        "Bus vs. rail",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2914,8 +2925,12 @@
       "note": "reply to 152",
       "replyTo": "152",
       "topics": [
+        "Urgency",
+        "Future planning",
+        "Bus",
         "Rail",
-        "Trust",
+        "Bus vs. rail",
+        "Polarization",
         "Funding"
       ],
       "kind": "reddit",
@@ -2931,7 +2946,10 @@
       "date": "2026-07-06",
       "note": "reply to 153",
       "replyTo": "153",
-      "topics": [],
+      "topics": [
+        "Bus",
+        "Traffic"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -2945,7 +2963,9 @@
       "date": "2026-07-06",
       "note": "reply to 154",
       "replyTo": "154",
-      "topics": [],
+      "topics": [
+        "Bus"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -2960,7 +2980,8 @@
       "note": "reply to 155",
       "replyTo": "155",
       "topics": [
-        "Bus"
+        "Bus",
+        "Reliability"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2977,7 +2998,8 @@
       "replyTo": null,
       "topics": [
         "Bus",
-        "Rail"
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -2995,8 +3017,10 @@
       "topics": [
         "Bus",
         "Rail",
+        "Bus vs. rail",
         "Parking",
-        "Traffic"
+        "Traffic",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3014,7 +3038,9 @@
       "topics": [
         "Bus",
         "Rail",
-        "Traffic"
+        "Bus vs. rail",
+        "Traffic",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3030,11 +3056,13 @@
       "note": "reply to 150",
       "replyTo": "150",
       "topics": [
-        "Bus",
-        "Rail",
         "Displacement",
         "Gentrification",
-        "Representation",
+        "Urgency",
+        "Bus",
+        "Rail",
+        "Bus vs. rail",
+        "Equity",
         "Funding"
       ],
       "kind": "reddit",
@@ -3051,7 +3079,10 @@
       "note": "reply to 150",
       "replyTo": "150",
       "topics": [
-        "Rail"
+        "Future planning",
+        "Bus",
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3067,10 +3098,11 @@
       "note": "reply to 161",
       "replyTo": "161",
       "topics": [
+        "Affordability",
         "Bus",
         "Rail",
-        "Traffic",
-        "Affordability"
+        "Bus vs. rail",
+        "Traffic"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3086,8 +3118,11 @@
       "note": "reply to 162",
       "replyTo": "162",
       "topics": [
+        "Future planning",
         "Bus",
-        "Rail"
+        "Rail",
+        "Bus vs. rail",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3103,10 +3138,12 @@
       "note": "reply to 163",
       "replyTo": "163",
       "topics": [
+        "Urgency",
         "Bus",
         "Rail",
-        "Urgency",
-        "Access"
+        "Bus vs. rail",
+        "Traffic",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3136,7 +3173,7 @@
       "note": "reply to 165",
       "replyTo": "165",
       "topics": [
-        "Responsibility"
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3152,7 +3189,10 @@
       "note": "reply to 166",
       "replyTo": "166",
       "topics": [
-        "Rail"
+        "Bus",
+        "Rail",
+        "Bus vs. rail",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3170,8 +3210,7 @@
       "topics": [
         "Bus",
         "Rail",
-        "Displacement",
-        "Affordability",
+        "Bus vs. rail",
         "Funding"
       ],
       "kind": "reddit",
@@ -3189,7 +3228,8 @@
       "replyTo": "168",
       "topics": [
         "Bus",
-        "Rail"
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3207,8 +3247,10 @@
       "topics": [
         "Bus",
         "Rail",
-        "Safety",
-        "Access"
+        "Bus vs. rail",
+        "Reliability",
+        "Access",
+        "Evidence"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3223,7 +3265,10 @@
       "date": "2026-07-06",
       "note": "reply to 170",
       "replyTo": "170",
-      "topics": [],
+      "topics": [
+        "Delay",
+        "Evidence"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -3238,7 +3283,9 @@
       "note": "reply to 171",
       "replyTo": "171",
       "topics": [
-        "Rail"
+        "Rail",
+        "Bus vs. rail",
+        "Evidence"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3254,7 +3301,9 @@
       "note": "reply to 172",
       "replyTo": "172",
       "topics": [
-        "Rail"
+        "Bus",
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3270,7 +3319,9 @@
       "note": "reply to 173",
       "replyTo": "173",
       "topics": [
-        "Rail"
+        "Bus",
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3286,7 +3337,9 @@
       "note": "reply to 174",
       "replyTo": "174",
       "topics": [
+        "Bus",
         "Rail",
+        "Bus vs. rail",
         "Traffic"
       ],
       "kind": "reddit",
@@ -3303,7 +3356,8 @@
       "note": "reply to 175",
       "replyTo": "175",
       "topics": [
-        "Bus"
+        "Bus",
+        "Evidence"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3319,8 +3373,10 @@
       "note": "reply to 164",
       "replyTo": "164",
       "topics": [
+        "Delay",
         "Bus",
         "Rail",
+        "Bus vs. rail",
         "Traffic"
       ],
       "kind": "reddit",
@@ -3337,9 +3393,9 @@
       "note": "reply to 177",
       "replyTo": "177",
       "topics": [
-        "Rail",
-        "Reliability",
-        "Delay"
+        "Urgency",
+        "Delay",
+        "Rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3354,7 +3410,9 @@
       "date": "2026-07-06",
       "note": "reply to 178",
       "replyTo": "178",
-      "topics": [],
+      "topics": [
+        "Delay"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -3369,7 +3427,11 @@
       "note": "reply to 179",
       "replyTo": "179",
       "topics": [
-        "Rail"
+        "Delay",
+        "Bus",
+        "Rail",
+        "Bus vs. rail",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3387,7 +3449,8 @@
       "topics": [
         "Bus",
         "Rail",
-        "Traffic"
+        "Bus vs. rail",
+        "Evidence"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3403,7 +3466,9 @@
       "note": "reply 181",
       "replyTo": null,
       "topics": [
-        "Rail"
+        "Bus",
+        "Rail",
+        "Bus vs. rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3419,11 +3484,11 @@
       "note": "reply to 182",
       "replyTo": "182",
       "topics": [
+        "Future planning",
+        "Bus",
         "Rail",
-        "Displacement",
-        "Affordability",
-        "Funding",
-        "Future planning"
+        "Bus vs. rail",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3439,10 +3504,12 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Urgency",
+        "Delay",
+        "Bus",
         "Rail",
-        "Neighborhood identity",
-        "Funding",
-        "Urgency"
+        "Bus vs. rail",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3458,13 +3525,14 @@
       "note": "reply to 184",
       "replyTo": "184",
       "topics": [
+        "Affordability",
+        "Urgency",
         "Bus",
         "Rail",
+        "Bus vs. rail",
         "Reliability",
-        "Affordability",
-        "Trust",
-        "Funding",
-        "Urgency"
+        "Polarization",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3480,14 +3548,14 @@
       "note": "reply to 185",
       "replyTo": "185",
       "topics": [
+        "Urgency",
+        "Delay",
         "Bus",
         "Rail",
-        "Reliability",
+        "Bus vs. rail",
         "Traffic",
-        "Funding",
         "Evidence",
-        "Urgency",
-        "Delay"
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3503,7 +3571,8 @@
       "note": "reply to 186",
       "replyTo": "186",
       "topics": [
-        "Trust"
+        "Future planning",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3519,8 +3588,9 @@
       "note": "reply to 187",
       "replyTo": "187",
       "topics": [
-        "Rail",
-        "Urgency"
+        "Urgency",
+        "Delay",
+        "Rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3535,7 +3605,9 @@
       "date": "2026-07-06",
       "note": "reply to 188",
       "replyTo": "188",
-      "topics": [],
+      "topics": [
+        "Polarization"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -3550,7 +3622,7 @@
       "note": "reply to 189",
       "replyTo": "189",
       "topics": [
-        "Responsibility"
+        "Evidence"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3566,7 +3638,9 @@
       "note": "reply to 190",
       "replyTo": "190",
       "topics": [
-        "Rail"
+        "Delay",
+        "Rail",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3582,10 +3656,9 @@
       "note": "reply to 191",
       "replyTo": "191",
       "topics": [
-        "Bus",
         "Rail",
         "Evidence",
-        "Responsibility"
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3601,10 +3674,12 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Rail",
-        "Funding",
         "Urgency",
-        "Future planning"
+        "Future planning",
+        "Bus",
+        "Rail",
+        "Bus vs. rail",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3620,7 +3695,9 @@
       "note": "reply to 193",
       "replyTo": "193",
       "topics": [
-        "Bus"
+        "Bus",
+        "Evidence",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3636,13 +3713,15 @@
       "note": "reply to 194",
       "replyTo": "194",
       "topics": [
+        "Future planning",
         "Bus",
-        "Reliability",
-        "Traffic",
+        "Rail",
+        "Bus vs. rail",
         "Safety",
+        "Traffic",
         "Bikes",
-        "Displacement",
-        "Affordability",
+        "Reliability",
+        "Access",
         "Funding"
       ],
       "kind": "reddit",
@@ -3659,7 +3738,7 @@
       "note": "reply to 195",
       "replyTo": "195",
       "topics": [
-        "Urgency",
+        "Future planning",
         "Responsibility"
       ],
       "kind": "reddit",
@@ -3677,11 +3756,10 @@
       "replyTo": "194",
       "topics": [
         "Bus",
+        "Representation",
         "Safety",
         "Bikes",
-        "Representation",
-        "Access",
-        "Media framing"
+        "Access"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3699,8 +3777,10 @@
       "topics": [
         "Bus",
         "Rail",
+        "Bus vs. rail",
         "Safety",
-        "Bikes"
+        "Bikes",
+        "Evidence"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3716,16 +3796,14 @@
       "note": "reply to 198",
       "replyTo": "198",
       "topics": [
+        "Future planning",
         "Bus",
         "Rail",
-        "Traffic",
+        "Bus vs. rail",
         "Safety",
+        "Traffic",
         "Bikes",
-        "Displacement",
-        "Affordability",
-        "Neighborhood identity",
-        "Evidence",
-        "Future planning"
+        "Evidence"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3742,11 +3820,11 @@
       "replyTo": "199",
       "topics": [
         "Bus",
+        "Trust",
         "Traffic",
         "Bikes",
-        "Trust",
-        "Neighborhood identity",
-        "Responsibility"
+        "Evidence",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3763,12 +3841,14 @@
       "replyTo": "200",
       "topics": [
         "Bus",
-        "Traffic",
+        "Rail",
+        "Bus vs. rail",
+        "Trust",
         "Safety",
         "Bikes",
-        "Funding",
         "Evidence",
-        "Urgency"
+        "Polarization",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3786,8 +3866,8 @@
       "topics": [
         "Rail",
         "Trust",
-        "Neighborhood identity",
-        "Evidence"
+        "Evidence",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3830,7 +3910,9 @@
       "date": "2026-07-06",
       "note": "reply to 204",
       "replyTo": "204",
-      "topics": [],
+      "topics": [
+        "Evidence"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -3876,7 +3958,6 @@
       "replyTo": "207",
       "topics": [
         "Rail",
-        "Trust",
         "Evidence",
         "Responsibility"
       ],
@@ -3894,7 +3975,8 @@
       "note": "reply to 208",
       "replyTo": "208",
       "topics": [
-        "Bus"
+        "Bus",
+        "Trust"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3947,8 +4029,8 @@
       "topics": [
         "Bus",
         "Rail",
-        "Traffic",
-        "Urgency",
+        "Bus vs. rail",
+        "Trust",
         "Responsibility"
       ],
       "kind": "reddit",
@@ -3983,8 +4065,8 @@
       "replyTo": "213",
       "topics": [
         "Bus",
-        "Traffic",
-        "Trust"
+        "Trust",
+        "Traffic"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -3999,7 +4081,10 @@
       "date": "2026-07-06",
       "note": "reply to 150",
       "replyTo": "150",
-      "topics": [],
+      "topics": [
+        "Rail",
+        "Polarization"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -4014,9 +4099,9 @@
       "note": "reply to 215",
       "replyTo": "215",
       "topics": [
+        "Future planning",
         "Rail",
-        "Reliability",
-        "Neighborhood identity"
+        "Reliability"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4031,7 +4116,11 @@
       "date": "2026-07-06",
       "note": "reply to 216",
       "replyTo": "216",
-      "topics": [],
+      "topics": [
+        "Future planning",
+        "Rail",
+        "Evidence"
+      ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
     },
@@ -4046,11 +4135,10 @@
       "note": "",
       "replyTo": null,
       "topics": [
-        "Bus",
         "Displacement",
         "Affordability",
-        "Representation",
-        "Neighborhood identity"
+        "Gentrification",
+        "Bus"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4066,9 +4154,9 @@
       "note": "reply to 218",
       "replyTo": "218",
       "topics": [
-        "Bus",
         "Displacement",
-        "Affordability"
+        "Affordability",
+        "Bus"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4084,7 +4172,10 @@
       "note": "reply to 219",
       "replyTo": "219",
       "topics": [
-        "Bus"
+        "Displacement",
+        "Gentrification",
+        "Bus",
+        "Polarization"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4116,10 +4207,10 @@
       "topics": [
         "Displacement",
         "Affordability",
-        "Representation",
-        "Neighborhood identity",
-        "Funding",
-        "Future planning"
+        "Gentrification",
+        "Future planning",
+        "Rail",
+        "Evidence"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4135,8 +4226,9 @@
       "note": "reply to 222",
       "replyTo": "222",
       "topics": [
-        "Bus",
-        "Affordability"
+        "Displacement",
+        "Affordability",
+        "Rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4154,6 +4246,7 @@
       "topics": [
         "Displacement",
         "Affordability",
+        "Rail",
         "Funding"
       ],
       "kind": "reddit",
@@ -4170,11 +4263,10 @@
       "note": "reply to 223",
       "replyTo": "223",
       "topics": [
-        "Bus",
         "Displacement",
         "Affordability",
-        "Funding",
-        "Urgency"
+        "Bus",
+        "Rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4190,11 +4282,10 @@
       "note": "reply to 225",
       "replyTo": "225",
       "topics": [
-        "Bus",
         "Displacement",
         "Affordability",
         "Gentrification",
-        "Neighborhood identity",
+        "Rail",
         "Access"
       ],
       "kind": "reddit",
@@ -4211,10 +4302,10 @@
       "note": "reply to 227",
       "replyTo": "227",
       "topics": [
-        "Bus",
         "Displacement",
         "Affordability",
-        "Urgency"
+        "Bus",
+        "Rail"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4231,7 +4322,8 @@
       "replyTo": "227",
       "topics": [
         "Displacement",
-        "Affordability"
+        "Affordability",
+        "Bus"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4248,7 +4340,7 @@
       "replyTo": "228",
       "topics": [
         "Affordability",
-        "Funding"
+        "Access"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4264,10 +4356,8 @@
       "note": "reply to 229",
       "replyTo": "229",
       "topics": [
-        "Bus",
-        "Safety",
         "Affordability",
-        "Funding"
+        "Access"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4283,13 +4373,14 @@
       "note": "reply to 230",
       "replyTo": "230",
       "topics": [
-        "Bus",
         "Displacement",
         "Affordability",
-        "Representation",
-        "Neighborhood identity",
-        "Funding",
-        "Responsibility"
+        "Gentrification",
+        "Future planning",
+        "Rail",
+        "Evidence",
+        "Responsibility",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4305,17 +4396,15 @@
       "note": "",
       "replyTo": null,
       "topics": [
+        "Urgency",
         "Bus",
-        "Displacement",
-        "Affordability",
+        "Rail",
         "Trust",
         "Representation",
+        "Equity",
         "Race",
-        "Neighborhood identity",
-        "Funding",
-        "Urgency",
-        "Future planning",
-        "Access"
+        "Access",
+        "Funding"
       ],
       "kind": "reddit",
       "source": "Reddit comments BHA.xlsx"
@@ -4328,9 +4417,9 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
+        "Safety",
         "Traffic",
-        "Bikes",
-        "Future planning"
+        "Bikes"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4344,9 +4433,8 @@
       "date": "2026-09-10",
       "topics": [
         "Bus",
-        "Parking",
-        "Representation",
-        "Neighborhood identity"
+        "Neighborhood identity",
+        "Parking"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4360,7 +4448,6 @@
       "date": "2026-09-10",
       "topics": [
         "Bus",
-        "Parking",
         "Traffic"
       ],
       "kind": "meeting",
@@ -4374,12 +4461,10 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
+        "Urgency",
         "Bus",
         "Parking",
         "Bikes",
-        "Displacement",
-        "Affordability",
-        "Urgency",
         "Access"
       ],
       "kind": "meeting",
@@ -4393,11 +4478,9 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
-        "Parking",
-        "Safety",
         "Displacement",
-        "Gentrification",
-        "Representation"
+        "Safety",
+        "Access"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4410,11 +4493,8 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
-        "Reliability",
-        "Parking",
         "Affordability",
-        "Trust",
-        "Neighborhood identity"
+        "Parking"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4429,10 +4509,7 @@
       "topics": [
         "Displacement",
         "Affordability",
-        "Gentrification",
-        "Trust",
-        "Equity",
-        "Access"
+        "Equity"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4447,9 +4524,10 @@
       "topics": [
         "Bus",
         "Rail",
-        "Reliability",
+        "Bus vs. rail",
+        "Trust",
         "Representation",
-        "Funding",
+        "Safety",
         "Evidence"
       ],
       "kind": "meeting",
@@ -4463,8 +4541,9 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
+        "Future planning",
         "Safety",
-        "Responsibility"
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4477,15 +4556,16 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
+        "Urgency",
         "Bus",
         "Rail",
-        "Reliability",
-        "Traffic",
-        "Safety",
+        "Bus vs. rail",
         "Representation",
-        "Funding",
+        "Safety",
+        "Traffic",
+        "Reliability",
         "Evidence",
-        "Urgency"
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4498,11 +4578,13 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
+        "Delay",
         "Bus",
+        "Representation",
+        "Neighborhood identity",
+        "Safety",
         "Parking",
         "Bikes",
-        "Representation",
-        "Urgency",
         "Access"
       ],
       "kind": "meeting",
@@ -4516,10 +4598,8 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
-        "Safety",
-        "Displacement",
-        "Affordability",
-        "Urgency"
+        "Delay",
+        "Safety"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4532,10 +4612,9 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
-        "Reliability",
         "Safety",
         "Accessibility",
-        "Access"
+        "Reliability"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4548,7 +4627,9 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
-        "Representation"
+        "Engagement",
+        "Representation",
+        "Evidence"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4571,7 +4652,9 @@
       "text": "Bishop: before we leave, all opposed, please stand. Keep decorum in the sanctuary, please.",
       "author": "Notes by CZ",
       "date": "2026-09-10",
-      "topics": [],
+      "topics": [
+        "Representation"
+      ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
     },
@@ -4582,7 +4665,9 @@
       "text": "Q: about “podways”… are you receptive to change if something is better?",
       "author": "Notes by CZ",
       "date": "2026-09-10",
-      "topics": [],
+      "topics": [
+        "Future planning"
+      ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
     },
@@ -4595,9 +4680,10 @@
       "date": "2026-09-10",
       "topics": [
         "Bus",
-        "Reliability",
+        "Engagement",
+        "Representation",
         "Bikes",
-        "Engagement"
+        "Evidence"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4610,7 +4696,8 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
-        "Bus"
+        "Bus",
+        "Rail"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4623,8 +4710,9 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
-        "Traffic",
-        "Trust"
+        "Future planning",
+        "Trust",
+        "Traffic"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4651,10 +4739,10 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
+        "Representation",
+        "Equity",
         "Bikes",
-        "Displacement",
-        "Affordability",
-        "Neighborhood identity"
+        "Polarization"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4667,9 +4755,9 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
-        "Bus",
         "Displacement",
-        "Affordability",
+        "Bus",
+        "Engagement",
         "Representation"
       ],
       "kind": "meeting",
@@ -4683,11 +4771,13 @@
       "author": "Notes by CZ",
       "date": "2026-09-10",
       "topics": [
+        "Urgency",
+        "Future planning",
         "Bus",
-        "Bikes",
+        "Engagement",
         "Representation",
-        "Funding",
-        "Future planning"
+        "Bikes",
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA town meeting_CZ.docx"
@@ -4700,10 +4790,9 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Urgency",
         "Bus",
-        "Traffic",
-        "Trust",
-        "Urgency"
+        "Traffic"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4716,8 +4805,8 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Bus",
-        "Trust"
+        "Future planning",
+        "Bus"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4730,9 +4819,7 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Traffic",
-        "Displacement",
-        "Affordability"
+        "Traffic"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4747,10 +4834,7 @@
       "topics": [
         "Bus",
         "Parking",
-        "Traffic",
-        "Trust",
-        "Representation",
-        "Media framing"
+        "Traffic"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4763,7 +4847,6 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Accessibility",
         "Access"
       ],
       "kind": "meeting",
@@ -4790,8 +4873,8 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Engagement",
         "Safety",
-        "Trust",
         "Access"
       ],
       "kind": "meeting",
@@ -4806,12 +4889,12 @@
       "date": "2026-09-30",
       "topics": [
         "Bus",
+        "Safety",
         "Parking",
         "Traffic",
-        "Safety",
-        "Trust",
-        "Evidence",
-        "Access"
+        "Reliability",
+        "Access",
+        "Evidence"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4824,16 +4907,15 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Displacement",
         "Bus",
+        "Engagement",
+        "Neighborhood identity",
+        "Safety",
         "Parking",
         "Traffic",
-        "Safety",
         "Bikes",
-        "Displacement",
-        "Trust",
-        "Engagement",
-        "Representation",
-        "Neighborhood identity",
+        "Reliability",
         "Access"
       ],
       "kind": "meeting",
@@ -4847,13 +4929,12 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Bus",
-        "Accessibility",
         "Displacement",
-        "Representation",
+        "Bus",
         "Equity",
-        "Funding",
-        "Access"
+        "Accessibility",
+        "Access",
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4866,13 +4947,13 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Parking",
-        "Traffic",
+        "Engagement",
         "Trust",
         "Representation",
-        "Funding",
+        "Parking",
+        "Traffic",
         "Access",
-        "Responsibility"
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4885,8 +4966,9 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Trust",
-        "Neighborhood identity",
+        "Rail",
+        "Engagement",
+        "Evidence",
         "Funding"
       ],
       "kind": "meeting",
@@ -4900,17 +4982,13 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Urgency",
+        "Future planning",
         "Bus",
         "Rail",
-        "Parking",
-        "Displacement",
-        "Affordability",
-        "Trust",
+        "Bus vs. rail",
         "Engagement",
-        "Equity",
-        "Funding",
-        "Future planning",
-        "Responsibility"
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4923,13 +5001,13 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Safety",
         "Displacement",
-        "Affordability",
         "Gentrification",
         "Engagement",
+        "Trust",
         "Representation",
-        "Equity"
+        "Equity",
+        "Evidence"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4942,6 +5020,7 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Engagement",
         "Representation"
       ],
       "kind": "meeting",
@@ -4955,14 +5034,14 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Urgency",
         "Bus",
+        "Representation",
+        "Equity",
         "Safety",
         "Accessibility",
-        "Trust",
-        "Equity",
-        "Funding",
         "Access",
-        "Media framing"
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4975,9 +5054,8 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Trust",
-        "Funding",
-        "Urgency"
+        "Urgency",
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -4991,8 +5069,9 @@
       "date": "2026-09-30",
       "topics": [
         "Bus",
-        "Access",
-        "Responsibility"
+        "Engagement",
+        "Representation",
+        "Access"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5005,8 +5084,8 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Funding",
-        "Access"
+        "Access",
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5019,10 +5098,9 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Trust",
-        "Funding",
         "Access",
-        "Responsibility"
+        "Responsibility",
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5034,7 +5112,10 @@
       "text": "Q: What about all the earlier studies and planning efforts on BHA? Were those actually considered?",
       "author": "Notes by RS",
       "date": "2026-09-30",
-      "topics": [],
+      "topics": [
+        "Future planning",
+        "Evidence"
+      ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
     },
@@ -5046,13 +5127,11 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Urgency",
+        "Future planning",
         "Bus",
         "Rail",
-        "Parking",
-        "Displacement",
-        "Affordability",
-        "Urgency",
-        "Future planning"
+        "Bus vs. rail"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5065,8 +5144,7 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Parking",
-        "Neighborhood identity"
+        "Parking"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5080,7 +5158,6 @@
       "date": "2026-09-30",
       "topics": [
         "Parking",
-        "Trust",
         "Responsibility"
       ],
       "kind": "meeting",
@@ -5094,6 +5171,7 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Future planning",
         "Engagement"
       ],
       "kind": "meeting",
@@ -5107,15 +5185,17 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Bus",
-        "Traffic",
-        "Safety",
         "Displacement",
         "Affordability",
-        "Funding",
         "Urgency",
         "Future planning",
-        "Access"
+        "Bus",
+        "Rail",
+        "Bus vs. rail",
+        "Safety",
+        "Traffic",
+        "Access",
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5141,7 +5221,9 @@
       "text": "What happens north of Grove Hall?",
       "author": "Notes by RS",
       "date": "2026-09-30",
-      "topics": [],
+      "topics": [
+        "Future planning"
+      ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
     },
@@ -5166,7 +5248,8 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Accessibility"
+        "Accessibility",
+        "Access"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5178,7 +5261,9 @@
       "text": "Which streets/turns will be restricted?",
       "author": "Notes by RS",
       "date": "2026-09-30",
-      "topics": [],
+      "topics": [
+        "Traffic"
+      ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
     },
@@ -5190,6 +5275,7 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Engagement",
         "Representation"
       ],
       "kind": "meeting",
@@ -5202,7 +5288,9 @@
       "text": "When will there be an environmental impact analysis?",
       "author": "Notes by RS",
       "date": "2026-09-30",
-      "topics": [],
+      "topics": [
+        "Evidence"
+      ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
     },
@@ -5215,10 +5303,8 @@
       "date": "2026-09-30",
       "topics": [
         "Bus",
-        "Displacement",
-        "Affordability",
-        "Representation",
-        "Neighborhood identity"
+        "Engagement",
+        "Traffic"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5232,11 +5318,9 @@
       "date": "2026-09-30",
       "topics": [
         "Bus",
-        "Accessibility",
-        "Displacement",
-        "Affordability",
+        "Engagement",
         "Trust",
-        "Engagement"
+        "Accessibility"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5249,12 +5333,11 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Reliability",
-        "Representation",
+        "Delay",
         "Equity",
         "Race",
         "Neighborhood identity",
-        "Delay"
+        "Polarization"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5281,10 +5364,7 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Safety",
-        "Trust",
         "Engagement",
-        "Neighborhood identity",
         "Access"
       ],
       "kind": "meeting",
@@ -5298,14 +5378,13 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Reliability",
-        "Traffic",
-        "Trust",
-        "Representation",
-        "Funding",
         "Urgency",
         "Delay",
-        "Access"
+        "Future planning",
+        "Traffic",
+        "Access",
+        "Evidence",
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5318,10 +5397,8 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Future planning",
         "Bus",
-        "Reliability",
-        "Displacement",
-        "Affordability",
         "Funding"
       ],
       "kind": "meeting",
@@ -5335,13 +5412,10 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Safety",
         "Parking",
         "Traffic",
-        "Safety",
         "Accessibility",
-        "Displacement",
-        "Representation",
-        "Neighborhood identity",
         "Access"
       ],
       "kind": "meeting",
@@ -5355,8 +5429,8 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Trust",
         "Engagement",
+        "Trust",
         "Representation"
       ],
       "kind": "meeting",
@@ -5370,12 +5444,11 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Reliability",
-        "Safety",
-        "Engagement",
-        "Funding",
         "Urgency",
-        "Delay"
+        "Delay",
+        "Engagement",
+        "Safety",
+        "Funding"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5388,8 +5461,8 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Accessibility",
         "Representation",
+        "Accessibility",
         "Access"
       ],
       "kind": "meeting",
@@ -5403,10 +5476,8 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Accessibility",
-        "Trust",
         "Engagement",
-        "Access"
+        "Accessibility"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5420,7 +5491,7 @@
       "date": "2026-09-30",
       "topics": [
         "Bus",
-        "Representation"
+        "Trust"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5433,9 +5504,7 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Bus",
-        "Displacement",
-        "Affordability"
+        "Bus"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5448,9 +5517,9 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Engagement",
         "Parking",
-        "Traffic",
-        "Neighborhood identity"
+        "Traffic"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5476,8 +5545,8 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
+        "Engagement",
         "Traffic",
-        "Representation",
         "Evidence"
       ],
       "kind": "meeting",
@@ -5491,9 +5560,10 @@
       "author": "Notes by RS",
       "date": "2026-09-30",
       "topics": [
-        "Safety",
-        "Trust",
-        "Future planning"
+        "Urgency",
+        "Delay",
+        "Future planning",
+        "Safety"
       ],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
@@ -5505,10 +5575,7 @@
       "text": "The meeting had to end because the school needed everyone out of the building before 9 pm.",
       "author": "Notes by RS",
       "date": "2026-09-30",
-      "topics": [
-        "Engagement",
-        "Access"
-      ],
+      "topics": [],
       "kind": "meeting",
       "source": "BHA Town Hall Notes_RS (1).docx"
     }

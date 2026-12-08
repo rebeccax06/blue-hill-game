@@ -99,7 +99,7 @@ export function featuresForBlock(block) {
   });
 }
 function amendmentRow(amendment, chosen, editable) {
-  return `<div class="feature-amendment ${chosen ? "is-chosen" : ""}"><div><strong>${escapeHtml(amendment.name)}</strong><details><summary>Tradeoff</summary><p>${escapeHtml(amendment.tradeoff)}</p></details></div>${editable ? `<button type="button" data-feature-amendment="${amendment.id}" aria-pressed="${chosen}">${chosen ? "Remove ✓" : "Add +"}</button>` : '<span aria-label="Selected commitment">✓</span>'}</div>`;
+  return `<div class="feature-amendment ${chosen ? "is-chosen" : ""}"><div><strong>${escapeHtml(amendment.name)}</strong><details ${editable ? "open" : ""}><summary>Tradeoff</summary><p>${escapeHtml(amendment.tradeoff)}</p></details></div>${editable ? `<button type="button" data-feature-amendment="${amendment.id}" aria-pressed="${chosen}">${chosen ? "Remove ✓" : "Add +"}</button>` : '<span aria-label="Selected commitment">✓</span>'}</div>`;
 }
 
 export function mountBlockPlay(
@@ -119,7 +119,8 @@ export function mountBlockPlay(
   const features = featuresForBlock(block);
   let active =
     focus == null ? null : features.find((f) => f.id === focus) || null;
-  let detailsOpen = !!state.proposalDetailsOpen;
+  const editable = !state.frozen && state.stage === "final";
+  let detailsOpen = state.proposalDetailsOpen ?? editable;
   root.innerHTML = `<section class="block-play" aria-label="Play this block">
       <div class="block-play-heading">
         <div>
@@ -148,7 +149,6 @@ export function mountBlockPlay(
   };
   const viewer = root.querySelector(".game-plan");
   const card = root.querySelector(".block-feature-card");
-  const editable = !state.frozen && state.stage === "final";
   function showFeature(feature, highlight = true) {
     const previousDetails = card.querySelector(".feature-detail");
     if (previousDetails) detailsOpen = previousDetails.open;

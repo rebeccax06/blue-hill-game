@@ -450,7 +450,7 @@ function amendments() {
     </div>`;
   return game.block?.plan
     ? `<p class="micro">Select a feature on your block to choose related commitments.</p>
-      <details>
+      <details open>
         <summary>Browse all 13 commitments</summary>${list}
       </details>`
     : list;
@@ -1335,9 +1335,11 @@ function surveyPanel() {
   const q = questions[game.surveyAnswers.length];
   if (!q)
     return `<h2>Ready to continue</h2>${button("Save and continue →", "post-survey", busy)}`;
-  const priority = q.priority
-    ? `<p><strong>Your priority:</strong> ${escapeHtml(q.priority)}</p><p class="micro">1 = Not at all · 10 = Very well</p>`
-    : "";
+  const priority = q.priorities?.length
+    ? `<p><strong>Your priorities:</strong> ${q.priorities.map((item) => escapeHtml(item)).join(" · ")}</p><p class="micro">1 = Not at all · 10 = Very well</p>`
+    : q.priority
+      ? `<p><strong>Your priority:</strong> ${escapeHtml(q.priority)}</p><p class="micro">1 = Not at all · 10 = Very well</p>`
+      : "";
   const summary =
     phase === "post" &&
     q.person &&

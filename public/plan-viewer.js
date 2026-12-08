@@ -30,7 +30,7 @@ const highlightPrompt =
 function layerDescription(style, section, layer, item) {
   if (style === "three") {
     if (layer === "all")
-      return `${section.title}: source-aligned 3D model. Proposal markings follow this block’s drawing. Buildings use Boston GIS footprints and available 2010 heights; alignment and facade details are approximate. Compare Top view with Clear plan.`;
+      return "Markings follow this block’s drawing. Building heights and facades are approximate.";
     return `${item.label} highlighted in the 3D model. Source color groups may combine multiple kinds of features; compare with the original drawing.`;
   }
   if (style === "illustrated") {

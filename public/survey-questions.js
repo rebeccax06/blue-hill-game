@@ -10,15 +10,12 @@ export function questionsForSurvey(config, phase, game, priorities) {
   );
   return [
     ...survey.questions,
-    ...names.flatMap((person, index) =>
-      selected.map((priorityId) => ({
-        id: `priority-rating/${index}/${priorityId}`,
-        type: "rating",
-        label: `How well did ${person} address this priority?`,
-        person,
-        priorityId,
-        priority: priorities[priorityId],
-      })),
-    ),
+    ...names.map((person, index) => ({
+      id: `priority-rating/${index}`,
+      type: "rating",
+      label: `How well did ${person} address your priorities?`,
+      person,
+      priorities: selected.map((id) => priorities[id]),
+    })),
   ];
 }

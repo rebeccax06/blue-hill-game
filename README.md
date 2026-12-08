@@ -121,7 +121,7 @@ Format with `npm run format`. Python scripts use [Black](https://black.readthedo
 
 ## Recreate it for another town
 
-### 1. Turn a local proposal into a decision
+### 1. Find local specification
 
 Gather a dated proposal, block drawings, and accounts from people who use the street. Find a tradeoff in those sources. For example, where a bus lane would take curb space near shops, a rider can explain what faster service would mean and a shopkeeper can explain how deliveries work.
 
@@ -157,7 +157,7 @@ python3 scripts/build-platform-mask.py  # only if keeping a custom platform high
 python3 scripts/build-street-model.py
 ```
 
-Then ask an AI coding agent, such as Cursor’s, to fill in the intersections. Start from this prompt:
+Then ask an AI coding agent, such as Codex, to fill in the intersections. Start from this prompt:
 
 > For each block in `data/neighborhood/registration.json`, find at least two cross streets that meet the corridor in `public/explorer/assets/section-NN-original.webp`, ideally near opposite ends of the drawing. Record where each cross street’s centerline meets the corridor’s centerline, in drawing pixels, as `["ST_NAME", x, y]` in order along the corridor. Copy each name exactly from `ST_NAME` in `data/neighborhood/streets.json`. If a street meets the corridor twice, use `:N` or `:S` and check the cutoffs in `intersection()` in `scripts/build-neighborhood-context.py`. After each block, run `python3 scripts/build-neighborhood-context.py NN` and open `/tmp/bha-registration-NN.png`. Red dots are your intersections and blue shapes are the GIS building footprints. Adjust the points until the footprints sit on the buildings in the drawing, then tell me which blocks still look off.
 
