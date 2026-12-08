@@ -2,14 +2,42 @@ import { northArrow } from "./north-arrow.js";
 import * as THREE from "three";
 import { OrbitControls } from "/vendor/three/OrbitControls.js";
 
-export async function mountStreetThree(root, section, onFeature) {
+// "existing" draws the same block without the proposal: no proposal colors,
+// planted trees, or platform, and today's two lanes each way in place of the
+// drawing's linework. Non-interactive views are fixed illustrations.
+// A `plan` ({ option, amendments }) adapts the proposal: Option A keeps today's
+// lanes with the proposal's trees, Option B trims curb parking, and physical
+// amendments are drawn as illustrative overlays.
+export async function mountStreetThree(
+  root,
+  section,
+  onFeature,
+  {
+    variant = "proposal",
+    interactive = true,
+    plan = null,
+    pins = [],
+    onPin = () => {},
+  } = {},
+) {
+  const existing = variant === "existing";
+  const improved = !existing && plan?.option === "A";
+  const proposalMarkings = !existing && !improved;
+  const amendments = plan?.amendments || [];
   root.innerHTML =
     '<p class="three-loading" role="status">Building the street model…</p>';
   const response = await fetch(`/explorer/street-${section.number}.json`);
   if (!response.ok) throw Error("Street model unavailable");
   const model = await response.json();
   if (!root.isConnected)
-    return { dispose() {}, setFeature() {}, setZoom() {}, preset() {} };
+    return {
+      dispose() {},
+      setFeature() {},
+      setZoom() {},
+      preset() {},
+      setInteractive() {},
+      focus() {},
+    };
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.setClearColor("#e8eddf");
@@ -26,12 +54,14 @@ export async function mountStreetThree(root, section, onFeature) {
   root.append(compass);
   const compassNeedle = compass.querySelector("g");
   const canvas = renderer.domElement;
-  canvas.tabIndex = 0;
-  canvas.setAttribute("role", "img");
-  canvas.setAttribute(
-    "aria-label",
-    `3D model of ${section.title}. Drag to orbit, pinch to zoom, or use camera buttons. Keyboard arrows rotate; plus and minus zoom.`,
-  );
+  if (interactive) {
+    canvas.tabIndex = 0;
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute(
+      "aria-label",
+      `3D model of ${section.title}. Drag to orbit, pinch to zoom, or use camera buttons. Keyboard arrows rotate; plus and minus zoom.`,
+    );
+  } else canvas.setAttribute("aria-hidden", "true");
   const scale = 130 / model.width;
   const unit = model.metersPerPixel ? scale / model.metersPerPixel : 1;
   const labelTextures = [];
@@ -59,6 +89,7 @@ export async function mountStreetThree(root, section, onFeature) {
   controls.minZoom = 0.5;
   controls.maxZoom = 6;
   controls.enableDamping = false;
+  controls.enabled = interactive;
   const groups = new Map(),
     materials = [];
   const materialCache = new Map();
@@ -166,7 +197,12 @@ export async function mountStreetThree(root, section, onFeature) {
     blue: "#4b6db5",
     red: "#d76254",
   };
-  for (const feature of model.features)
+  const shownFeatures = proposalMarkings
+    ? model.features
+    : improved && amendments.includes(5)
+      ? model.features.filter((feature) => feature.id === "bus")
+      : [];
+  for (const feature of shownFeatures)
     for (const ring of feature.polygons) {
       const object = polygon(
         ring,
@@ -195,11 +231,16 @@ export async function mountStreetThree(root, section, onFeature) {
     const textWidth = Math.ceil(context.measureText(text).width);
     image.width = textWidth + 32;
     image.height = 58;
-    context.fillStyle = kind === "street" ? "#f7f4e8e8" : "#fdf9edf5";
+    context.fillStyle =
+      kind === "person"
+        ? "#234f43"
+        : kind === "street"
+          ? "#f7f4e8e8"
+          : "#fdf9edf5";
     context.beginPath();
     context.roundRect(0, 0, image.width, image.height, 10);
     context.fill();
-    context.fillStyle = "#254b3d";
+    context.fillStyle = kind === "person" ? "#ffffff" : "#254b3d";
     context.font = "600 30px system-ui";
     context.textBaseline = "middle";
     context.fillText(text, 16, 29);
@@ -306,8 +347,8 @@ export async function mountStreetThree(root, section, onFeature) {
     );
     crown.position.set(x(px), 4.2 * unit, z(py));
   };
-  [...model.trees, ...(model.contextTrees || [])].forEach((point) =>
-    tree(...point),
+  [...(existing ? [] : model.trees), ...(model.contextTrees || [])].forEach(
+    (point) => tree(...point),
   );
   const roadCenter = (px) => {
     const count = Math.floor(model.road.length / 2);
@@ -388,7 +429,7 @@ export async function mountStreetThree(root, section, onFeature) {
       }
     alignVehicle("bus", start, px, py);
   });
-  model.cars.forEach(([px, py], index) => {
+  const car = (px, py, color) => {
     const feature = "blue";
     const start = groups.get(feature).children.length;
     box(
@@ -397,7 +438,7 @@ export async function mountStreetThree(root, section, onFeature) {
       4.3 * unit,
       1.8 * unit,
       0.9 * unit,
-      ["#e4dcca", "#8ca6a0", "#d5b580"][index % 3],
+      color,
       feature,
       0.09 + 0.25 * unit,
     );
@@ -412,7 +453,188 @@ export async function mountStreetThree(root, section, onFeature) {
       0.09 + 1.15 * unit,
     );
     alignVehicle(feature, start, px, py);
+  };
+  const carColors = ["#e4dcca", "#8ca6a0", "#d5b580"];
+  model.cars
+    .filter((_, index) => plan?.option !== "B" || index % 2 === 0)
+    .forEach(([px, py], index) => car(px, py, carColors[index % 3]));
+
+  // Amendment overlays are placed by fraction across the traced road (0 and 1
+  // are the two curbs), so they follow each block's own geometry.
+  const meters = (value) => value / (model.metersPerPixel || 0.2);
+  const edgeCount = Math.floor(model.road.length / 2);
+  const edges = [
+    model.road.slice(0, edgeCount),
+    model.road.slice().reverse().slice(0, edgeCount),
+  ].map((points) => [...points].sort((a, b) => a[0] - b[0]));
+  const edgeAt = (points, px) => {
+    const i = points.findIndex((point) => point[0] >= px);
+    if (i <= 0) return points[i === 0 ? 0 : points.length - 1][1];
+    const [ax, ay] = points[i - 1],
+      [bx, by] = points[i];
+    return bx === ax ? ay : ay + ((by - ay) * (px - ax)) / (bx - ax);
+  };
+  const roadPoint = (px, t) => {
+    const a = edgeAt(edges[0], px),
+      b = edgeAt(edges[1], px);
+    return [px, a + (b - a) * t];
+  };
+  const roadStart = Math.max(edges[0][0][0], edges[1][0][0]);
+  const roadEnd = Math.min(edges[0].at(-1)[0], edges[1].at(-1)[0]);
+  const along = (fraction) => roadStart + (roadEnd - roadStart) * fraction;
+  const heading = (px) =>
+    -Math.atan2(roadCenter(px + 10) - roadCenter(px - 10), 20);
+  const marking = (px, py, length, width, color) => {
+    const object = box(
+      px,
+      py,
+      length * unit,
+      width * unit,
+      0.03,
+      color,
+      "context",
+      0.47,
+    );
+    object.rotation.y = heading(px);
+    object.castShadow = false;
+    return object;
+  };
+  // Model-space points for each overlay and pin, used to frame the camera.
+  const focusPoints = new Map();
+  const addFocus = (id, px, py) => {
+    if (!focusPoints.has(id)) focusPoints.set(id, []);
+    focusPoints.get(id).push([px, py]);
+  };
+  const centroid = (points) =>
+    points
+      .reduce(([sx, sy], [px, py]) => [sx + px, sy + py], [0, 0])
+      .map((sum) => sum / points.length);
+  if (improved && amendments.includes(5))
+    for (const feature of shownFeatures)
+      for (const ring of feature.polygons)
+        addFocus("amend:5", ...centroid(ring));
+  if (!existing) {
+    if (amendments.includes(1)) {
+      const [px, py] = roadPoint(along(0.3), 0.08);
+      addFocus("amend:1", px, py);
+      marking(px, py, 12, 2.4, "#dcb771");
+      const start = groups.get("blue").children.length;
+      box(
+        px,
+        py,
+        5.6 * unit,
+        2.1 * unit,
+        2.2 * unit,
+        "#f1ede2",
+        "blue",
+        0.09 + 0.3 * unit,
+      );
+      box(
+        px + meters(2.2),
+        py,
+        1.2 * unit,
+        2.12 * unit,
+        0.8 * unit,
+        "#526d70",
+        "blue",
+        0.09 + 1.5 * unit,
+      );
+      alignVehicle("blue", start, px, py);
+    }
+    if (amendments.includes(2))
+      for (let i = 0; i < 3; i++) {
+        const [px, py] = roadPoint(along(0.55) + meters(6.5 * i), 0.92);
+        addFocus("amend:2", px, py);
+        marking(px, py, 6, 2.3, "#c9d3cf");
+        car(px, py, carColors[(i + 1) % 3]);
+      }
+    if (amendments.includes(6))
+      for (const fraction of [0.18, 0.82]) {
+        const px = along(fraction);
+        addFocus("amend:6", ...roadPoint(px, 0.5));
+        const width = Math.abs(roadPoint(px, 1)[1] - roadPoint(px, 0)[1]);
+        const stripes = Math.max(
+          4,
+          Math.floor((width * (model.metersPerPixel || 0.2)) / 1.2),
+        );
+        for (let i = 0; i < stripes; i++)
+          marking(...roadPoint(px, (i + 0.5) / stripes), 3.2, 0.6, "#f4f1e6");
+      }
+    if (amendments.includes(7)) {
+      const lamp = new THREE.MeshStandardMaterial({
+        color: "#f2c858",
+        emissive: "#f2c858",
+        emissiveIntensity: 0.6,
+      });
+      materials.push(lamp);
+      const count = Math.max(3, Math.floor((roadEnd - roadStart) / meters(28)));
+      for (let i = 0; i < count; i++)
+        for (const t of [-0.05, 1.05]) {
+          const [px, py] = roadPoint(along((i + 0.5) / count), t);
+          addFocus("amend:7", px, py);
+          const pole = mesh(
+            new THREE.CylinderGeometry(0.08 * unit, 0.11 * unit, 6.5 * unit, 8),
+            material("#617066"),
+          );
+          pole.position.set(x(px), 0.3 + 3.25 * unit, z(py));
+          const head = mesh(
+            new THREE.BoxGeometry(0.6 * unit, 0.2 * unit, 0.6 * unit),
+            lamp,
+          );
+          head.position.set(x(px), 0.3 + 6.5 * unit, z(py));
+        }
+    }
+  }
+  // Pins sit at the proposal feature each person's concern relates to.
+  const area = (ring) =>
+    Math.abs(
+      ring.reduce((sum, [ax, ay], i) => {
+        const [bx, by] = ring[(i + 1) % ring.length];
+        return sum + ax * by - bx * ay;
+      }, 0),
+    ) / 2;
+  const layerAnchor = (layer) => {
+    if (layer === "platforms" && model.section === 12) return [827, 308];
+    const feature = model.features.find(
+      (f) => f.id === (layer === "platforms" ? "bus" : layer),
+    );
+    if (!feature?.polygons.length) return roadPoint(along(0.5), 0.5);
+    return centroid(
+      feature.polygons.reduce((best, ring) =>
+        area(ring) > area(best) ? ring : best,
+      ),
+    );
+  };
+  const pinGroup = new THREE.Group();
+  scene.add(pinGroup);
+  const anchorUse = new Map();
+  for (const pin of pins) {
+    const [ax, ay] = layerAnchor(pin.layer);
+    const key = `${Math.round(ax)}:${Math.round(ay)}`;
+    const index = anchorUse.get(key) || 0;
+    anchorUse.set(key, index + 1);
+    const px = ax + meters(10) * index;
+    addFocus(pin.id, px, ay);
+    const stick = mesh(
+      new THREE.CylinderGeometry(0.06 * unit, 0.06 * unit, 7 * unit, 6),
+      material("#234f43"),
+    );
+    stick.position.set(x(px), 0.4 + 3.5 * unit, z(ay));
+    const sprite = label(pin.label, px, ay, 0.4 + 8 * unit, "person");
+    for (const object of [stick, sprite]) {
+      object.userData.pin = pin.id;
+      pinGroup.add(object);
+    }
+  }
+  const highlight = new THREE.Group();
+  scene.add(highlight);
+  const highlightMaterial = new THREE.MeshBasicMaterial({
+    color: "#cb6946",
+    transparent: true,
+    opacity: 0.95,
+    depthTest: false,
   });
+  materials.push(highlightMaterial);
   // Waiting passengers stand inside the long source-traced bus platform.
   // These figures provide scale and do not represent observed passenger counts.
   const passenger = (px, py, shirt, skin, withBag = false) => {
@@ -463,39 +685,98 @@ export async function mountStreetThree(root, section, onFeature) {
     person.position.set(x(px), 0.46, z(py));
     groups.get("yellow").add(person);
   };
-  (model.section === 12
-    ? [
-        [760, 310, "#b96c51", "#a76e4c", false],
-        [792, 309, "#537e88", "#79523c", true],
-        [825, 309, "#c3a256", "#b78260", false],
-        [860, 308, "#7d7692", "#684833", true],
-        [892, 308, "#6c8a69", "#ca9873", false],
-      ]
-    : (model.passengers || []).map(([px, py], index) => [
-        px,
-        py,
-        ["#b96c51", "#537e88", "#c3a256"][index % 3],
-        ["#a76e4c", "#79523c", "#b78260"][index % 3],
-        index % 2 === 0,
-      ])
+  (!proposalMarkings
+    ? []
+    : model.section === 12
+      ? [
+          [760, 310, "#b96c51", "#a76e4c", false],
+          [792, 309, "#537e88", "#79523c", true],
+          [825, 309, "#c3a256", "#b78260", false],
+          [860, 308, "#7d7692", "#684833", true],
+          [892, 308, "#6c8a69", "#ca9873", false],
+        ]
+      : (model.passengers || []).map(([px, py], index) => [
+          px,
+          py,
+          ["#b96c51", "#537e88", "#c3a256"][index % 3],
+          ["#a76e4c", "#79523c", "#b78260"][index % 3],
+          index % 2 === 0,
+        ])
   ).forEach((args) => passenger(...args));
   root.dataset.passengers = String(
-    model.section === 12 ? 5 : (model.passengers || []).length,
+    !proposalMarkings
+      ? 0
+      : model.section === 12
+        ? 5
+        : (model.passengers || []).length,
   );
   root.dataset.modelSection = String(model.section);
   // Reuse actual road linework as paint, clipped to the traced road footprint.
   let paintTexture;
+  const existingLanes = (context) => {
+    const meters = (value) => value / (model.metersPerPixel || 0.2);
+    const count = Math.floor(model.road.length / 2);
+    const upper = model.road.slice(0, count);
+    const lower = model.road.slice().reverse().slice(0, count);
+    const stroke = (t, color, width, dash = []) => {
+      context.beginPath();
+      upper.forEach(([ux, uy], i) => {
+        const [lx, ly] = lower[i];
+        const point = [ux + t * (lx - ux), uy + t * (ly - uy)];
+        i ? context.lineTo(...point) : context.moveTo(...point);
+      });
+      context.strokeStyle = color;
+      context.lineWidth = meters(width);
+      context.setLineDash(dash.map(meters));
+      context.stroke();
+    };
+    context.lineCap = "butt";
+    // Parking lanes at each curb and two travel lanes in each direction.
+    for (const t of [0.11, 0.89]) stroke(t, "#efebd8", 0.15);
+    for (const t of [0.305, 0.695]) stroke(t, "#efebd8", 0.15, [3, 9]);
+    stroke(0.5, "#e0c15a", 0.45);
+    context.globalCompositeOperation = "destination-out";
+    stroke(0.5, "#000", 0.15);
+    context.globalCompositeOperation = "source-over";
+  };
   try {
+    const paint = document.createElement("canvas");
+    const resolution = proposalMarkings ? 1 : 3;
+    paint.width = model.width * resolution;
+    paint.height = model.height * resolution;
+    const context = paint.getContext("2d", { willReadFrequently: true });
+    if (!proposalMarkings) {
+      context.scale(resolution, resolution);
+      existingLanes(context);
+    } else await drawProposalLinework(context, paint);
+    paintTexture = new THREE.CanvasTexture(paint);
+    paintTexture.colorSpace = THREE.SRGBColorSpace;
+    paintTexture.anisotropy = 4;
+    const mat = new THREE.MeshBasicMaterial({
+      map: paintTexture,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+    });
+    materials.push(mat);
+    const paintMesh = mesh(
+      new THREE.PlaneGeometry(model.width * scale, model.height * scale),
+      mat,
+    );
+    paintMesh.rotation.x = -Math.PI / 2;
+    paintMesh.position.y = 0.46;
+    paintMesh.castShadow = false;
+  } catch {
+    /* Model geometry remains usable without the paint texture. */
+  }
+  async function drawProposalLinework(context, paint) {
     const image = await new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
       img.onerror = reject;
       img.src = model.sourceSurface || section.plan.clear;
     });
-    const paint = document.createElement("canvas");
-    paint.width = model.width;
-    paint.height = model.height;
-    const context = paint.getContext("2d", { willReadFrequently: true });
     for (const shape of model.roadShapes ||
       (model.roads || [model.road]).map((outer) => ({ outer, holes: [] }))) {
       const road = shape.outer;
@@ -530,25 +811,6 @@ export async function mountStreetThree(root, section, onFeature) {
           : 0;
     }
     context.putImageData(pixels, 0, 0);
-    paintTexture = new THREE.CanvasTexture(paint);
-    paintTexture.colorSpace = THREE.SRGBColorSpace;
-    const mat = new THREE.MeshBasicMaterial({
-      map: paintTexture,
-      transparent: true,
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -1,
-    });
-    materials.push(mat);
-    const paintMesh = mesh(
-      new THREE.PlaneGeometry(model.width * scale, model.height * scale),
-      mat,
-    );
-    paintMesh.rotation.x = -Math.PI / 2;
-    paintMesh.position.y = 0.46;
-    paintMesh.castShadow = false;
-  } catch {
-    /* Model geometry remains usable without the paint texture. */
   }
   let dead = false;
   const render = () => {
@@ -635,6 +897,7 @@ export async function mountStreetThree(root, section, onFeature) {
   });
   canvas.addEventListener("pointerup", (event) => {
     if (
+      !interactive ||
       !start ||
       Math.hypot(start[0] - event.clientX, start[1] - event.clientY) > 5
     )
@@ -647,17 +910,68 @@ export async function mountStreetThree(root, section, onFeature) {
       ),
       camera,
     );
-    const hit = raycaster
-      .intersectObjects(scene.children, true)
-      .find(
-        (hit) =>
-          hit.object.userData.feature &&
-          hit.object.userData.feature !== "context",
-      );
+    const hits = raycaster.intersectObjects(scene.children, true);
+    const pinHit = hits.find((hit) => hit.object.userData.pin);
+    if (pinHit) return onPin(pinHit.object.userData.pin);
+    const hit = hits.find(
+      (hit) =>
+        hit.object.userData.feature &&
+        hit.object.userData.feature !== "context",
+    );
     if (hit) onFeature(hit.object.userData.feature);
   });
+  const setInteractive = (value) => {
+    interactive = value;
+    controls.enabled = value;
+    canvas.tabIndex = value ? 0 : -1;
+    canvas.style.cursor = value ? "grab" : "";
+    if (value) {
+      canvas.removeAttribute("aria-hidden");
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute(
+        "aria-label",
+        `3D model of ${section.title}. Drag to orbit, pinch to zoom. Keyboard arrows rotate; plus and minus zoom.`,
+      );
+    } else canvas.setAttribute("aria-hidden", "true");
+    render();
+  };
+  // Frames the overlay or pin with this id and rings each of its points.
+  const focus = (id) => {
+    highlight.children.forEach((ring) => ring.geometry.dispose());
+    highlight.clear();
+    const points = focusPoints.get(id);
+    if (!points) {
+      render();
+      return false;
+    }
+    for (const [px, py] of points) {
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(1.8 * unit, 2.6 * unit, 32),
+        highlightMaterial,
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(x(px), 0.6, z(py));
+      ring.renderOrder = 10;
+      highlight.add(ring);
+    }
+    const [cx, cy] = centroid(points);
+    const spread = Math.max(
+      ...points.map(([px, py]) => Math.hypot(x(px) - x(cx), z(py) - z(cy))),
+    );
+    controls.target.set(x(cx), 0, z(cy));
+    camera.position.copy(controls.target).add(new THREE.Vector3(35, 90, 105));
+    camera.zoom = Math.max(
+      1.2,
+      Math.min(3.5, (camera.right - camera.left) / (2 * spread + 45)),
+    );
+    camera.updateProjectionMatrix();
+    controls.update();
+    render();
+    return true;
+  };
   canvas.onkeydown = (event) => {
     if (
+      !interactive ||
       ![
         "ArrowLeft",
         "ArrowRight",
@@ -702,6 +1016,8 @@ export async function mountStreetThree(root, section, onFeature) {
     setFeature,
     setZoom,
     preset,
+    setInteractive,
+    focus,
     dispose() {
       dead = true;
       observer.disconnect();

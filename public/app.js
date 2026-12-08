@@ -12,7 +12,7 @@ import {
   endingTransition,
   mitigationNarrative,
 } from "./narrative.js";
-import { beforeAfterStreet, createStreetReveal } from "./reveal.js";
+import { beforeAfterStreet, createStreetReveal, dragReveal } from "./reveal.js";
 import { renderMarkdown } from "./markdown.js";
 import { portrait, street, streetDesigns } from "./art.js";
 import {
@@ -88,6 +88,9 @@ const view = "perspective";
 const reveal = createStreetReveal();
 let explorerOpen = false;
 let disposeBlockPlay = () => {};
+let outcomeStreet = null;
+let outcomeExplore = false,
+  outcomeFocus = null;
 const sectionExplorer = createSectionExplorer({
   initialSection: game.block?.number || defaultSectionNumber,
   onDone: (block) => {
@@ -253,18 +256,75 @@ function blockContext() {
       <p class="micro">The drawing shows the September 2026 proposal. The policy choices below are simulated approaches for this block.</p>
     </section>`;
 }
+// Each person is pinned at the first block feature whose notes list them.
+function outcomePins() {
+  const block = game.final?.block;
+  if (!block?.plan) return [];
+  const features = featuresForBlock(block);
+  return (game.people || []).flatMap(({ name }) => {
+    const feature = features.find((f) => f.people.includes(name));
+    return feature
+      ? [{ id: `person:${name}`, label: name, layer: feature.layer, feature }]
+      : [];
+  });
+}
+function outcomeFocusCard() {
+  if (!outcomeFocus) return "";
+  const [kind, value] = outcomeFocus.split(":");
+  const close = `<button type="button" class="quiet" data-outcome-focus="" aria-label="Close">✕</button>`;
+  if (kind === "amend") {
+    const amendment = content.amendments.find((a) => a.id === Number(value));
+    if (!amendment) return "";
+    return `<div class="outcome-focus-card" aria-live="polite"><div class="outcome-focus-heading"><strong>${escapeHtml(amendment.name)}</strong>${close}</div><p>${escapeHtml(amendment.effect)}</p><p class="micro">Tradeoff: ${escapeHtml(amendment.tradeoff)}</p></div>`;
+  }
+  const pin = outcomePins().find((p) => p.id === outcomeFocus);
+  const record = game.people.find((p) => p.name === value);
+  if (!pin || !record) return "";
+  const yours = (game.final.amendments || [])
+    .filter((id) => pin.feature.amendments.includes(id))
+    .map((id) => content.amendments.find((a) => a.id === id).name);
+  return `<div class="outcome-focus-card" aria-live="polite"><div class="outcome-focus-heading"><strong>${escapeHtml(value)} · ${escapeHtml(pin.feature.label)}</strong>${close}</div><p class="micro">What ${escapeHtml(value)} told you</p><p>“${escapeHtml(briefReply(record.answer))}”</p><p class="micro">Your commitments here</p><p>${yours.length ? yours.map(escapeHtml).join(" · ") : "None of your commitments target this part of the block directly."}</p></div>`;
+}
+function outcomeLegend() {
+  const { option, amendments = [] } = game.final;
+  const drawn = {
+    1: "Loading zone",
+    2: "Short-term parking",
+    5: option === "A" ? "Bus lanes at bottlenecks" : null,
+    6: "Extra crosswalks",
+    7: "Street lights",
+  };
+  const chip = (id, label) =>
+    `<button type="button" class="outcome-chip" data-outcome-focus="${escapeHtml(id)}" aria-pressed="${outcomeFocus === id}">${escapeHtml(label)}</button>`;
+  const added = amendments
+    .filter((id) => drawn[id])
+    .map((id) => chip(`amend:${id}`, drawn[id]));
+  const people = outcomePins().map((pin) => chip(pin.id, pin.label));
+  return `<dl class="outcome-legend">
+      <div><dt>Before</dt><dd>This block today</dd></div>
+      <div><dt>After</dt><dd>Your Option ${escapeHtml(option)} plan, built on the City’s September 2026 proposal</dd></div>
+      ${added.length ? `<div><dt>Added</dt><dd>${added.join("")}</dd></div>` : ""}
+      ${people.length ? `<div><dt>People</dt><dd>${people.join("")}</dd></div>` : ""}
+    </dl>
+    ${outcomeFocusCard()}
+    <p class="micro">Select a feature or person to find it on the street. Added features are illustrative. Buildings follow Boston GIS footprints.</p>`;
+}
 function visual() {
   const block = game.frozen ? game.final?.block : game.block;
   if (game.frozen && ["ending", "feedback"].includes(game.stage)) {
     return `<aside class="visual outcome-visual" aria-label="Your street five years later">
         <span class="eyebrow">Your street · Five years later</span>
         <h3>${escapeHtml(block?.title || "Blue Hill Avenue")}</h3>
-        <div class="street-card">${beforeAfterStreet(game.final, view, reveal.progress)}
+        <div class="street-card">${beforeAfterStreet(game.final, view, reveal.progress, { explorable: !!block?.plan, explore: outcomeExplore })}
         </div>
-        <p class="micro">Illustration of your final policy approach and commitments. Exact block geometry is shown in the proposal drawing.</p>${
+        ${
+          block?.plan
+            ? outcomeLegend()
+            : `<p class="micro">Illustration of your final policy approach and commitments. Exact block geometry is shown in the proposal drawing.</p>`
+        }${
           block
             ? `<details class="outcome-block-comparison">
-        <summary>Compare with your block’s 3D proposal</summary>
+        <summary>Explore this block’s proposal in detail</summary>
         <div id="block-play-root"></div>
       </details>`
             : ""
@@ -444,7 +504,7 @@ function sourceDiscussion(person) {
   const matches = relatedComments(discussion, person, "", 5);
   return `<details class="source-discussion">
       <summary>What real people have said (${matches.length} comments)</summary>
-      <p class="micro">Comments from Reddit and two public meetings. They are opinions, not facts, and the characters are fictional.</p>
+      <p class="micro">Comments from Reddit and two public meetings.</p>
       <details class="comment-method"><summary>About these sources</summary><p class="micro">${escapeHtml(discussion.method)}</p></details>
       <label>Search all comments <input type="search" data-comment-search="${escapeHtml(person)}" placeholder="Try rent, bus, parking…"></label>
       <div data-comment-results>${commentCards(matches)}
@@ -536,7 +596,7 @@ function interview() {
       : game.people.length === 3
         ? "Move on to experts"
         : "Meet the next person";
-  return `${!rec ? `<div class="button-row">${button(game.active.type === "experts" ? "← Choose another expert" : "← Choose another person", "back-to-people", busy, "secondary")}</div>` : ""}<div class="person-head">${portrait(index, true)}
+  return `${!rec ? `<div class="button-row back-row">${button(game.active.type === "experts" ? "← Choose another expert" : "← Choose another person", "back-to-people", busy, "secondary")}</div>` : ""}<div class="person-head">${portrait(index, true)}
       <div>
         <span class="eyebrow">A simulated conversation</span>
         <h2 tabindex="-1">${escapeHtml(p.name)}</h2>
@@ -738,7 +798,32 @@ function render() {
       },
     });
   reveal.sync();
+  mountOutcomeStreet();
   $("#note-count").textContent = game.notes.length;
+}
+function mountOutcomeStreet() {
+  const root = $("#street-reveal");
+  if (!root) return outcomeStreet?.releaseOutcomeThree();
+  const final = game.final;
+  import("./outcome-three.js")
+    .then((module) => {
+      outcomeStreet = module;
+      if (root.isConnected)
+        module.attachOutcomeThree(root, final, {
+          pins: outcomePins().map(({ id, label, layer }) => ({
+            id,
+            label,
+            layer,
+          })),
+          explore: outcomeExplore,
+          focus: outcomeFocus,
+          onPin(id) {
+            outcomeFocus = id;
+            render();
+          },
+        });
+    })
+    .catch(() => {});
 }
 function bindLaneInfo(el) {
   el.setAttribute("aria-haspopup", "dialog");
@@ -806,6 +891,38 @@ function bindLaneInfo(el) {
 function bind() {
   $("#street-reveal-range")?.addEventListener("input", (e) =>
     reveal.set(e.target.value),
+  );
+  const revealScene = $(".reveal-scene");
+  if (revealScene && !$(".street-reveal.is-exploring"))
+    dragReveal(revealScene, reveal);
+  const exploreOutcome = (on) => {
+    outcomeExplore = on;
+    if (on) reveal.set(100);
+    else outcomeFocus = null;
+  };
+  app.querySelectorAll("[data-outcome-explore]").forEach(
+    (el) =>
+      (el.onclick = () => {
+        exploreOutcome(el.dataset.outcomeExplore === "on");
+        render();
+      }),
+  );
+  app.querySelectorAll("[data-outcome-focus]").forEach(
+    (el) =>
+      (el.onclick = () => {
+        const id = el.dataset.outcomeFocus;
+        outcomeFocus = id && id !== outcomeFocus ? id : null;
+        if (outcomeFocus) exploreOutcome(true);
+        render();
+      }),
+  );
+  app.querySelectorAll("[data-outcome-camera]").forEach(
+    (el) =>
+      (el.onclick = () => {
+        outcomeFocus = null;
+        render();
+        outcomeStreet?.presetOutcomeThree(el.dataset.outcomeCamera);
+      }),
   );
   app
     .querySelectorAll("[data-action]")

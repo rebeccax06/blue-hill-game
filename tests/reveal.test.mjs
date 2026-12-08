@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { beforeAfterStreet, createStreetReveal } from "../public/reveal.js";
+import {
+  beforeAfterStreet,
+  createStreetReveal,
+  dragReveal,
+} from "../public/reveal.js";
 import { street } from "../public/art.js";
 
 test("before and after uses a starting street and actual final package in either view", () => {
@@ -94,6 +98,26 @@ test("animation survives DOM resync, completes once, and scrubbing cancels playb
   h.controller.set(-10);
   assert.equal(h.controller.progress, 0);
   h.controller.set(200);
+  assert.equal(h.controller.progress, 100);
+});
+test("dragging the picture scrubs the reveal and stops on release", () => {
+  const h = harness();
+  const scene = {
+    getBoundingClientRect: () => ({ left: 100, width: 400 }),
+    setPointerCapture() {
+      throw Error("synthetic pointer");
+    },
+  };
+  dragReveal(scene, h.controller);
+  scene.onpointerdown({ button: 0, pointerId: 1, clientX: 200 });
+  assert.equal(h.controller.progress, 25);
+  scene.onpointermove({ clientX: 400 });
+  assert.equal(h.controller.progress, 75);
+  scene.onpointermove({ clientX: 900 });
+  assert.equal(h.controller.progress, 100);
+  scene.onpointerup();
+  assert.equal(scene.onpointermove, null);
+  scene.onpointerdown({ button: 2, pointerId: 1, clientX: 100 });
   assert.equal(h.controller.progress, 100);
 });
 test("reduced motion shows the final design immediately and keeps manual scrubbing", () => {
