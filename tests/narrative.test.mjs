@@ -53,7 +53,10 @@ test("construction transition appears once, including in saved endings with both
 });
 
 test("follow-up summary keeps one short reminder of the earlier reply", () => {
-  assert.equal(briefReply("Short stops still matter."), "Short stops still matter.");
+  assert.equal(
+    briefReply("Short stops still matter."),
+    "Short stops still matter.",
+  );
   assert.equal(
     briefReply(
       "Rents rose faster nearby [Brown, PDF p. 9](/research/abc?start=1&end=4). Evictions did not.",
@@ -84,9 +87,16 @@ test("character replies omit UI-owned follow-up offers, including saved replies"
 });
 
 test("mitigation review hides internal instructions while preserving proposed changes", () => {
-  const recommendation = "Your recommendation is Option B with additional pedestrian improvements.";
-  const change = "You mentioned delivery access. Consider whether a loading zone would address that concern.";
-  assert.equal(mitigationNarrative(`Mitigation Gate Review\n\n${recommendation}\n\n${change}\n\nThe application may now set MITIGATION_GATE to RESOLVED and proceed to the hard completion check.`), `${recommendation}\n\n${change}`);
+  const recommendation =
+    "Your recommendation is Option B with additional pedestrian improvements.";
+  const change =
+    "You mentioned delivery access. Consider whether a loading zone would address that concern.";
+  assert.equal(
+    mitigationNarrative(
+      `Mitigation Gate Review\n\n${recommendation}\n\n${change}\n\nThe application may now set MITIGATION_GATE to RESOLVED and proceed to the hard completion check.`,
+    ),
+    `${recommendation}\n\n${change}`,
+  );
   assert.equal(mitigationNarrative(change), change);
   assert.ok(mitigationNarrative("MITIGATION_GATE is RESOLVED").length > 0);
 });

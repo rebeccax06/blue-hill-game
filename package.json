@@ -15,6 +15,7 @@
     "node": ">=22.13"
   },
   "dependencies": {
+    "mini-semantic-search": "0.3.0",
     "pg": "^8.23.1",
     "three": "^0.186.1"
   },

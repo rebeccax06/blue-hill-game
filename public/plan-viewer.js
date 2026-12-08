@@ -1,45 +1,109 @@
+import { escapeHtml } from "./escape-html.js";
 import { northArrow } from "./north-arrow.js";
 import { sectionIllustration } from "./section-illustration.js";
-const escape = (value) =>
-  String(value).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
+
+export function planForSection(
+  section,
+  platformLabel = "Bus platform near Vesta Road",
+) {
+  const plan = section.plan;
+  if (
+    section.number !== 12 ||
+    !plan ||
+    plan.layers.some((layer) => layer.id === "platforms")
+  ) {
+    return plan;
+  }
+  const platform = {
+    id: "platforms",
+    label: platformLabel,
+    image: "/explorer/assets/section-12-layer-platforms.png",
+    color: "#d7b829",
+    pixels: 2547,
+  };
+  return { ...plan, layers: [platform, ...plan.layers] };
+}
+
+const highlightPrompt =
+  "Choose a color to highlight its markings in the original geometry. Click a colored marking for its key.";
+
+function layerDescription(style, section, layer, item) {
+  if (style === "three") {
+    if (layer === "all")
+      return `${section.title}: source-aligned 3D model. Proposal markings follow this block’s drawing. Buildings use Boston GIS footprints and available 2010 heights; alignment and facade details are approximate. Compare Top view with Clear plan.`;
+    return `${item.label} highlighted in the 3D model. Source color groups may combine multiple kinds of features; compare with the original drawing.`;
+  }
+  if (style === "illustrated") {
+    if (layer === "all")
+      return "An illustrated interpretation of this section’s slide notes. Use the feature toggles to focus on bus space, bike space, trees, platforms, or parking. Exact geometry and restrictions are in the source drawing.";
+    if (layer === "red")
+      return "The illustration does not guess where parking is removed. The source drawing shows the affected locations.";
+    return `${item.label} highlighted. Placement and dimensions are illustrative; compare with the source drawing for exact locations.`;
+  }
+  if (!item) return highlightPrompt;
+  const visibility =
+    item.pixels < 10
+      ? "This color is not visibly marked in this section. "
+      : "";
+  const colorNotes = {
+    green:
+      "Green is used for bike space, trees, and added parking; use the original legend to distinguish them.",
+    yellow:
+      "Yellow is used for bus platforms and intersection daylighting; use the original legend to distinguish them.",
+  };
+  const note =
+    colorNotes[layer] ||
+    "The complete drawing and source slide show the detailed annotations.";
+  return `${item.label}. Highlighted from the source drawing’s colors. ${visibility}${note}`;
+}
+
+function planControls(section, plan) {
+  return `<div class="plan-toolbar">
+      <div role="group" aria-label="Street visualization">
+        <button type="button" data-plan-style="three" aria-pressed="true">3D street</button>
+        <button type="button" data-plan-style="illustrated" aria-pressed="false">Street sketch</button>
+        <button type="button" data-plan-style="clear" aria-pressed="false">Clear plan</button>
+        <button type="button" data-plan-style="original" aria-pressed="false">Aerial context</button>
+      </div>
+      <div class="plan-zoom-controls">
+        <button type="button" data-plan-zoom="out" aria-label="Zoom plan out">−</button>
+        <output aria-live="polite">100%</output>
+        <button type="button" data-plan-zoom="in" aria-label="Zoom plan in">+</button>
+        <button type="button" data-plan-zoom="fit">Fit</button>
+      </div>
+    </div>
+    <div class="three-camera-controls" role="group" aria-label="3D camera">
+      <button type="button" data-three-camera="overview" aria-pressed="true">Overview</button>
+      <button type="button" data-three-camera="street" aria-pressed="false">Street level</button>
+      <button type="button" data-three-camera="top" aria-pressed="false">Top view</button>
+      <span>Drag to orbit · pinch to zoom</span>
+    </div>
+    <div class="three-street-view"></div>
+    <div class="plan-canvas-wrap" hidden>
+      <canvas tabindex="0" role="img" aria-label="Interactive design drawing for ${escapeHtml(String(section.title))}. Drag to pan, use plus and minus to zoom, or arrow keys to pan."></canvas>
+      <div class="north-indicator">${northArrow()}
+      </div>
+      <span class="plan-gesture-hint">Drag to pan · + / − to zoom</span>
+      <p class="plan-loading" role="status">Loading the complete drawing…</p>
+    </div>
+    <div class="plan-layer-buttons" role="group" aria-label="Highlight features in the drawing">
+      <button type="button" data-plan-layer="all" aria-pressed="true">All features</button>${plan.layers.map((layer) => `<button type="button" data-plan-layer="${layer.id}" aria-pressed="false"><i style="background:${layer.color}"></i>${escapeHtml(String(layer.label))}</button>`).join("")}
+    </div>
+    <p class="plan-layer-description" aria-live="polite">${highlightPrompt}</p>`;
+}
 
 export function mountPlanViewer(
   root,
   section,
   { initialStyle, onFeature } = {},
 ) {
-  const sourcePlan = section.plan;
-  const plan =
-    section.number === 12 &&
-    sourcePlan &&
-    !sourcePlan.layers.some((l) => l.id === "platforms")
-      ? {
-          ...sourcePlan,
-          layers: [
-            {
-              id: "platforms",
-              label: "Bus platform near Vesta Road",
-              image: "/explorer/assets/section-12-layer-platforms.png",
-              color: "#d7b829",
-              pixels: 2547,
-            },
-            ...sourcePlan.layers,
-          ],
-        }
-      : sourcePlan;
+  const plan = planForSection(section);
   if (!plan) return () => {};
-  const hasModel = Boolean(section.plan);
-  root.innerHTML = `<div class="plan-toolbar"><div role="group" aria-label="Street visualization">${hasModel ? '<button type="button" data-plan-style="three" aria-pressed="true">3D street</button>' : ""}<button type="button" data-plan-style="illustrated" aria-pressed="${!hasModel}">Street sketch</button><button type="button" data-plan-style="clear" aria-pressed="false">Clear plan</button><button type="button" data-plan-style="original" aria-pressed="false">Aerial context</button></div><div class="plan-zoom-controls"><button type="button" data-plan-zoom="out" aria-label="Zoom plan out">−</button><output aria-live="polite">100%</output><button type="button" data-plan-zoom="in" aria-label="Zoom plan in">+</button><button type="button" data-plan-zoom="fit">Fit</button></div></div><div class="three-camera-controls" ${hasModel ? "" : "hidden"} role="group" aria-label="3D camera"><button type="button" data-three-camera="overview" aria-pressed="true">Overview</button><button type="button" data-three-camera="street" aria-pressed="false">Street level</button><button type="button" data-three-camera="top" aria-pressed="false">Top view</button><span>Drag to orbit · pinch to zoom</span></div><div class="three-street-view" ${hasModel ? "" : "hidden"}></div><div class="plan-canvas-wrap" ${hasModel ? "hidden" : ""}><canvas tabindex="0" role="img" aria-label="Interactive design drawing for ${escape(section.title)}. Drag to pan, use plus and minus to zoom, or arrow keys to pan."></canvas><div class="north-indicator">${northArrow()}</div><span class="plan-gesture-hint">Drag to pan · + / − to zoom</span><p class="plan-loading" role="status">Loading the complete drawing…</p></div><div class="plan-layer-buttons" role="group" aria-label="Highlight features in the drawing"><button type="button" data-plan-layer="all" aria-pressed="true">All features</button>${plan.layers.map((layer) => `<button type="button" data-plan-layer="${layer.id}" aria-pressed="false"><i style="background:${layer.color}"></i>${escape(layer.label)}</button>`).join("")}</div><p class="plan-layer-description" aria-live="polite">Choose a color to highlight its markings in the original geometry. Click a colored marking for its key.</p>`;
+  root.innerHTML = planControls(section, plan);
   const canvas = root.querySelector("canvas"),
     ctx = canvas.getContext("2d");
-  let dead = false,
-    style = initialStyle || (hasModel ? "three" : "illustrated"),
+  let disposed = false,
+    style = initialStyle || "three",
     layer = "all",
     zoom = 1,
     panX = 0,
@@ -76,7 +140,7 @@ export function mountPlanViewer(
     };
   };
   const draw = () => {
-    if (dead || style === "three") return;
+    if (disposed || style === "three") return;
     root.querySelector(".north-indicator").hidden = style === "illustrated";
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = "#f9faf5";
@@ -108,7 +172,7 @@ export function mountPlanViewer(
       "data:image/svg+xml;charset=utf-8," +
         encodeURIComponent(sectionIllustration(section, layer)),
     );
-    if (dead || version !== illustrationVersion) return;
+    if (disposed || version !== illustrationVersion) return;
     images.illustrated = image;
     draw();
   };
@@ -138,25 +202,9 @@ export function mountPlanViewer(
           String(button.dataset.planLayer === id),
         ),
       );
-    const item = plan.layers.find((l) => l.id === id);
-    description.textContent = item
-      ? `${item.label}. Highlighted from the source drawing’s colors. ${item.pixels < 10 ? "This color is not visibly marked in this section. " : ""}${id === "green" ? "Green is used for bike space, trees, and added parking; use the original legend to distinguish them." : id === "yellow" ? "Yellow is used for bus platforms and intersection daylighting; use the original legend to distinguish them." : "The complete drawing and source slide show the detailed annotations."}`
-      : "Choose a color to highlight its markings in the original geometry. Click a colored marking for its key.";
-    if (style === "three") {
-      threeViewer?.setFeature(layer);
-      description.textContent =
-        layer === "all"
-          ? `${section.title}: source-aligned 3D model. Proposal markings follow this block’s drawing. Buildings use Boston GIS footprints and available 2010 heights; alignment and facade details are approximate. Compare Top view with Clear plan.`
-          : `${item.label} highlighted in the 3D model. Source color groups may combine multiple kinds of features; compare with the original drawing.`;
-    }
-    if (style === "illustrated") {
-      description.textContent =
-        layer === "all"
-          ? "An illustrated interpretation of this section’s slide notes. Use the feature toggles to focus on bus space, bike space, trees, platforms, or parking. Exact geometry and restrictions are in the source drawing."
-          : layer === "red"
-            ? "The illustration does not guess where parking is removed. The source drawing shows the affected locations."
-            : `${item.label} highlighted. Placement and dimensions are illustrative; compare with the source drawing for exact locations.`;
-    }
+    const item = plan.layers.find((layer) => layer.id === id);
+    if (style === "three") threeViewer?.setFeature(id);
+    description.textContent = layerDescription(style, section, layer, item);
     if (style === "illustrated") refreshIllustration();
     canvas.setAttribute(
       "aria-label",
@@ -196,21 +244,18 @@ export function mountPlanViewer(
         changeZoom(1);
       }),
   );
-  root
-    .querySelectorAll("[data-plan-zoom]")
-    .forEach(
-      (button) =>
-        (button.onclick = () =>
-          changeZoom(
-            button.dataset.planZoom === "fit"
-              ? 1
-              : (style === "three"
-                  ? Number(
-                      root.querySelector(".three-street-view").dataset.zoom,
-                    ) || zoom
-                  : zoom) + (button.dataset.planZoom === "in" ? 0.5 : -0.5),
-          )),
-    );
+  root.querySelectorAll("[data-plan-zoom]").forEach((button) => {
+    button.onclick = () => {
+      const action = button.dataset.planZoom;
+      if (action === "fit") return changeZoom(1);
+      const currentZoom =
+        style === "three"
+          ? Number(root.querySelector(".three-street-view").dataset.zoom) ||
+            zoom
+          : zoom;
+      changeZoom(currentZoom + (action === "in" ? 0.5 : -0.5));
+    };
+  });
   const resize = () => {
     const bounds = canvas.getBoundingClientRect();
     width = bounds.width;
@@ -319,7 +364,7 @@ export function mountPlanViewer(
       ...plan.layers.map((l) => [l.id, l.image]),
     ].map(async ([key, src]) => {
       const image = await load(src);
-      if (dead) return;
+      if (disposed) return;
       images[key] = image;
       if (plan.layers.some((l) => l.id === key)) {
         const mask = document.createElement("canvas");
@@ -332,47 +377,46 @@ export function mountPlanViewer(
     }),
   )
     .then(() => {
-      if (dead) return;
+      if (disposed) return;
       root.querySelector(".plan-loading").remove();
       canvas.dataset.ready = "true";
       draw();
     })
     .catch(() => {
-      if (dead) return;
+      if (disposed) return;
       root.querySelector(".plan-loading").textContent =
         "The interactive plan could not load. The original drawing is available alongside.";
     });
-  if (hasModel)
-    import("./street-three.js")
-      .then((module) =>
-        module.mountStreetThree(
-          root.querySelector(".three-street-view"),
-          section,
-          setLayer,
-        ),
-      )
-      .then((viewer) => {
-        if (dead) {
-          viewer.dispose();
-          return;
-        }
-        threeViewer = viewer;
-        viewer.setFeature(layer);
-        viewer.setZoom(zoom);
-      })
-      .catch(() => {
-        if (dead) return;
-        root.querySelector(".three-street-view").innerHTML =
-          '<p class="three-loading">The 3D view could not start. Use Street sketch or Clear plan to explore this section.</p>';
-        root.querySelector(".three-street-view").dataset.error = "true";
-      });
+  import("./street-three.js")
+    .then((module) =>
+      module.mountStreetThree(
+        root.querySelector(".three-street-view"),
+        section,
+        setLayer,
+      ),
+    )
+    .then((viewer) => {
+      if (disposed) {
+        viewer.dispose();
+        return;
+      }
+      threeViewer = viewer;
+      viewer.setFeature(layer);
+      viewer.setZoom(zoom);
+    })
+    .catch(() => {
+      if (disposed) return;
+      root.querySelector(".three-street-view").innerHTML =
+        '<p class="three-loading">The 3D view could not start. Use Street sketch or Clear plan to explore this section.</p>';
+      root.querySelector(".three-street-view").dataset.error = "true";
+    });
   resize();
   changeZoom(1);
   if (initialStyle)
     root.querySelector(`[data-plan-style="${initialStyle}"]`)?.click();
   setLayer("all");
   return () => {
-    dead = true;
+    disposed = true;
     observer.disconnect();
     pointers.clear();
     threeViewer?.dispose();

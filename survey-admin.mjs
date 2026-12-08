@@ -84,7 +84,12 @@ async function jsonBody(req, limit = 4096) {
     throw Object.assign(Error("Invalid JSON."), { status: 400 });
   }
 }
-export async function handleSurveyAdmin(req, res, originAllowed, generatePreview) {
+export async function handleSurveyAdmin(
+  req,
+  res,
+  originAllowed,
+  generatePreview,
+) {
   const pathname = new URL(req.url, "http://localhost").pathname;
   if (!pathname.startsWith("/api/admin/")) return false;
   const password = process.env.ADMIN_PASSWORD;

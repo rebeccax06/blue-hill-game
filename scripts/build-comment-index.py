@@ -1,62 +1,208 @@
-"""Rebuild the local discussion index from the supplied workbook (standard library only)."""
-import json, re, zipfile, datetime
-import xml.etree.ElementTree as E
+"""Rebuild public/comment-index.json from the community sources in info/.
+
+Sources:
+  - Reddit comments BHA.xlsx: one entry per comment row, plus the codebook.
+  - Notes from two public meetings (.docx): one entry per paragraph of the
+    public Q&A, with long paragraphs split at each new speaker. The officials'
+    presentations go to the experts' research index instead (index-papers.py).
+
+Topic tags are keyword suggestions, not verified coding. Standard library only.
+"""
+
+import datetime
+import json
+import re
+import zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
+
+from meeting_notes import INFO, MEETINGS, qa_paragraphs
+
 ROOT = Path(__file__).resolve().parent.parent
-ns = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
-with zipfile.ZipFile(ROOT / 'info/Reddit comments BHA.xlsx') as z:
-    strings = [''.join(x.itertext()) for x in E.fromstring(z.read('xl/sharedStrings.xml')).findall('m:si', ns)]
-    def rows(sheet):
-        out = []
-        for row in E.fromstring(z.read(f'xl/worksheets/sheet{sheet}.xml')).findall('.//m:row', ns):
-            cells = {}
-            for c in row:
-                v = c.find('m:v', ns)
-                val = v.text if v is not None else ''
-                if c.get('t') == 's': val = strings[int(val)]
-                cells[re.sub(r'\d', '', c.get('r'))] = val
-            out.append((int(row.get('r')), cells))
-        return out
-    source = rows(1)
-    codebook = [{'code': c.get('B'), 'definition': c.get('C')} for _, c in rows(2)[1:] if c.get('B')]
-patterns = {
-    'Bus': r'\bbus(?:es)?\b|\b28\b|\btransit\b', 'Rail': r'\brail\b|subway|trolley|\btrain',
-    'Reliability': r'reliab|late|delay|slow|commut|wait|frequen',
-    'Parking': r'park|loading|deliver|curb', 'Traffic': r'traffic|congest|driv|\bcars?\b',
-    'Safety': r'safe|crash|cross|speed|pedestrian', 'Bikes': r'bik|cycl',
-    'Accessibility': r'disab|wheelchair|elder|senior|accessib',
-    'Displacement': r'displac|priced out|push.*out|rent|landlord|gentrif',
-    'Affordability': r'afford|rent|housing|landlord', 'Gentrification': r'gentrif|property value',
-    'Trust': r'trust|promise|skeptic|mbta|\bcity\b',
-    'Engagement': r'meeting|outreach|engag|consult|town hall',
-    'Representation': r'represent|survey|majority|minority|community|resident',
-    'Equity': r'equit|inequal|underserv|investment', 'Race': r'\bblack\b|racis|racial',
-    'Neighborhood identity': r'cultur|longtime|neighborhood|mattapan',
-    'Funding': r'fund|budget|money|cost|\$', 'Evidence': r'data|evidence|survey|statistic|ridership',
-    'Urgency': r'\bnow\b|urgent|today', 'Delay': r'delay|postpone|wait',
-    'Future planning': r'future|decade|long.term', 'Access': r'access|school|jobs?|business',
-    'Media framing': r'media|article|headline|coverage',
-    'Polarization': r'nimby|idiot|stupid|outsider', 'Responsibility': r'responsib|agency|agencies|state',
+OUTPUT = ROOT / "public/comment-index.json"
+
+WORKBOOK = "Reddit comments BHA.xlsx"
+NEW_SPEAKER = re.compile(r"\s+(?=(?:Next Qs?|Next|Q|Comment/not question):\s)")
+
+TOPIC_PATTERNS = {
+    "Bus": r"\bbus(?:es)?\b|\b28\b|\btransit\b",
+    "Rail": r"\brail\b|subway|trolley|\btrain",
+    "Reliability": r"reliab|late|delay|slow|commut|wait|frequen",
+    "Parking": r"park|loading|deliver|curb",
+    "Traffic": r"traffic|congest|driv|\bcars?\b",
+    "Safety": r"safe|crash|cross|speed|pedestrian",
+    "Bikes": r"bik|cycl",
+    "Accessibility": r"disab|wheelchair|elder|senior|accessib",
+    "Displacement": r"displac|priced out|push.*out|rent|landlord|gentrif",
+    "Affordability": r"afford|rent|housing|landlord",
+    "Gentrification": r"gentrif|property value",
+    "Trust": r"trust|promise|skeptic|mbta|\bcity\b",
+    "Engagement": r"meeting|outreach|engag|consult|town hall",
+    "Representation": r"represent|survey|majority|minority|community|resident",
+    "Equity": r"equit|inequal|underserv|investment",
+    "Race": r"\bblack\b|racis|racial",
+    "Neighborhood identity": r"cultur|longtime|neighborhood|mattapan",
+    "Funding": r"fund|budget|money|cost|\$",
+    "Evidence": r"data|evidence|survey|statistic|ridership",
+    "Urgency": r"\bnow\b|urgent|today",
+    "Delay": r"delay|postpone|wait",
+    "Future planning": r"future|decade|long.term",
+    "Access": r"access|school|jobs?|business",
+    "Media framing": r"media|article|headline|coverage",
+    "Polarization": r"nimby|idiot|stupid|outsider",
+    "Responsibility": r"responsib|agency|agencies|state",
 }
-comments=[]; thread=''
-for row,c in source[1:]:
-    thread=c.get('A') or thread
-    if not c.get('C','').strip(): continue
-    text=c['C'].strip(); parent=re.search(r'reply to\s*(?:id\s*)?(\d+)', c.get('F',''), re.I)
-    comments.append({'id': f'reddit-{row}', 'sourceId':c.get('B'), 'row':row, 'thread':thread,
-        'text':text, 'author':c.get('D',''), 'date':(datetime.date(1899,12,30)+datetime.timedelta(days=float(c['E']))).isoformat() if c.get('E') else None,
-        'note':c.get('F',''), 'replyTo':parent.group(1) if parent else None,
-        'topics':[tag for tag,pattern in patterns.items() if re.search(pattern,text,re.I)]})
-people = {
-'Malik':['Bus','Reliability','Access'], 'Simone':['Bus','Reliability','Access','Engagement'], 'Denise':['Parking','Accessibility'], 'Marisol':['Parking','Access','Funding'],
-'Angela':['Traffic','Parking','Access'], 'Gloria':['Displacement','Affordability','Gentrification','Neighborhood identity'],
-'Raymond':['Trust','Engagement','Responsibility','Evidence'], 'Tiana':['Safety','Bus','Access'],
+
+# Topics for the original residents. Other characters get topics that match
+# their role and guidance in public/content.json.
+PEOPLE_TOPICS = {
+    "Malik": ["Bus", "Reliability", "Access"],
+    "Simone": ["Bus", "Reliability", "Access", "Engagement"],
+    "Denise": ["Parking", "Accessibility"],
+    "Marisol": ["Parking", "Access", "Funding"],
+    "Angela": ["Traffic", "Parking", "Access"],
+    "Gloria": [
+        "Displacement",
+        "Affordability",
+        "Gentrification",
+        "Neighborhood identity",
+    ],
+    "Raymond": ["Trust", "Engagement", "Responsibility", "Evidence"],
+    "Tiana": ["Safety", "Bus", "Access"],
 }
-content=json.loads((ROOT/'public/content.json').read_text())
-for p in content['people']+content['experts']:
-    if p['name'] not in people:
-        words=(p['role']+' '+p['guidance']).lower()
-        people[p['name']]=[tag for tag,pattern in patterns.items() if re.search(pattern,words,re.I)]
-index={'source':'Reddit comments BHA.xlsx','method':'Keyword suggestions using the supplied codebook; topic matches are not verified coding or a representative survey. Characters are fictional and are not Reddit authors.', 'codebook':codebook,'peopleTopics':people,'comments':comments}
-(ROOT/'public/comment-index.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
-print(f'Indexed {len(comments)} comments across {len(set(c["thread"] for c in comments))} threads.')
+
+
+def topics_for(text):
+    return [
+        topic
+        for topic, pattern in TOPIC_PATTERNS.items()
+        if re.search(pattern, text, re.I)
+    ]
+
+
+def read_workbook(path):
+    """Return the comment rows and the codebook rows of the Reddit workbook."""
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    with zipfile.ZipFile(path) as workbook:
+        shared = ET.fromstring(workbook.read("xl/sharedStrings.xml"))
+        strings = ["".join(item.itertext()) for item in shared.findall("m:si", ns)]
+
+        def rows(sheet):
+            xml = ET.fromstring(workbook.read(f"xl/worksheets/sheet{sheet}.xml"))
+            result = []
+            for row in xml.findall(".//m:row", ns):
+                cells = {}
+                for cell in row:
+                    value = cell.find("m:v", ns)
+                    text = value.text if value is not None else ""
+                    if cell.get("t") == "s":
+                        text = strings[int(text)]
+                    column = re.sub(r"\d", "", cell.get("r"))
+                    cells[column] = text
+                result.append((int(row.get("r")), cells))
+            return result
+
+        return rows(1), rows(2)
+
+
+def reddit_comments(rows):
+    comments = []
+    thread = ""
+    for row, cells in rows[1:]:
+        thread = cells.get("A") or thread
+        text = cells.get("C", "").strip()
+        if not text:
+            continue
+        parent = re.search(r"reply to\s*(?:id\s*)?(\d+)", cells.get("F", ""), re.I)
+        date = None
+        if cells.get("E"):
+            excel_epoch = datetime.date(1899, 12, 30)
+            date = (
+                excel_epoch + datetime.timedelta(days=float(cells["E"]))
+            ).isoformat()
+        comments.append(
+            {
+                "id": f"reddit-{row}",
+                "sourceId": cells.get("B"),
+                "row": row,
+                "thread": thread,
+                "text": text,
+                "author": cells.get("D", ""),
+                "date": date,
+                "note": cells.get("F", ""),
+                "replyTo": parent.group(1) if parent else None,
+                "topics": topics_for(text),
+                "kind": "reddit",
+                "source": WORKBOOK,
+            }
+        )
+    return comments
+
+
+def meeting_comments(meeting):
+    comments = []
+    for number, text in qa_paragraphs(meeting):
+        parts = NEW_SPEAKER.split(text)
+        for index, part in enumerate(parts, start=1):
+            if len(part) < 20:
+                continue
+            suffix = f"-{index}" if len(parts) > 1 else ""
+            comments.append(
+                {
+                    "id": f"{meeting['id']}-p{number}{suffix}",
+                    "row": number,
+                    "thread": meeting["thread"],
+                    "text": part,
+                    "author": f"Notes by {meeting['noteTaker']}",
+                    "date": meeting["date"],
+                    "topics": topics_for(part),
+                    "kind": "meeting",
+                    "source": meeting["file"],
+                }
+            )
+    return comments
+
+
+def people_topics():
+    people = dict(PEOPLE_TOPICS)
+    content = json.loads((ROOT / "public/content.json").read_text())
+    for person in content["people"] + content["experts"]:
+        if person["name"] not in people:
+            people[person["name"]] = topics_for(
+                person["role"] + " " + person["guidance"]
+            )
+    return people
+
+
+def main():
+    comment_rows, codebook_rows = read_workbook(INFO / WORKBOOK)
+    codebook = [
+        {"code": cells.get("B"), "definition": cells.get("C")}
+        for _, cells in codebook_rows[1:]
+        if cells.get("B")
+    ]
+    reddit = reddit_comments(comment_rows)
+    meetings = [comment for m in MEETINGS for comment in meeting_comments(m)]
+    index = {
+        "sources": [WORKBOOK] + [meeting["file"] for meeting in MEETINGS],
+        "method": (
+            "Reddit comments and the public Q&A at two meetings in September 2026. "
+            "Meeting entries are note-takers’ summaries of what was said, not transcripts. "
+            "Topics are keyword suggestions using the supplied codebook, not verified coding "
+            "or a representative survey. Characters are fictional and are not the "
+            "commenters or speakers."
+        ),
+        "codebook": codebook,
+        "peopleTopics": people_topics(),
+        "comments": reddit + meetings,
+    }
+    OUTPUT.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
+    threads = {comment["thread"] for comment in reddit}
+    print(f"Indexed {len(reddit)} Reddit comments across {len(threads)} threads.")
+    print(
+        f"Indexed {len(meetings)} meeting-notes entries from {len(MEETINGS)} meetings."
+    )
+
+
+if __name__ == "__main__":
+    main()

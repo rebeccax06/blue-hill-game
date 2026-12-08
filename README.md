@@ -1,152 +1,178 @@
-# Blue Hill Avenue: Who Gets the Street?
+# Who Gets the Street?
 
-An interactive implementation of the Bluehill Avenue game.
+In this game, students decide how to share limited street space on Boston’s Blue Hill Avenue. They pick a design, interview residents and experts, respond to public pressure, recommend a final package, and see a simulated five-year outcome.
 
 ## Run locally
 
-Requires Node.js 22.13 or later with built-in SQLite and FTS5.
+Use Node.js 22.13 or newer, which includes SQLite with FTS5. From the repo root, run
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-Open the URL printed in your terminal (normally **http://localhost:3000**). If the port is occupied, the server automatically tries the next available port, up to 20 ports. You can set the starting port with `PORT=3001 npm run dev`.
+Open the URL printed in the terminal, normally http://localhost:3000. If that port is busy, the server tries the next 19 ports. Setting `PORT` turns this off and uses exactly that port.
 
-## Enable AI dialogue
+The repo includes the finished maps, models, comment index, and research index, so the game runs without Python or any API key. Without a key, characters share prerecorded introductions and say so.
 
-Copy the example configuration and add your own API key:
+## Configure
+
+Copy the example settings and fill in the ones you need, then restart the server.
 
 ```sh
 cp .env.example .env
 ```
 
-Edit `.env`:
+| Setting                                         | Purpose                                                                                                                                                                                                                                    |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `CLAUDE_API_KEY`                                | Turns on live interviews, synthesis, review, and endings through the [Claude Messages API](https://platform.claude.com/docs/en/api/messages/create). `ANTHROPIC_API_KEY` also works. The street panel shows **Claude dialogue connected**. |
+| `CLAUDE_MODEL`                                  | Defaults to `claude-sonnet-4-6`.                                                                                                                                                                                                           |
+| `ELEVENLABS_API_KEY`                            | Turns on **Read aloud**. Needs Text to Speech access. `ELEVEN_LABS_API_KEY` also works. Optional `ELEVENLABS_VOICE_ID` and `ELEVENLABS_MODEL` (default `eleven_multilingual_v2`).                                                          |
+| `DATABASE_URL`                                  | Supabase PostgreSQL connection for survey responses and admin settings. Without it, both are saved to private local files.                                                                                                                 |
+| `ADMIN_PASSWORD`                                | Password for `/admin`, at least 12 characters. When it is unset, local development on 127.0.0.1 accepts any password.                                                                                                                      |
+| `RESPONSE_DATA_DIR`, `COLLECTION_SETTINGS_PATH` | Where file storage keeps responses (default `data/responses/`) and the collection switch (default `data/collection-settings.json`). Use a persistent disk when hosting without a database.                                                 |
+| `SURVEY_CONFIG_PATH`                            | Alternative to `data/surveys.json`.                                                                                                                                                                                                        |
+| `PORT`, `HOST`                                  | Server address. `HOST` defaults to 127.0.0.1 locally and 0.0.0.0 on Render.                                                                                                                                                                |
+| `PUBLIC_ORIGIN`                                 | The game’s exact origin when using a custom domain. Render’s own URL is allowed automatically.                                                                                                                                             |
+| `NODE_EXTRA_CA_CERTS`                           | Path to Supabase’s CA certificate, if your environment needs it for verified TLS.                                                                                                                                                          |
 
-```dotenv
-CLAUDE_API_KEY=your-key-here
-CLAUDE_MODEL=claude-sonnet-4-6
-PORT=3000
+All keys stay on the server and are never sent to the browser.
+
+## How characters answer
+
+Each interview allows one question and one optional follow-up. Application code, not the model, controls the game’s stages.
+
+**Residents** answer in character from `data/specification.txt`, the selected block’s proposal notes, and up to four related community comments from `public/comment-index.json`. Comments are chosen by matching the character’s topics and the words in the question. They come from Reddit and from the public Q&A at two September 2026 meetings. Claude is told to treat them as unverified public opinion, and fictional characters are never presented as the real commenters.
+
+**Experts** search the research index in `data/papers.sqlite` for each question:
+
+1. The search combines meaning, using a bundled embedding model, with keyword matches. It keeps up to four passages above a relevance threshold, at most two from one source. A follow-up can reuse the passage cited in the previous answer.
+2. Claude receives the passages split into numbered excerpts. Each claim it cites names a passage and an excerpt number, so every citation is verbatim.
+3. The game checks every citation. If a check fails, Claude gets one retry. If that fails too, or nothing relevant was found, the expert gives a general answer without study claims, and the game adds a note that it couldn’t find a passage to cite.
+4. Each citation links to the passage with the cited words highlighted.
+
+The index has two kinds of source. Studies are cited like “Freemark et al., 2025, PDF p. 56”. The officials’ presentations from the two meetings are cited like “Sept 30, 2026 town hall notes, para. 17”. Experts must attribute meeting claims to the speaker and present them as stated plans, not findings.
+
+## Update the sources
+
+The source files live in two git-ignored folders: research PDFs in `UROP Papers/`, and the proposal PDFs, Reddit workbook, and meeting notes (`.docx`) in `info/`. Rebuilding needs Python 3.
+
+**Research index.** Put text-based PDFs in `UROP Papers/`, then run
+
+```sh
+python3 -m pip install pymupdf
+npm run papers:import
 ```
 
-Restart the server. The street panel will say **Claude dialogue connected**. The key stays on the server; never put it in a browser file. The implementation uses the [Claude Messages API](https://platform.claude.com/docs/en/api/messages/create). The model is configurable with CLAUDE_MODEL. ANTHROPIC_API_KEY is also accepted.
+Scanned PDFs need OCR first. The import also adds the officials’ presentations from the meeting notes listed in `scripts/meeting_notes.py`. Unchanged sources keep their citation links. A running server picks up the new index on its next search. Commit the updated `data/papers.sqlite` when you deploy.
 
-Without a key, the game runs in **offline preview mode**. Characters explicitly share prerecorded introductions rather than claiming to generate answers. Synthesis and outcomes are assembled from the source and actual recorded choices. Live API calls were not tested without a configured key.
+**Community comments.** Run `python3 scripts/build-comment-index.py`, which uses only the standard library. It reads `info/Reddit comments BHA.xlsx` and the public Q&A from the meeting notes. The note-takers’ own commentary is left out. Topic tags are keyword suggestions, not verified coding. `python3 scripts/export-comment-csv.py` writes the tags to `outputs/community-comment-classification.csv` for review.
 
-### Papers for expert interviews
+**Block explorer and 3D models.** See [Build the block explorer](#3-build-the-block-explorer) below.
 
-The original PDFs live in `UROP Papers/`. The searchable SQLite database, `data/papers.sqlite`, contains their extracted text, filename, and PDF page numbers. Each live expert question runs a full-text search and sends up to four passages to Claude. A follow-up can revisit the previous source. Each study citation opens a passage with the supporting words highlighted. Research in other cities can inform discussion, but a block-specific forecast requires local evidence.
+## Voice
 
-To add or replace a paper, put its text-based PDF in `UROP Papers/` and run `npm run papers:import`. The importer uses Python 3, PyMuPDF (`python3 -m pip install pymupdf`), and SQLite with FTS5. Scanned PDFs need OCR first. The game can run directly from the included database, without Python or an embeddings service. Include the updated database in your deployment. Re-imports reuse unchanged papers and preserve earlier citation links. The two Word files are meeting notes and are outside the research index.
+Expand **Voice** and turn it on to show **Start microphone** and **Read aloud**. Read aloud needs `ELEVENLABS_API_KEY`. Narration text is sent to ElevenLabs, and up to 20 clips are cached in server memory. The microphone uses the browser’s own speech recognition, which needs a supporting browser, microphone permission, and localhost or HTTPS. The game does not record or store audio.
 
-## Text and voice
+## Collect survey responses
 
-Expand **Voice**, then turn its switch on to reveal **Start microphone** and **Read aloud**. Turning it off stops listening and playback. Start the microphone to dictate into the current answer or say “choose option A”, B, or C when design cards are visible. Review and confirm or send manually; text remains editable.
+Open `/admin` on the game’s URL and sign in. Use **Save player data** to turn collection on or off; turning it off stops future saves and keeps existing records. Use **Survey questions** to edit the pre-game and post-game surveys. Saving creates a new survey version. Reload open game tabs after editing. The defaults are in `data/surveys.json`.
 
-Choose a paragraph from the narration menu or press its ▶ button to start there. Narration continues through the following paragraphs. Pause/resume stays beside Read aloud while a clip is playing. Expand **Playback options** for paragraph selection, 0.75×–2× speed, and a position slider.
+When collection is on, the game saves survey answers and the full play record: choices, interview transcripts, reflections, the generated text, and field notes. Records are sent when a survey is completed and at the end of the game. Without `DATABASE_URL`, they are saved privately in `data/responses/`. No public endpoint reads them.
 
-Read aloud uses ElevenLabs through the local server. Set `ELEVENLABS_API_KEY` in `.env` (`ELEVEN_LABS_API_KEY` is also accepted), then restart the server. Optional `ELEVENLABS_VOICE_ID` selects a voice. `ELEVENLABS_MODEL` defaults to `eleven_multilingual_v2`. The API key needs Text to Speech access. Narration text is sent to ElevenLabs; up to 20 generated clips are cached in server memory to avoid repeated charges. The key stays on the server.
+### Supabase setup
 
-Microphone input uses browser speech recognition without a paid transcription API. It requires a supporting browser, microphone permission, and localhost or HTTPS. The app does not record or store audio; dictated text becomes part of saved answers. Unsupported browsers retain typing and ElevenLabs playback. Real microphone and speaker behavior needs manual testing on the target devices.
+1. Create a Supabase project. In its SQL Editor, run the files in `supabase/migrations/` in order: `001_game_responses.sql`, `002_game_settings.sql`, and `003_survey_questions.sql`. Collection starts off.
+2. Open **Connect → Session pooler** and copy the URI. Replace the password placeholder, URL-encoding special characters. Set it as `DATABASE_URL` with `sslmode=verify-full`. Never turn off certificate verification.
+3. Set `ADMIN_PASSWORD`, restart or redeploy, and turn on collection at `/admin`. Submit a test survey and check **Table Editor → game_responses**.
 
-## Section explorer
+When a database is configured, failed saves never fall back to files. The player’s answers stay in the browser so they can retry. See the [Supabase connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres).
 
-Choose **Explore the avenue** on the welcome screen or in the header. Select any of the 20 numbered blocks on the clickable corridor diagram, or search by street/landmark. The explorer opens at section 12, Harvard Street to Vesta Road / Happy Supermarket. Click model features or use Overview, Street level, and Top view cameras.
+### Troubleshooting saves
 
-Explore all 20 blocks in 3D, highlight proposal features, and compare with Street sketch, Clear plan, or Aerial context. Drag to orbit and scroll or pinch to zoom. The 3D models combine proposal drawings with Boston GIS buildings; alignment and visual details are approximate. Use Clear plan or Aerial context for the original design geometry.
+Server logs report `Survey save failed` with a diagnostic code, without connection strings or player text.
 
-The complete embedded drawings are extracted directly from the September 2026 PDF, including areas covered by slide legends. The clear view reduces faded aerial detail and emphasizes original linework; it preserves the drawing geometry. Color matching is a visual aid, not semantic reconstruction: green combines bike space, trees, and added parking, and yellow combines platforms and daylighting. The original drawing, full source slide with its legend, and related existing/proposed renderings remain available alongside.
-
-All rendered assets and metadata are included in `public/explorer/`. The Three.js runtime is installed with `npm install` and served locally from a small explicit module allowlist; no CDN or external model service is needed. To regenerate after replacing the source PDFs in `info/`, run `python3 scripts/build-explorer.py` with PyMuPDF, Pillow, and NumPy installed. This also runs `scripts/build-plan-assets.py` to recover the complete drawings and create high-contrast plans and source-color highlight masks. Run `python3 scripts/build-street-model.py` (also requires SciPy and Shapely) to regenerate all 20 models from the source-color masks. Colored boundaries are traced and simplified within 1.5 source pixels. Existing context comes from the [City of Boston building layer](https://gis.bostonplans.org/hosting/rest/services/Boston_Buildings/FeatureServer/9) and [Boston street segments](https://gisportal.boston.gov/arcgis/rest/services/Infrastructure/OpenData/MapServer/8). The available `BLDG_HGT_2010` field is converted from feet to meters; it is historical context and may differ from present buildings. Offline snapshots and the editable image/GIS intersection controls live in `data/neighborhood/`. Refresh with `python3 scripts/fetch-neighborhood.py`, then regenerate all models. `scripts/build-neighborhood-context.py` adds the GIS context after the proposal tracing pass. The visualization is not a CAD model.
-
-## Included
-
-- The three defensible base options, thirteen starting priorities, eight residents, six optional experts, and thirteen authorized amendments from the source document.
-- Responsive, original SVG street illustrations with perspective views, labeled callouts, proportional street-space strips, lane explanations, and selected physical amendment markers. Both major-redesign illustrations retain bike space; C visibly allocates more room to parking and loading, while B has more bike and public space. T
-- Illustrated characters, player-authored questions, AI responses grounded in the specification, and one optional follow-up per consultation.
-- Three distinct resident interviews, zero to three experts, initial-option-specific public pressure, personalized synthesis, final recommendation, sequential benefit/cost questions, and mandatory review of proposed changes before implementation.
-- An animated before/after street reveal at Five Years Later, with replay, a manual slider, and reduced-motion support in perspective view.
-- Balanced five-year outcomes based on the frozen final package, followed by four sequential feedback prompts. No scores, winning option, votes, or persuasion meters.
-- Browser-local progress, a field notebook, downloadable notes, and an explicit restart confirmation.
-
-The interface makes selections through buttons rather than requiring conversational parsing of policy names. During mitigation review, the player explicitly chooses whether to revise the package; suggested amendments are never automatically added. AI generation controls prose, while application logic controls stage transitions and completion gates.
-
-## Focused game layout
-
-Interviews, expert selection, priorities, pressure, reflections, and follow-up questions put the current task first, with the map available under **View your block & proposal**. Initial design comparison, resident selection, and final recommendation keep the map beside the task. The five-year outcome and final reflection keep the simulated before/after street visible beside the question on desktop and above it on mobile; the actual block proposal remains available for comparison. Feature cards show a one-sentence summary, with the full source note under **Proposal details**. Resident actions appear only when they can start an eligible interview or draft a question for the current resident. Commitment controls appear only during recommendation editing; selected commitments can still be reviewed afterward.
-
-## Interactive in-game block views
-
-All 20 blocks use their own 3D neighborhood model during play. The selected block stays visible during design selection, resident selection, and recommendation editing, and remains available under **View your block & proposal** during focused tasks. Each block has its own proposal notes, feature highlights, and drafted interview questions. Block 12 retains its detailed Happy Supermarket access and Vesta Road platform guide. Clear plan and aerial context remain available beside the 3D controls. The five-year outcome includes an expandable 3D comparison with the frozen final block’s actual proposal; the before/after policy illustration remains explicitly simulated.
-
-During resident selection, feature cards can open an eligible interview with a drafted question. During an interview, the current resident’s feature button drafts a question for review before sending. During the final recommendation, feature cards add or remove authorized commitments, with the same two-amendment cap and confirmation step. Selected commitments remain visible beside the drawing without altering its source geometry. The same feature actions and two-amendment cap apply to every block.
-
-## Community sources and block focus
-
-The block chosen in the explorer stays alongside the game with its exact proposal plan and topic details. It grounds AI conversations and is saved in the final package and field notes. You can change the focus before confirming a recommendation; afterward the focus stays fixed. A/B/C remain simulated policy approaches rather than alternate source engineering plans.
-
-`public/comment-index.json` indexes all 232 supplied Reddit comments, including original workbook rows, thread titles, source IDs, authors, dates, reply references, and suggested topics based on the workbook codebook. Rebuild with `python3 scripts/build-comment-index.py`. Topic matching is heuristic, not verified qualitative coding. Each character shows related themes and a searchable source panel. AI dialogue receives up to four relevant comments as unverified public opinion, alongside canonical block facts. Fictional residents are never presented as the real commenters. Reddit comments are not a representative survey.
+- `DB_AUTH`: check the database password and pooler username in `DATABASE_URL`.
+- `DB_TLS`: configure the Supabase CA certificate with `NODE_EXTRA_CA_CERTS`.
+- `DB_SCHEMA`: run the migrations in the same project as `DATABASE_URL`.
+- `DB_PERMISSION`: check that the database role can insert and update `game_responses`.
+- `DB_CONNECTION`, `DB_CONFIG`: check the pooler host, port, database name, and that the project is running.
+- `FILE_STORAGE`: check write access and disk space for file storage.
 
 ## Data and privacy
 
-Progress and notes are saved in this browser's local storage. AI mode sends the question, selected block, relevant indexed comment excerpts, and game context through the local server to Claude. Ending generation receives only the final package, so interview choices and reflections do not determine outcomes. When `collectionEnabled` is on, survey completion saves the research record described below to the configured backend storage. When off, no research record is stored. There is no submission to Boston or the MBTA. The optional Google Fonts stylesheet can be removed for a fully local offline presentation; system font fallbacks are provided.
+Progress and notes are saved in the browser’s local storage. With a Claude key, the server sends Claude the question, the selected block, related comment or research excerpts, and game context. The ending receives only the final package. Nothing is submitted to the City of Boston or the MBTA. Remove the optional Google Fonts stylesheet for a fully offline presentation.
 
-## Validation
+## Test
 
 ```sh
 npm test
 ```
 
-Tests cover completion gates, unresolved follow-ups, the two-amendment cap, frozen-package snapshots, content completeness, visual variations, static/API routes, and transparent offline behavior. The section explorer was also checked in headless Chrome at desktop and mobile widths. Run `node scripts/qa-neighborhood.mjs` for all 20 full 3D models, cameras, highlighting, source comparison, and mobile checks. `node scripts/qa-game-3d.mjs` checks the in-game views for all blocks, interviews, commitments, frozen outcomes, and mobile layouts. `node scripts/qa-admin.mjs` checks admin login, live collection controls, persistence, and mobile layout. `node scripts/qa-collection.mjs` checks transcript submission, retries, collection controls, and question-free collection using temporary local storage. `node scripts/qa-explorer.mjs` covers the longer game journey; set `CHROME_PATH` if Chrome is installed elsewhere. Screenshots are saved in your system temporary directory.
+The browser checks need Chrome. Set `CHROME_PATH` if it is installed somewhere unusual. Screenshots go to the system temporary folder.
 
-Source text: `data/specification.txt`. Browser content: `public/content.json`. Original Word file is not required at runtime.
+- `node scripts/qa-neighborhood.mjs`: all 20 3D block models, cameras, highlights, and mobile layouts.
+- `node scripts/qa-game-3d.mjs`: in-game block views, interviews, commitments, and outcomes.
+- `node scripts/qa-explorer.mjs`: a longer play-through.
+- `node scripts/qa-admin.mjs`: admin sign-in, collection controls, and survey editing.
+- `node scripts/qa-collection.mjs`: response saving, retries, and collection settings.
 
-## Surveys and response storage
+Format with `npm run format`. Python scripts use [Black](https://black.readthedocs.io/): `uvx black scripts/`.
 
-Use **`/admin`** on your game’s URL to turn collection on or off. Sign in, change **Save player data**, and click **Save collection setting**. Supabase stores the setting across deployments; changes take effect for future saves without editing JSON or redeploying. Turning collection off does not delete existing records.
+## Recreate it for another town
 
-One-time setup: run `supabase/migrations/002_game_settings.sql` in Supabase’s SQL Editor and set `ADMIN_PASSWORD` (at least 12 characters) in Render’s environment, then deploy the admin-page code. The migration starts collection off. Local development on `127.0.0.1` accepts any password when `ADMIN_PASSWORD` is unset. Sessions use an eight-hour signed, HttpOnly, SameSite cookie, with secure cookies over HTTPS and rate-limited password attempts.
+### 1. Turn a local proposal into a decision
 
-Open **Survey questions** in `/admin`, then select **Pre-game** or **Post-game** to edit prompts, choose answer types, add or remove questions, and control whether that survey appears. **Save questions** applies both tabs together and creates a new survey version. Reload existing game tabs after edits.
+Gather a dated proposal, block drawings, and accounts from people who use the street. Find a tradeoff in those sources. For example, where a bus lane would take curb space near shops, a rider can explain what faster service would mean and a shopkeeper can explain how deliveries work.
 
-The post-game survey can ask players to rate how well each person they interviewed or consulted addressed each of their starting priorities. The **Post-game** tab controls these 1–10 ratings.
+Use [the game specification](data/specification.txt) as your writing template. Give each of three approaches a credible benefit and cost. Write fictional residents who experience those costs differently, experts who can explain the evidence, one public-pressure event per starting option, and one plausible five-year outcome per final option. Label the people, events, and futures as simulated. Use the town’s drawings to show what it actually proposed.
 
-For Supabase, run `supabase/migrations/003_survey_questions.sql` after migration 002 to enable editing. The editor starts from **`data/surveys.json`** and saves an override to Supabase or to a private `survey-questions.json` next to the local collection settings file.
+### 2. Put the scenario into the game
 
-- `collectionEnabled`: the initial collection default until an admin setting exists. The `/admin` switch then overrides this value for survey answers and the full game record, including text transcripts, follow-ups, reflections, and field notes. Surveys and local play can still run with storage off.
-- `pre.enabled` / `post.enabled`: independently show or skip surveys before play and after the five-year outcome.
-- `questions`: ordered questions with a unique stable `id`, `label`, and `type` (`rating` for integer 1–10, or `text`). Default: no pre-game questions; only enjoyment 1–10 afterward.
+Edit [public/content.json](public/content.json) alongside the specification. The browser reads the JSON, and the server uses the specification for live narration. Keep the existing fields, the A/B/C option IDs, the 13 priority positions, and amendment IDs 1–13. Keep each amendment’s meaning consistent in the illustrations, block features, and offline ending code.
 
-Without `DATABASE_URL`, records are saved privately in `data/responses/` (gitignored). Use a persistent disk and set `RESPONSE_DATA_DIR` when deploying with file storage; ephemeral hosting will lose files on redeploy. There is no public endpoint to read responses; inspect/export files on the server or use your database tools.
+### 3. Build the block explorer
 
-Stored fields: random session ID, survey version and question labels, survey answers, server timestamp, initial/final option, final amendment IDs, starting priority IDs, consulted character/expert names, and final block ID. The `game` JSON also contains `transcripts` (each character’s introduction, the player’s question, reply, and optional follow-up), pressure response/reason, reflection, benefit/cost answers, generated synthesis/review/outcome, and field notes. No separate transcript switch is needed. Collection-on notices appear before play and in the survey. Audio, API keys, source plans, and arbitrary browser state are not stored; typed or dictated text may include whatever participants enter.
+The build scripts read your town’s block plans and renderings from `info/`.
 
-Pre-game answers are saved when the pre-survey is completed; an empty or disabled pre-survey skips storage so it cannot block starting the game. The post-game record is saved at completion even when post-survey questions are disabled, not on every message. The full played record is saved with the post-game phase; abandoned games are not automatically uploaded. The browser rechecks the collection switch before uploading, and the server checks it again before storage. Setting collection off stops future research writes and does not delete previously collected data. Anonymous sessions persist on that browser until a new game is started. Submission failures retain the local record for retry.
+1. Adapt `scripts/build-explorer.py` to the PDF filenames, page layout, source dates, and rendering locations. It reads six notes per block in order: traffic, parking, turns and crossings, walking and biking, bus stops, and trees. Match that order or update the topic references in `public/block-play.js`.
+2. Adapt `scripts/build-plan-assets.py` to where the drawing sits on the page and the colors in its legend. It creates the plan images and highlight layers.
+3. For 3D, point `scripts/fetch-neighborhood.py` and `scripts/compact-neighborhood.py` at local street and building layers. Update the corridor bounds, coordinate system, and field names. Update the corridor name, curb positions, and landmarks in `scripts/build-neighborhood-context.py`.
+4. Replace the custom block 12 geometry in `scripts/build-street-model.py` and its platform crop in `scripts/build-platform-mask.py`, or use the ordinary block treatment throughout.
 
-The existing `game` JSONB column stores transcript data. The separate `game_settings` table stores the organizer’s collection switch. Records are capped at 1 MiB per submission, with bounded text/array fields; oversized records are rejected rather than silently truncated. One upsert per session/phase makes retries replace the same record, and the PostgreSQL connection pool is capped at five connections per backend process. For large studies, monitor database size, page through exports, and archive old records as needed. Capacity depends on average transcript size, query patterns, database storage, and compute; no production load benchmark has been run.
+Run the adapted scripts in a Python 3 virtual environment.
 
-### Supabase (recommended hosted storage)
+```sh
+python3 -m pip install pymupdf pillow numpy scipy shapely
+python3 scripts/build-explorer.py
+python3 scripts/fetch-neighborhood.py
+```
 
-1. Create a Supabase project and run `supabase/migrations/001_game_responses.sql` in its SQL Editor.
-2. Open **Connect → Session pooler** and copy the PostgreSQL URI. Replace its password placeholder with your database password (URL-encode special characters). Set it as `DATABASE_URL` in the backend `.env` or hosting environment. Use `sslmode=verify-full` for TLS with certificate verification; if your environment needs Supabase's CA certificate, configure `NODE_EXTRA_CA_CERTS` with that certificate's path. Never disable certificate verification.
-3. Restart the Node server. Submit a survey and check **Table Editor → game_responses**.
+**Line up the town map with each drawing.** The model builder places streets and buildings using intersections that appear in both the drawing and the street map. Each block in [registration.json](data/neighborhood/registration.json) lists them as `["cross street", x, y]`, in order along the corridor. Here x and y are pixels from the left and top of the block’s drawing, `public/explorer/assets/section-NN-original.webp`. For example, block 3 records Almont Street as `["Almont", 665, 415]`.
 
-With a database configured, write failures never silently fall back to files; the player can retry. Pre/post answers share the anonymous `session_id`; the primary key makes retries update the existing phase record. Survey responses and game choices are stored in JSONB columns for flexible questions and SQL analysis. RLS is enabled and browser roles have no table access. Use the trusted database credentials only on the backend. Existing local response files are not migrated automatically.
+First build the models once:
 
-For local testing without `DATABASE_URL`, the admin setting is saved in private, gitignored `data/collection-settings.json` (or `COLLECTION_SETTINGS_PATH`). This file may be lost on hosted redeployments; use Supabase for persistent hosted controls. If settings cannot be read during a database outage, the game remains readable and completed answers are retained for retry rather than silently dropped.
+```sh
+python3 scripts/build-platform-mask.py  # only if keeping a custom platform highlight
+python3 scripts/build-street-model.py
+```
 
-Official connection guidance: https://supabase.com/docs/guides/database/connecting-to-postgres
+Then ask an AI coding agent, such as Cursor’s, to fill in the intersections. Start from this prompt:
 
+> For each block in `data/neighborhood/registration.json`, find at least two cross streets that meet the corridor in `public/explorer/assets/section-NN-original.webp`, ideally near opposite ends of the drawing. Record where each cross street’s centerline meets the corridor’s centerline, in drawing pixels, as `["ST_NAME", x, y]` in order along the corridor. Copy each name exactly from `ST_NAME` in `data/neighborhood/streets.json`. If a street meets the corridor twice, use `:N` or `:S` and check the cutoffs in `intersection()` in `scripts/build-neighborhood-context.py`. After each block, run `python3 scripts/build-neighborhood-context.py NN` and open `/tmp/bha-registration-NN.png`. Red dots are your intersections and blue shapes are the GIS building footprints. Adjust the points until the footprints sit on the buildings in the drawing, then tell me which blocks still look off.
 
-### Troubleshooting response saves
+Check the overlays yourself before moving on. An agent can misread a street label or place a point at the curb instead of the centerline. A small offset makes every building in the block land in the wrong place.
 
-Save failures retain local answers for retry. Render logs report `Survey save failed` with safe diagnostic codes, without connection strings or player text:
+To place a point by hand, open the drawing in GIMP, set the units to pixels, and hover over the intersection. The two numbers at the lower left are x and y. See [GIMP pointer coordinates](https://docs.gimp.org/3.2/en/gimp-image-window.html).
 
-- `DB_AUTH`: check the database password and pooler username in `DATABASE_URL`.
-- `DB_TLS`: configure the Supabase CA certificate; keep certificate verification enabled.
-- `DB_SCHEMA`: run the table migration in the same Supabase project used by `DATABASE_URL`.
-- `DB_PERMISSION`: check that the backend database role can insert/update `game_responses`.
-- `DB_CONNECTION` / `DB_CONFIG`: check the pooler hostname, port, database name, and project availability.
-- `FILE_STORAGE`: check write access or disk space for local file storage.
+When every block lines up, run `python3 scripts/build-street-model.py` again. Open the explorer and compare each block with its source page. A named intersection should line up across the drawing, the feature highlight, and the model. The models are approximate visualizations, not CAD.
 
-Validation failures are shown directly in the browser, including stale survey versions. If using a custom domain, set `PUBLIC_ORIGIN` to the game’s exact origin; Render’s normal URL is allowed via `RENDER_EXTERNAL_URL`.
+### 4. Connect the evidence and update the screens
+
+- **Interviews.** Put your comment workbook and meeting notes in `info/`. Adapt the filename, columns, and topic rules in `scripts/build-comment-index.py`, and list your meetings in `scripts/meeting_notes.py`. Map topics to your character names. For expert sources, add PDFs to `UROP Papers/`. Then rebuild both indexes as described in [Update the sources](#update-the-sources).
+- **Map and illustrations.** In `public/`, update the corridor labels in `corridor-map.js`, the per-block street layouts in `section-illustration.js`, and the A/B/C drawings in `art.js`. Set a default block in `app.js` and `explorer.js`; both currently open block 12.
+- **Feature actions and wording.** In `public/block-play.js`, connect each feature to a local question, resident name, and amendment ID. Update the custom highlight in `public/plan-viewer.js`. Search `public/` and `server.mjs` for old place names, agency names, dates, and block counts, including the welcome screen and offline ending.
+
+### 5. Play one complete round
+
+Update the Boston-specific expectations in `tests/` to match your sources, then run `npm test`. Restart the server and start a fresh game. Pick a block, open its source drawing, interview someone about a feature, and switch designs before confirming. Check that the pressure event follows the **starting** design and that the ending reflects the **final** design, amendments, and block.

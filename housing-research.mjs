@@ -17,7 +17,7 @@ export function evidencePage(id, params = new URLSearchParams()) {
       .replaceAll('"', "&quot;");
   const passage = passageById(id);
   if (passage) {
-    const { text, title, filename, page } = passage;
+    const { text, title, filename, page, kind } = passage;
     const start = Number(params.get("start"));
     const end = Number(params.get("end"));
     const highlighted =
@@ -32,7 +32,7 @@ export function evidencePage(id, params = new URLSearchParams()) {
           "</mark>" +
           escape(text.slice(end))
         : escape(text);
-    return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research evidence</title><link rel="stylesheet" href="/style.css"><main class="research-page"><h1>Passage from the paper</h1><p><cite>${escape(title)}</cite> · ${escape(filename)} · PDF page ${page}</p><blockquote>${highlighted}</blockquote><p><a href="/">Return to the game</a></p></main></html>`;
+    return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research evidence</title><link rel="stylesheet" href="/style.css"><main class="research-page">${kind === "meeting" ? `<h1>Passage from the meeting notes</h1><p><cite>${escape(title)}</cite> · notes paragraph ${page}</p><p>A note-taker’s summary of what was said at the meeting, not a transcript.</p>` : `<h1>Passage from the paper</h1><p><cite>${escape(title)}</cite> · ${escape(filename)} · PDF page ${page}</p>`}<blockquote>${highlighted}</blockquote><p><a href="/">Return to the game</a></p></main></html>`;
   }
   // Keep links in interviews saved during the original six-finding pilot readable.
   const source = findings.find((entry) => entry.id === id);

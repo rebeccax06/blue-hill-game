@@ -1,5 +1,6 @@
 .env
 node_modules/
+__pycache__/
 .DS_Store
 /info/
 /data/responses/

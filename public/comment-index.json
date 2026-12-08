@@ -1,6 +1,10 @@
 {
-  "source": "Reddit comments BHA.xlsx",
-  "method": "Keyword suggestions using the supplied codebook; topic matches are not verified coding or a representative survey. Characters are fictional and are not Reddit authors.",
+  "sources": [
+    "Reddit comments BHA.xlsx",
+    "BHA town meeting_CZ.docx",
+    "BHA Town Hall Notes_RS (1).docx"
+  ],
+  "method": "Reddit comments and the public Q&A at two meetings in September 2026. Meeting entries are note-takers’ summaries of what was said, not transcripts. Topics are keyword suggestions using the supplied codebook, not verified coding or a representative survey. Characters are fictional and are not the commenters or speakers.",
   "codebook": [
     {
       "code": "Displacement",
@@ -117,6 +121,12 @@
       "Reliability",
       "Access"
     ],
+    "Simone": [
+      "Bus",
+      "Reliability",
+      "Access",
+      "Engagement"
+    ],
     "Denise": [
       "Parking",
       "Accessibility"
@@ -183,12 +193,6 @@
       "Equity",
       "Neighborhood identity",
       "Access"
-    ],
-    "Simone": [
-      "Bus",
-      "Reliability",
-      "Access",
-      "Engagement"
     ]
   },
   "comments": [
@@ -210,7 +214,9 @@
         "Representation",
         "Urgency",
         "Future planning"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-3",
@@ -224,7 +230,9 @@
       "replyTo": "1",
       "topics": [
         "Future planning"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-4",
@@ -238,7 +246,9 @@
       "replyTo": null,
       "topics": [
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-5",
@@ -256,7 +266,9 @@
         "Gentrification",
         "Engagement",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-6",
@@ -268,7 +280,9 @@
       "date": "2026-09-29",
       "note": "reply to 4",
       "replyTo": "4",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-7",
@@ -284,7 +298,9 @@
         "Bus",
         "Displacement",
         "Affordability"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-8",
@@ -298,7 +314,9 @@
       "replyTo": "6",
       "topics": [
         "Displacement"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-9",
@@ -314,7 +332,9 @@
         "Reliability",
         "Displacement",
         "Affordability"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-10",
@@ -328,7 +348,9 @@
       "replyTo": "5",
       "topics": [
         "Evidence"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-11",
@@ -342,7 +364,9 @@
       "replyTo": "5",
       "topics": [
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-12",
@@ -354,7 +378,9 @@
       "date": "2026-09-29",
       "note": "reply to 3",
       "replyTo": "3",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-13",
@@ -369,7 +395,9 @@
       "topics": [
         "Displacement",
         "Trust"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-14",
@@ -386,7 +414,9 @@
         "Affordability",
         "Gentrification",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-15",
@@ -404,7 +434,9 @@
         "Affordability",
         "Equity",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-16",
@@ -421,7 +453,9 @@
         "Affordability",
         "Trust",
         "Representation"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-17",
@@ -438,7 +472,9 @@
         "Affordability",
         "Funding",
         "Polarization"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-18",
@@ -453,7 +489,9 @@
       "topics": [
         "Reliability",
         "Representation"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-19",
@@ -470,7 +508,9 @@
         "Affordability",
         "Gentrification",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-20",
@@ -486,7 +526,9 @@
         "Affordability",
         "Trust",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-21",
@@ -503,7 +545,9 @@
         "Representation",
         "Neighborhood identity",
         "Future planning"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-22",
@@ -522,7 +566,9 @@
         "Neighborhood identity",
         "Access",
         "Polarization"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-23",
@@ -537,7 +583,9 @@
       "topics": [
         "Displacement",
         "Affordability"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-24",
@@ -552,7 +600,9 @@
       "topics": [
         "Reliability",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-25",
@@ -564,7 +614,9 @@
       "date": "2026-09-29",
       "note": "reply to 23",
       "replyTo": "23",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-26",
@@ -576,7 +628,9 @@
       "date": "2026-09-29",
       "note": "reply to 24",
       "replyTo": "24",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-27",
@@ -588,7 +642,9 @@
       "date": "2026-09-29",
       "note": "reply to 23",
       "replyTo": "23",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-28",
@@ -604,7 +660,9 @@
         "Engagement",
         "Representation",
         "Future planning"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-29",
@@ -616,7 +674,9 @@
       "date": "2026-09-29",
       "note": "reply to 27",
       "replyTo": "27",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-30",
@@ -628,7 +688,9 @@
       "date": "2026-09-29",
       "note": "repy to 28",
       "replyTo": null,
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-31",
@@ -640,7 +702,9 @@
       "date": "2026-09-29",
       "note": "reply to 29",
       "replyTo": "29",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-32",
@@ -652,7 +716,9 @@
       "date": "2026-09-29",
       "note": "reply to 30",
       "replyTo": "30",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-33",
@@ -668,7 +734,9 @@
         "Reliability",
         "Urgency",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-34",
@@ -684,7 +752,9 @@
         "Neighborhood identity",
         "Urgency",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-35",
@@ -696,7 +766,9 @@
       "date": "2026-09-29",
       "note": "reply to 33",
       "replyTo": "33",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-36",
@@ -715,7 +787,9 @@
         "Engagement",
         "Neighborhood identity",
         "Urgency"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-37",
@@ -729,7 +803,9 @@
       "replyTo": "35",
       "topics": [
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-38",
@@ -747,7 +823,9 @@
         "Representation",
         "Neighborhood identity",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-39",
@@ -765,7 +843,9 @@
         "Equity",
         "Neighborhood identity",
         "Future planning"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-40",
@@ -781,7 +861,9 @@
         "Displacement",
         "Gentrification",
         "Representation"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-41",
@@ -798,7 +880,9 @@
         "Affordability",
         "Representation",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-42",
@@ -812,7 +896,9 @@
       "replyTo": "40",
       "topics": [
         "Equity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-43",
@@ -824,7 +910,9 @@
       "date": "2026-09-29",
       "note": "reply to 40",
       "replyTo": "40",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-44",
@@ -840,7 +928,9 @@
         "Displacement",
         "Affordability",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-45",
@@ -852,7 +942,9 @@
       "date": "2026-09-29",
       "note": "reply to 43",
       "replyTo": "43",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-46",
@@ -866,7 +958,9 @@
       "replyTo": null,
       "topics": [
         "Polarization"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-47",
@@ -878,7 +972,9 @@
       "date": "2026-09-29",
       "note": "reply to 45",
       "replyTo": "45",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-48",
@@ -893,7 +989,9 @@
       "topics": [
         "Rail",
         "Reliability"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-49",
@@ -914,7 +1012,9 @@
         "Neighborhood identity",
         "Funding",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-50",
@@ -931,7 +1031,9 @@
         "Representation",
         "Neighborhood identity",
         "Evidence"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-51",
@@ -954,7 +1056,9 @@
         "Engagement",
         "Future planning",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-52",
@@ -969,7 +1073,9 @@
       "topics": [
         "Bus",
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-53",
@@ -988,7 +1094,9 @@
         "Representation",
         "Equity",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-54",
@@ -1003,7 +1111,9 @@
       "topics": [
         "Representation",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-55",
@@ -1015,7 +1125,9 @@
       "date": "2026-09-29",
       "note": "reply to 53",
       "replyTo": "53",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-56",
@@ -1031,7 +1143,9 @@
         "Bus",
         "Displacement",
         "Gentrification"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-57",
@@ -1047,7 +1161,9 @@
         "Bus",
         "Rail",
         "Polarization"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-58",
@@ -1061,7 +1177,9 @@
       "replyTo": "56",
       "topics": [
         "Bus"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-59",
@@ -1076,7 +1194,9 @@
       "topics": [
         "Bus",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-60",
@@ -1091,7 +1211,9 @@
       "topics": [
         "Rail",
         "Trust"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-61",
@@ -1103,7 +1225,9 @@
       "date": "2026-09-29",
       "note": "reply to 59",
       "replyTo": "59",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-62",
@@ -1118,7 +1242,9 @@
       "topics": [
         "Rail",
         "Trust"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-63",
@@ -1133,7 +1259,9 @@
       "topics": [
         "Representation",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-64",
@@ -1148,7 +1276,9 @@
       "topics": [
         "Bus",
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-65",
@@ -1160,7 +1290,9 @@
       "date": "2026-09-29",
       "note": "reply to 63",
       "replyTo": "63",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-66",
@@ -1176,7 +1308,9 @@
         "Representation",
         "Funding",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-67",
@@ -1188,7 +1322,9 @@
       "date": "2026-09-29",
       "note": "reply to 50",
       "replyTo": "50",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-68",
@@ -1205,7 +1341,9 @@
         "Representation",
         "Funding",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-69",
@@ -1220,7 +1358,9 @@
       "topics": [
         "Representation",
         "Polarization"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-70",
@@ -1238,7 +1378,9 @@
         "Engagement",
         "Future planning",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-71",
@@ -1252,7 +1394,9 @@
       "replyTo": null,
       "topics": [
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-72",
@@ -1270,7 +1414,9 @@
         "Funding",
         "Future planning",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-73",
@@ -1286,7 +1432,9 @@
         "Trust",
         "Engagement",
         "Representation"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-74",
@@ -1300,7 +1448,9 @@
       "replyTo": "72",
       "topics": [
         "Engagement"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-75",
@@ -1312,7 +1462,9 @@
       "date": "2026-09-29",
       "note": "reply to 73",
       "replyTo": "73",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-76",
@@ -1344,7 +1496,9 @@
         "Access",
         "Media framing",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-77",
@@ -1362,7 +1516,9 @@
         "Trust",
         "Funding",
         "Urgency"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-78",
@@ -1381,7 +1537,9 @@
         "Trust",
         "Representation",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-79",
@@ -1401,7 +1559,9 @@
         "Displacement",
         "Affordability",
         "Trust"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-80",
@@ -1416,7 +1576,9 @@
       "topics": [
         "Gentrification",
         "Representation"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-81",
@@ -1431,7 +1593,9 @@
       "topics": [
         "Engagement",
         "Representation"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-82",
@@ -1448,7 +1612,9 @@
         "Parking",
         "Traffic",
         "Safety"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-83",
@@ -1460,7 +1626,9 @@
       "date": "2026-09-04",
       "note": "reply to 81",
       "replyTo": "81",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-84",
@@ -1472,7 +1640,9 @@
       "date": "2026-09-04",
       "note": "reply to 82",
       "replyTo": "82",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-85",
@@ -1486,7 +1656,9 @@
       "replyTo": "80",
       "topics": [
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-86",
@@ -1503,7 +1675,9 @@
         "Representation",
         "Race",
         "Delay"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-87",
@@ -1519,7 +1693,9 @@
         "Bus",
         "Trust",
         "Engagement"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-88",
@@ -1535,7 +1711,9 @@
         "Representation",
         "Race",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-89",
@@ -1549,7 +1727,9 @@
       "replyTo": "87",
       "topics": [
         "Bus"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-90",
@@ -1574,7 +1754,9 @@
         "Urgency",
         "Delay",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-91",
@@ -1588,7 +1770,9 @@
       "replyTo": "89",
       "topics": [
         "Bikes"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-92",
@@ -1607,7 +1791,9 @@
         "Neighborhood identity",
         "Future planning",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-93",
@@ -1619,7 +1805,9 @@
       "date": "2026-09-04",
       "note": "reply to 90",
       "replyTo": "90",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-94",
@@ -1633,7 +1821,9 @@
       "replyTo": null,
       "topics": [
         "Bikes"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-95",
@@ -1648,7 +1838,9 @@
       "topics": [
         "Bikes",
         "Trust"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-96",
@@ -1660,7 +1852,9 @@
       "date": "2026-09-04",
       "note": "reply to 94",
       "replyTo": "94",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-97",
@@ -1672,7 +1866,9 @@
       "date": "2026-09-04",
       "note": "reply to 95",
       "replyTo": "95",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-98",
@@ -1684,7 +1880,9 @@
       "date": "2026-09-04",
       "note": "reply to 94",
       "replyTo": "94",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-99",
@@ -1698,7 +1896,9 @@
       "replyTo": null,
       "topics": [
         "Parking"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-100",
@@ -1713,7 +1913,9 @@
       "topics": [
         "Bus",
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-101",
@@ -1730,7 +1932,9 @@
         "Traffic",
         "Safety",
         "Bikes"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-102",
@@ -1763,7 +1967,9 @@
         "Media framing",
         "Polarization",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-103",
@@ -1777,7 +1983,9 @@
       "replyTo": null,
       "topics": [
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-104",
@@ -1792,7 +2000,9 @@
       "topics": [
         "Representation",
         "Equity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-105",
@@ -1809,7 +2019,9 @@
         "Engagement",
         "Funding",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-106",
@@ -1823,7 +2035,9 @@
       "replyTo": null,
       "topics": [
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-107",
@@ -1842,7 +2056,9 @@
         "Safety",
         "Accessibility",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-108",
@@ -1859,7 +2075,9 @@
         "Displacement",
         "Affordability",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-109",
@@ -1871,7 +2089,9 @@
       "date": "2026-09-11",
       "note": "reply to 107",
       "replyTo": "107",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-110",
@@ -1891,7 +2111,9 @@
         "Affordability",
         "Trust",
         "Urgency"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-111",
@@ -1920,7 +2142,9 @@
         "Delay",
         "Access",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-112",
@@ -1945,7 +2169,9 @@
         "Urgency",
         "Future planning",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-113",
@@ -1960,7 +2186,9 @@
       "topics": [
         "Bus",
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-114",
@@ -1977,7 +2205,9 @@
         "Rail",
         "Urgency",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-115",
@@ -1993,7 +2223,9 @@
         "Bus",
         "Reliability",
         "Parking"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-116",
@@ -2008,7 +2240,9 @@
       "topics": [
         "Trust",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-117",
@@ -2025,7 +2259,9 @@
         "Bikes",
         "Trust",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-118",
@@ -2044,7 +2280,9 @@
         "Trust",
         "Representation",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-119",
@@ -2058,7 +2296,9 @@
       "replyTo": "117",
       "topics": [
         "Urgency"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-120",
@@ -2076,7 +2316,9 @@
         "Bikes",
         "Neighborhood identity",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-121",
@@ -2088,7 +2330,9 @@
       "date": "2026-09-05",
       "note": "reply to 119",
       "replyTo": "119",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-122",
@@ -2100,7 +2344,9 @@
       "date": "2026-09-05",
       "note": "",
       "replyTo": null,
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-123",
@@ -2114,7 +2360,9 @@
       "replyTo": "121",
       "topics": [
         "Parking"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-124",
@@ -2128,7 +2376,9 @@
       "replyTo": "121",
       "topics": [
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-125",
@@ -2142,7 +2392,9 @@
       "replyTo": "123",
       "topics": [
         "Safety"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-126",
@@ -2156,7 +2408,9 @@
       "replyTo": "124",
       "topics": [
         "Bikes"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-127",
@@ -2168,7 +2422,9 @@
       "date": "2026-09-05",
       "note": "reply to 125",
       "replyTo": "125",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-128",
@@ -2182,7 +2438,9 @@
       "replyTo": "126",
       "topics": [
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-129",
@@ -2198,7 +2456,9 @@
         "Bikes",
         "Displacement",
         "Affordability"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-130",
@@ -2212,7 +2472,9 @@
       "replyTo": "128",
       "topics": [
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-131",
@@ -2229,7 +2491,9 @@
         "Reliability",
         "Traffic",
         "Trust"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-132",
@@ -2243,7 +2507,9 @@
       "replyTo": null,
       "topics": [
         "Bikes"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-133",
@@ -2260,7 +2526,9 @@
         "Traffic",
         "Safety",
         "Trust"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-134",
@@ -2275,7 +2543,9 @@
       "topics": [
         "Reliability",
         "Bikes"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-135",
@@ -2291,7 +2561,9 @@
         "Bus",
         "Parking",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-136",
@@ -2309,7 +2581,9 @@
         "Representation",
         "Equity",
         "Race"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-137",
@@ -2327,7 +2601,9 @@
         "Bikes",
         "Neighborhood identity",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-138",
@@ -2342,7 +2618,9 @@
       "topics": [
         "Traffic",
         "Safety"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-139",
@@ -2357,7 +2635,9 @@
       "topics": [
         "Safety",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-140",
@@ -2378,7 +2658,9 @@
         "Representation",
         "Neighborhood identity",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-141",
@@ -2396,7 +2678,9 @@
         "Displacement",
         "Affordability",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-142",
@@ -2411,7 +2695,9 @@
       "topics": [
         "Bus",
         "Traffic"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-143",
@@ -2427,7 +2713,9 @@
         "Bus",
         "Traffic",
         "Bikes"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-144",
@@ -2442,7 +2730,9 @@
       "topics": [
         "Bus",
         "Traffic"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-145",
@@ -2456,7 +2746,9 @@
       "replyTo": "136",
       "topics": [
         "Parking"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-146",
@@ -2473,7 +2765,9 @@
         "Reliability",
         "Affordability",
         "Polarization"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-147",
@@ -2487,7 +2781,9 @@
       "replyTo": null,
       "topics": [
         "Bus"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-148",
@@ -2513,7 +2809,9 @@
         "Urgency",
         "Delay",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-149",
@@ -2529,7 +2827,9 @@
         "Bus",
         "Representation",
         "Equity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-150",
@@ -2548,7 +2848,9 @@
         "Affordability",
         "Urgency",
         "Delay"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-151",
@@ -2563,7 +2865,9 @@
       "topics": [
         "Bus",
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-152",
@@ -2578,7 +2882,9 @@
       "topics": [
         "Bus",
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-153",
@@ -2593,7 +2899,9 @@
       "topics": [
         "Bus",
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-154",
@@ -2609,7 +2917,9 @@
         "Rail",
         "Trust",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-155",
@@ -2621,7 +2931,9 @@
       "date": "2026-07-06",
       "note": "reply to 153",
       "replyTo": "153",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-156",
@@ -2633,7 +2945,9 @@
       "date": "2026-07-06",
       "note": "reply to 154",
       "replyTo": "154",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-157",
@@ -2647,7 +2961,9 @@
       "replyTo": "155",
       "topics": [
         "Bus"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-158",
@@ -2662,7 +2978,9 @@
       "topics": [
         "Bus",
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-159",
@@ -2679,7 +2997,9 @@
         "Rail",
         "Parking",
         "Traffic"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-160",
@@ -2695,7 +3015,9 @@
         "Bus",
         "Rail",
         "Traffic"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-161",
@@ -2714,7 +3036,9 @@
         "Gentrification",
         "Representation",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-162",
@@ -2728,7 +3052,9 @@
       "replyTo": "150",
       "topics": [
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-163",
@@ -2745,7 +3071,9 @@
         "Rail",
         "Traffic",
         "Affordability"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-164",
@@ -2760,7 +3088,9 @@
       "topics": [
         "Bus",
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-165",
@@ -2777,7 +3107,9 @@
         "Rail",
         "Urgency",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-166",
@@ -2789,7 +3121,9 @@
       "date": "2026-07-06",
       "note": "reply to 164",
       "replyTo": "164",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-167",
@@ -2803,7 +3137,9 @@
       "replyTo": "165",
       "topics": [
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-168",
@@ -2817,7 +3153,9 @@
       "replyTo": "166",
       "topics": [
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-169",
@@ -2835,7 +3173,9 @@
         "Displacement",
         "Affordability",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-170",
@@ -2850,7 +3190,9 @@
       "topics": [
         "Bus",
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-171",
@@ -2867,7 +3209,9 @@
         "Rail",
         "Safety",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-172",
@@ -2879,7 +3223,9 @@
       "date": "2026-07-06",
       "note": "reply to 170",
       "replyTo": "170",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-173",
@@ -2893,7 +3239,9 @@
       "replyTo": "171",
       "topics": [
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-174",
@@ -2907,7 +3255,9 @@
       "replyTo": "172",
       "topics": [
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-175",
@@ -2921,7 +3271,9 @@
       "replyTo": "173",
       "topics": [
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-176",
@@ -2936,7 +3288,9 @@
       "topics": [
         "Rail",
         "Traffic"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-177",
@@ -2950,7 +3304,9 @@
       "replyTo": "175",
       "topics": [
         "Bus"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-178",
@@ -2966,7 +3322,9 @@
         "Bus",
         "Rail",
         "Traffic"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-179",
@@ -2982,7 +3340,9 @@
         "Rail",
         "Reliability",
         "Delay"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-180",
@@ -2994,7 +3354,9 @@
       "date": "2026-07-06",
       "note": "reply to 178",
       "replyTo": "178",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-181",
@@ -3008,7 +3370,9 @@
       "replyTo": "179",
       "topics": [
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-182",
@@ -3024,7 +3388,9 @@
         "Bus",
         "Rail",
         "Traffic"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-183",
@@ -3038,7 +3404,9 @@
       "replyTo": null,
       "topics": [
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-184",
@@ -3056,7 +3424,9 @@
         "Affordability",
         "Funding",
         "Future planning"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-185",
@@ -3073,7 +3443,9 @@
         "Neighborhood identity",
         "Funding",
         "Urgency"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-186",
@@ -3093,7 +3465,9 @@
         "Trust",
         "Funding",
         "Urgency"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-187",
@@ -3114,7 +3488,9 @@
         "Evidence",
         "Urgency",
         "Delay"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-188",
@@ -3128,7 +3504,9 @@
       "replyTo": "186",
       "topics": [
         "Trust"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-189",
@@ -3143,7 +3521,9 @@
       "topics": [
         "Rail",
         "Urgency"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-190",
@@ -3155,7 +3535,9 @@
       "date": "2026-07-06",
       "note": "reply to 188",
       "replyTo": "188",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-191",
@@ -3169,7 +3551,9 @@
       "replyTo": "189",
       "topics": [
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-192",
@@ -3183,7 +3567,9 @@
       "replyTo": "190",
       "topics": [
         "Rail"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-193",
@@ -3200,7 +3586,9 @@
         "Rail",
         "Evidence",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-194",
@@ -3217,7 +3605,9 @@
         "Funding",
         "Urgency",
         "Future planning"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-195",
@@ -3231,7 +3621,9 @@
       "replyTo": "193",
       "topics": [
         "Bus"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-196",
@@ -3252,7 +3644,9 @@
         "Displacement",
         "Affordability",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-197",
@@ -3267,7 +3661,9 @@
       "topics": [
         "Urgency",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-198",
@@ -3286,7 +3682,9 @@
         "Representation",
         "Access",
         "Media framing"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-199",
@@ -3303,7 +3701,9 @@
         "Rail",
         "Safety",
         "Bikes"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-200",
@@ -3326,7 +3726,9 @@
         "Neighborhood identity",
         "Evidence",
         "Future planning"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-201",
@@ -3345,7 +3747,9 @@
         "Trust",
         "Neighborhood identity",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-202",
@@ -3365,7 +3769,9 @@
         "Funding",
         "Evidence",
         "Urgency"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-203",
@@ -3382,7 +3788,9 @@
         "Trust",
         "Neighborhood identity",
         "Evidence"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-204",
@@ -3394,7 +3802,9 @@
       "date": "2026-07-06",
       "note": "reply to 194",
       "replyTo": "194",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-205",
@@ -3406,7 +3816,9 @@
       "date": "2026-07-06",
       "note": "reply to 203",
       "replyTo": "203",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-206",
@@ -3418,7 +3830,9 @@
       "date": "2026-07-06",
       "note": "reply to 204",
       "replyTo": "204",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-207",
@@ -3430,7 +3844,9 @@
       "date": "2026-07-06",
       "note": "reply to 205",
       "replyTo": "205",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-208",
@@ -3444,7 +3860,9 @@
       "replyTo": "206",
       "topics": [
         "Evidence"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-209",
@@ -3461,7 +3879,9 @@
         "Trust",
         "Evidence",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-210",
@@ -3475,7 +3895,9 @@
       "replyTo": "208",
       "topics": [
         "Bus"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-211",
@@ -3491,7 +3913,9 @@
         "Bus",
         "Parking",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-212",
@@ -3506,7 +3930,9 @@
       "topics": [
         "Parking",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-213",
@@ -3524,7 +3950,9 @@
         "Traffic",
         "Urgency",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-214",
@@ -3539,7 +3967,9 @@
       "topics": [
         "Bus",
         "Trust"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-215",
@@ -3555,7 +3985,9 @@
         "Bus",
         "Traffic",
         "Trust"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-216",
@@ -3567,7 +3999,9 @@
       "date": "2026-07-06",
       "note": "reply to 150",
       "replyTo": "150",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-217",
@@ -3583,7 +4017,9 @@
         "Rail",
         "Reliability",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-218",
@@ -3595,7 +4031,9 @@
       "date": "2026-07-06",
       "note": "reply to 216",
       "replyTo": "216",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-219",
@@ -3613,7 +4051,9 @@
         "Affordability",
         "Representation",
         "Neighborhood identity"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-220",
@@ -3629,7 +4069,9 @@
         "Bus",
         "Displacement",
         "Affordability"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-221",
@@ -3643,7 +4085,9 @@
       "replyTo": "219",
       "topics": [
         "Bus"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-222",
@@ -3655,7 +4099,9 @@
       "date": "2026-07-06",
       "note": "reply to 220",
       "replyTo": "220",
-      "topics": []
+      "topics": [],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-223",
@@ -3674,7 +4120,9 @@
         "Neighborhood identity",
         "Funding",
         "Future planning"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-224",
@@ -3689,7 +4137,9 @@
       "topics": [
         "Bus",
         "Affordability"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-225",
@@ -3705,7 +4155,9 @@
         "Displacement",
         "Affordability",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-226",
@@ -3723,7 +4175,9 @@
         "Affordability",
         "Funding",
         "Urgency"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-227",
@@ -3742,7 +4196,9 @@
         "Gentrification",
         "Neighborhood identity",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-228",
@@ -3759,7 +4215,9 @@
         "Displacement",
         "Affordability",
         "Urgency"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-229",
@@ -3774,7 +4232,9 @@
       "topics": [
         "Displacement",
         "Affordability"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-230",
@@ -3789,7 +4249,9 @@
       "topics": [
         "Affordability",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-231",
@@ -3806,7 +4268,9 @@
         "Safety",
         "Affordability",
         "Funding"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-232",
@@ -3826,7 +4290,9 @@
         "Neighborhood identity",
         "Funding",
         "Responsibility"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
     },
     {
       "id": "reddit-233",
@@ -3850,7 +4316,1201 @@
         "Urgency",
         "Future planning",
         "Access"
-      ]
+      ],
+      "kind": "reddit",
+      "source": "Reddit comments BHA.xlsx"
+    },
+    {
+      "id": "meeting-2026-09-10-p100",
+      "row": 100,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: Cummins Hwy is a good example of what change looks like. I am concerned that in the updated design there is only one side of bike lanes. Drivers will not understand the design. I am concerned about those who will lose their lives and I care about the people who are living. Why was the bike lane removed and how do we deal with future casualties?",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Traffic",
+        "Bikes",
+        "Future planning"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p101",
+      "row": 101,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: Code enforcement: 2014 we had NRT (neighborhood response team) to ensure no double parking and no parking in bus stops. Somebody needs to stop the double parking. With that, we can get rid of the problems. I am a 52-year Mattapan resident. Let code enforcement show us what can be done, first before bus lanes.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bus",
+        "Parking",
+        "Representation",
+        "Neighborhood identity"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p102",
+      "row": 102,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: I am a walker and driver and I am concerned about the center bus lane. Why is center the preferred option. Why not closer to curb?",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bus",
+        "Parking",
+        "Traffic"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p103",
+      "row": 103,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Responses: code enforcement: ticket everybody. Side vs Center: side running bus lanes took a lot more parking which was not negotiable. Center-running bus lanes allow more parking. And, Mayor Wu said: different scenarios work better in different places. Center is better with all the businesses. Osgood: enforcement can start now and we need to think that now. Double parking we now see is sometimes because we don’t have enough parking or we have outdated permitted uses. Re: bike lanes, a two-way sidewalk grade bike lane on west side. We are still trying to figure out the connections from American legion to Cummins highway. We appreciate feedback on that.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bus",
+        "Parking",
+        "Bikes",
+        "Displacement",
+        "Affordability",
+        "Urgency",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p105-1",
+      "row": 105,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Questions: appreciate the history and I support the middle lane to enhance franklin park, etc. what happens to the property values and displacement that will be produced? What mitigation do you have in mind (many cheers). I am for it: I live here and am concerned about my children’s safety. And in favor of the trees. Happy Supermarket rep (Francisco): I am more concerned about how it will impact everyone else (my shop, neighbors shops, etc.) we are concerned about residents and the impacts.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Parking",
+        "Safety",
+        "Displacement",
+        "Gentrification",
+        "Representation"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p105-2",
+      "row": 105,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Next: I live on Cummins hwy: I really like it and want to congratulate Mr. Eng. You guys responded to my concerns. Mattapan Sq: the parking design is better. I’d like to ask the Mayor: how is my son, who works for the city afford to live in the city?",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Reliability",
+        "Parking",
+        "Affordability",
+        "Trust",
+        "Neighborhood identity"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p106",
+      "row": 106,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Responses: Mayor: displacement is the root of everything; it is why we are having this conversation here and elsewhere in Boston. It can’t be that the only two choices are disinvestment or displacement. We know this has been the experience historically; city-wide this has to be top priority. City has first anti-displacement plan to preserve housing permanently. There is a lot we have to do. On BHA we have two: businesses; we want property value gains to go to the property owner..Chris O on Morningstar: we need the block-by-block feedback to ensure the details are working for everybody.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Displacement",
+        "Affordability",
+        "Gentrification",
+        "Trust",
+        "Equity",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p107-1",
+      "row": 107,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Next Qs: logical one: who are the people that have been spoken to? Everyone I have spoken to is a resounding no. Whoever did that survey it was fundamentally flawed. Why not recommission the survey? We would much prefer a railway, not bus lane. 2nd question: have you conducted a feasibility of the rail? Mayor Wu: why are you against the center-lane bus lane? Columbus Ave (where the last centerlane bus lane in Boston was built) is dangerous. How are the kids gonna get on the bus? We are not slow-minded, you have not thought that through.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bus",
+        "Rail",
+        "Reliability",
+        "Representation",
+        "Funding",
+        "Evidence"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p107-3",
+      "row": 107,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: I am the 4001st person: You have not considered other ideas. Look at TransitX.com. All of these places are looking at the state of the art that is convenient, safe and renewable. This is privately financed.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Safety",
+        "Responsibility"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p108",
+      "row": 108,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Response: Mayor Wu: it cannot look or feel like Columbus Ave. That will not work here and we cannot have that, it’s not acceptable. The T will say more. All bus stops will have traffic lights for the cross walk. And she explained the simple logic: center-running bus lanes will not increase the number of lanes to cross for a round trip…). Phil Eng: also emphasized that every bus stop will be signalized. Frequency with which we will be able to run buses will also reduce need to rush. And crossings will be shorter on average. This project does not preclude rail; but we don’t have that money now. Regarding the survey: there is a detailed report that reports how the information was collected.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bus",
+        "Rail",
+        "Reliability",
+        "Traffic",
+        "Safety",
+        "Representation",
+        "Funding",
+        "Evidence",
+        "Urgency"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p110-1",
+      "row": 110,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Next Qs: I am not in favor of this, have never been in favor of it. My concern is access to center bus lane. The other thing: you forgot the Church (near Grove Hall), we are almost like Morningstar. Putting the bus in the middle lane is not a good idea. Cummins Av and American Legion have been nightmares. There is nowhere for us to park. The center lane. We are going to lose lives and lose kids; no more bike lanes.. We are here for Ed Brook who fought so we can have that transportation in our community; let’s take a look at where we have come from and where we are now. My question: as we move forward with the bus lane and beautification, how long is it going to take?",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bus",
+        "Parking",
+        "Bikes",
+        "Representation",
+        "Urgency",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p110-2",
+      "row": 110,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: I look at Beacon, I look at Comm Ave. now we have the opportunity for something new, different, we need to ask ourselves what do we need to do to make it better? We can sit down and help them make it better or we can continue to argue and get nothing out of it. If you think you can’t cross the street, look at Comm Ave and Beacon St..",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Safety",
+        "Displacement",
+        "Affordability",
+        "Urgency"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p110-3",
+      "row": 110,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: thanks to the whole crew for being here. This is not a perfect project; we’ve never had a perfect project, but it’s a good project b/c it addresses: safety, accessibility and reliability.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Reliability",
+        "Safety",
+        "Accessibility",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p110-4",
+      "row": 110,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Comment/not question: from 2020-2024, you asked these questions when we were in pandemic. I did not care about BHA during the pandemic. 4000 is not enough to understand the 400K people. We are here for the community; so.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Representation"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p110-6",
+      "row": 110,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: also about the crime, etc. personal appeal to Mayor to support the project: meet with our team to build our facility.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p111",
+      "row": 111,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Bishop: before we leave, all opposed, please stand. Keep decorum in the sanctuary, please.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p112-2",
+      "row": 112,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: about “podways”… are you receptive to change if something is better?",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p112-4",
+      "row": 112,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: process being done during covid; that was Columbus Ave. our voices were not heard b/c we were worried about other things. Other than these four meetings: what level of listening and uplifting our voices will happen so we can understand other modes; urban heat island and particulates – why a bus – why can’t we have electrification? Urban heat island is being ignored. Maybe bike lanes on secondary roads, not on BHA (put them on secondary roads); sample size too small.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bus",
+        "Reliability",
+        "Bikes",
+        "Engagement"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p113",
+      "row": 113,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Responses: electrifying Franklin Line and working towards electric buses.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bus"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p114",
+      "row": 114,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Next Qs: I am disappointed about this project and the response to information. Car infrastructure has failed. What are you doing until 2028. City is not following through on its climate pledges. Congestion pricing, etc.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Traffic",
+        "Trust"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p115",
+      "row": 115,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Response: enforcement in the meantime, is the city need and responsibility. Education is important. This administration is investing in the MBTA and we are working towards decarbonization wherever we can.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Trust",
+        "Responsibility"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p116-2",
+      "row": 116,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: this has been exhausting and seems to be insulting: different neighborhoods are getting different treatment. Eastie can easily cancel its bike lanes and we can’t cancel this when the consensus is no.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bikes",
+        "Displacement",
+        "Affordability",
+        "Neighborhood identity"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p116-3",
+      "row": 116,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Q: this has been an issue for over 50 years. Why don’t you answer questions from our community. Why can’t you beautify what we already have? Why can’t we have express buses with the current bus stops with express lane during rush hour. What are you going to do to the displaced.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bus",
+        "Displacement",
+        "Affordability",
+        "Representation"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-10-p117",
+      "row": 117,
+      "thread": "Community meeting at Morning Star Baptist Church",
+      "text": "Wu response: what happened in East Boston, a community planning process at the end of the process, decision was to put the bike lane into the future and project went to MPO to do the project right. East Boston did not have the money, so that is what happened. Here, we have the funding in hand for public transit improvements and if we don’t want to build it, this money will not come back. We will only do this if it meets the goals. This is not comparable to Eastie. For beautification: the entire citywide budget for beautification is the cost of this project. This is the scale of money available. It won’t happen. It’s a huge opportunity. Re: express buses: as we revamp the bus system, we are reviewing schedules developed years ago. On corridors like this, first and foremost we need to improve the service of existing bus routes. 20K riders begin in this corridor; faster service requires this project – that’s the point.",
+      "author": "Notes by CZ",
+      "date": "2026-09-10",
+      "topics": [
+        "Bus",
+        "Bikes",
+        "Representation",
+        "Funding",
+        "Future planning"
+      ],
+      "kind": "meeting",
+      "source": "BHA town meeting_CZ.docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p30",
+      "row": 30,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Q (note card): \"How will you integrate enforcement, both automated as well as traffic enforcers? … The MBTA is placing automated camera enforcement programs on the SL4 and SL5. Why not put those on the 28 now?\"",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Traffic",
+        "Trust",
+        "Urgency"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p31",
+      "row": 31,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Lindsay H: The MBTA is starting automated camera enforcement on selected routes first. She said buses are dispatched from multiple garages, and they needed somewhere to begin, but the intent is to expand automated enforcement to other corridors/bus lanes over time.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Trust"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p32",
+      "row": 32,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Q (note card): \"How are you going to reduce the congestion for drivers? It takes me 20 minutes from Morton Street to the library currently. How is one lane going to benefit traffic? How many lights and stops for one-lane drivers?\"",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Traffic",
+        "Displacement",
+        "Affordability"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p33",
+      "row": 33,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Andrew McFarlane, MBTA project staff, said one of the major changes in the revised design is restoring two general-purpose lanes in both directions through most of the corridor and upgrading traffic signals. The mayor then said that the vast majority of the corridor would have two car lanes on each side in addition to the center bus lanes. Only limited sections would narrow to one lane because of medians, parking, drop-off needs, or other space constraints.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Parking",
+        "Traffic",
+        "Trust",
+        "Representation",
+        "Media framing"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p34",
+      "row": 34,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Q (note card): \"How will businesses stay open, accessible during construction?\"",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Accessibility",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p35",
+      "row": 35,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "There was also a question about a block-by-block parking inventory / feasibility study.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Parking"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p36",
+      "row": 36,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "City staff said they were developing a business-support/coordination plan and would have a dedicated team working with businesses before and during construction. They said non-negotiables included clear signage, safe access to businesses, keeping sidewalks clean, and not leaving construction vehicles blocking storefronts overnight. They also said they wanted one-on-one conversations with businesses about conditions directly in front of each location.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Safety",
+        "Trust",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p37",
+      "row": 37,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Q (note card): Why are fewer bus stops considered better/safer? MBTA project staff said that stop placement had been reviewed over several years and they were trying to balance ridership, important destinations, connections, walking access, parking, traffic, and faster bus travel.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Parking",
+        "Traffic",
+        "Safety",
+        "Trust",
+        "Evidence",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p38",
+      "row": 38,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Mattapan resident supported the project and described herself as a mother, grandmother, cyclist, driver, and transit rider. She said her son has to leave almost an hour early just to travel a relatively short distance on the 28 and get to school on time. She talked about double/triple parking, being stuck behind buses, and constantly reconsidering how to travel safely. She thanked the city for continuing to engage residents but also stressed that people who have lived in Mattapan, Dorchester, and Roxbury for generations need to benefit from the improvements without being displaced (some booing)",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Parking",
+        "Traffic",
+        "Safety",
+        "Bikes",
+        "Displacement",
+        "Trust",
+        "Engagement",
+        "Representation",
+        "Neighborhood identity",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p39",
+      "row": 39,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Roxbury community organization representative talked about the need for transportation without displacement. Said residents should actually benefit from the investment. Raised concerns about longer walks for elders if bus stops are consolidated. Was glad to hear that a business-support fund was being discussed. Also raised the issue of construction itself creating access problems and other quality of life impacts.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Accessibility",
+        "Displacement",
+        "Representation",
+        "Equity",
+        "Funding",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p40",
+      "row": 40,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "State Rep. Chynah Tyler: Said she wanted the city to ask first before presenting what it wanted to see. She raised concerns about businesses that had already struggled or closed during other construction projects and talked about the need for real business-relief funding. She also raised concerns about over-enforcement in Roxbury and what increased traffic/parking enforcement could mean for residents.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Parking",
+        "Traffic",
+        "Trust",
+        "Representation",
+        "Funding",
+        "Access",
+        "Responsibility"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p41",
+      "row": 41,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Q (Miniard Culpepper): As part of the federal funding process, the project had to identify a locally preferred alternative. He asked what public-input process the city/MBTA relied on when making that claim in the application. He also asked whether the MBTA would commit to a feasibility study for an Orange Line extension from Ruggles to Mattapan Square.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Trust",
+        "Neighborhood identity",
+        "Funding"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p42",
+      "row": 42,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "MBTA said the project had started as a narrower bus project, but through engagement the agencies heard that the corridor needed a broader investment. He said the federal funding opportunity was pursued after the project grew. On rail, he said the Orange Line request would be placed into the broader transportation-planning/programming process. His argument was that larger rail projects are long-term, while the current project is something the MBTA believes it can deliver sooner.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Rail",
+        "Parking",
+        "Displacement",
+        "Affordability",
+        "Trust",
+        "Engagement",
+        "Equity",
+        "Funding",
+        "Future planning",
+        "Responsibility"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p43",
+      "row": 43,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Stephanie Everett said one of the biggest things she had heard across the meetings was lack of communication. She said the current process reminded her of the old 28X effort. She called for an impact report that would clearly explain what would happen and said information should be brought directly to residents. Also talked about transportation investment and gentrification/displacement.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Safety",
+        "Displacement",
+        "Affordability",
+        "Gentrification",
+        "Engagement",
+        "Representation",
+        "Equity"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p44",
+      "row": 44,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Erin Murphy: Said she lives near BHA and was there mostly to listen. She gave up her time so residents could continue speaking.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Representation"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p45",
+      "row": 45,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Brian Worrell: Said everyone agrees BHA needs safer conditions, better transit and investment, but said that city improvements should not depend on agreeing to the center-running bus lane. He asked why not other possible/immediate measures, including sidewalks, crossings, lighting, bus-stop upgrades, transit-signal priority, and express bus service while protecting access for seniors and people with disabilities. He said there were more than 2,000 signatures on a petition opposing the center-running bus lane. He also said that the city already had roughly $18 million that could be used as a first phase for less controversial improvements like sidewalks, crossings, lighting and bus stops.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Safety",
+        "Accessibility",
+        "Trust",
+        "Equity",
+        "Funding",
+        "Access",
+        "Media framing"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p46",
+      "row": 46,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Mayor responded, saying that using the $18 million separately now could ultimately cost more because the city might improve/paint/rebuild things and then have to tear them up when the full roadway reconstruction happens.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Trust",
+        "Funding",
+        "Urgency"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p47",
+      "row": 47,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "State Rep. Chris Worrell: Said he regularly uses a longstanding BHA business and that the owners tell him they do not want the center-running bus lane and have not had anyone come directly into the business to discuss it.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Access",
+        "Responsibility"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p48",
+      "row": 48,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Q: Is the proposed small-business support/mitigation fund new money, or is it money already allocated to the transportation project?",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Funding",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p49",
+      "row": 49,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "The mayor said they were not talking about taking money away from the transportation funding. She said the city and state officials were discussing ways to create additional funding/resources for businesses on top of the transportation money.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Trust",
+        "Funding",
+        "Access",
+        "Responsibility"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p50",
+      "row": 50,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Q: What about all the earlier studies and planning efforts on BHA? Were those actually considered?",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p51",
+      "row": 51,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Presenters said the corridor has been studied for years and that one of the challenges has been trying to balance competing needs. They said future rail conversations remain possible, but the current corridor/bus project is something they believe can be delivered now.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Rail",
+        "Parking",
+        "Displacement",
+        "Affordability",
+        "Urgency",
+        "Future planning"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p52",
+      "row": 52,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Q (note card): How will double parking along BHA / Mattapan Square be mitigated? It would require both enforcement and better curb design.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Parking",
+        "Neighborhood identity"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p53",
+      "row": 53,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Q (note card): How will snow affect street parking / how will snow be handled? Project staff said snow operations are something that has to be incorporated into the final design and that city staff responsible for snow removal are part of the design discussions.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Parking",
+        "Trust",
+        "Responsibility"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p54",
+      "row": 54,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Q (note card): When will the project break ground? The larger timeline discussed was construction around 2028, after additional design work and public engagement.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Engagement"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p55",
+      "row": 55,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Coalition speaker: In support of addressing current unsafe conditions and said safety improvements should benefit everyone using the corridor, not only people in cars. She said improving bus service now and pursuing an Orange Line extension in the future are not mutually exclusive. She mentioned housing affordability/displacement protections and said businesses should have a disruption/impact fund during construction.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Traffic",
+        "Safety",
+        "Displacement",
+        "Affordability",
+        "Funding",
+        "Urgency",
+        "Future planning",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p56",
+      "row": 56,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Boston Cyclists Union speaker: in support of the project, including the center-running bus lane, micromobility/bike infrastructure, trees, and corridor-wide",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Bikes"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p58",
+      "row": 58,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "What happens north of Grove Hall?",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p59",
+      "row": 59,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "What is the actual distance between bus stops?",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p60",
+      "row": 60,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "How are children/seniors supposed to reach those stops?",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Accessibility"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p61",
+      "row": 61,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Which streets/turns will be restricted?",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p62",
+      "row": 62,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Why have affected residents not been directly contacted?",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Representation"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p63",
+      "row": 63,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "When will there be an environmental impact analysis?",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p64",
+      "row": 64,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Project staff said bus-stop spacing is around 1,500 feet in some locations and that they want feedback on specific stop locations. They said the current project limits are Mattapan Square to Grove Hall, although buses will continue beyond the construction area. They acknowledged there would be some left-turn restrictions and said the block-by-block plans are where residents should identify specific problems with those restrictions.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Displacement",
+        "Affordability",
+        "Representation",
+        "Neighborhood identity"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p65",
+      "row": 65,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "A speaker said that the center-running bus lane was already decided before the current engagement (people clapped). She added that center stops may be harder for children, seniors, and people with limited mobility. The city could consider other ways to improve service, including adding buses/routes, without forcing a center-running lane.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Accessibility",
+        "Displacement",
+        "Affordability",
+        "Trust",
+        "Engagement"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p66",
+      "row": 66,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Grace Richardson: Spoke very strongly in favor of the investment/project (many in the room didn't like it; people shouted back at her). She talked about the historical disinvestment of the Black community after Jewish families moved out of Roxbury/Dorchester/Mattapan and said she would not stand by while people stopped an investment the Black community had been waiting for \"all our lives.\" It got heated, and her microphone was taken...",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Reliability",
+        "Representation",
+        "Equity",
+        "Race",
+        "Neighborhood identity",
+        "Delay"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p67",
+      "row": 67,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Question about businesses that depend heavily on curb access. Is there a concrete plan in place before construction, especially around loading, parking, customer access and business survival?",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Parking",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p68",
+      "row": 68,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "City staff said they had already begun meeting with businesses. They also mentioned neighborhood business managers, office hours and coordination across city departments.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Safety",
+        "Trust",
+        "Engagement",
+        "Neighborhood identity",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p69",
+      "row": 69,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Another speaker who runs a nonprofit on the corridor said: Business support needs to be actual funding, not just conversations; The community needs an impact study/report. The city cannot wait two to four years for construction to address problems that exist now. She also asked: Why does the project end where it does? What is the plan to extend improvements farther north? What is the larger traffic-management strategy?",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Reliability",
+        "Traffic",
+        "Trust",
+        "Representation",
+        "Funding",
+        "Urgency",
+        "Delay",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p70",
+      "row": 70,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Project staff said the current project limits were largely based on where the highest concentration of relevant bus service occurs. They said stopping at Grove Hall does not mean nothing can happen farther north later but work beyond that point is not part of this funded project.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Reliability",
+        "Displacement",
+        "Affordability",
+        "Funding"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p71",
+      "row": 71,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "A resident raised concerns that traffic changes on BHA could push cars onto smaller neighborhood streets that are not designed for higher traffic volumes. She talked about crashes, church access, weddings, delivery vehicles, people being unable to stop in front of their homes, Uber/drop-off problems, seniors, people with disabilities, and snow clearance. Her point was basically that the project did not seem adequately designed around seniors and people with mobility limitations.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Parking",
+        "Traffic",
+        "Safety",
+        "Accessibility",
+        "Displacement",
+        "Representation",
+        "Neighborhood identity",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p72",
+      "row": 72,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "A Roxbury resident said the project sounded like the decision had already been made. She also criticized the one-minute speaking limit and said the city has the resources to hold a longer, more accommodating meeting. She said residents are tired of officials saying they want to hear from the community and then making the decision anyway. She was cut off when her time expired.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Trust",
+        "Engagement",
+        "Representation"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p73",
+      "row": 73,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Reggie Ramos, Transportation for Massachusetts: In support of the project. He said that there is an urgent safety problem now and said he did not support returning/losing the federal funding. He said engagement should continue, but the corridor cannot remain unsafe while waiting for perfect consensus.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Reliability",
+        "Safety",
+        "Engagement",
+        "Funding",
+        "Urgency",
+        "Delay"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p74",
+      "row": 74,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Another resident criticized the venue for being difficult for seniors and people using walkers/wheelchairs. He said some seniors may not have attended because the room is not accessible.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Accessibility",
+        "Representation",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p75",
+      "row": 75,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Brianna Miller/city staff said the city could arrange another presentation and could potentially use the nearby senior center for a more accessible meeting/outreach specifically focused on seniors.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Accessibility",
+        "Trust",
+        "Engagement",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p76",
+      "row": 76,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Question/comment comparing BHA with Columbus Avenue: A resident asked whether the project would repeat problems seen with the Columbus Avenue bus-lane project.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Representation"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p77",
+      "row": 77,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Project staff said BHA is different because it is supposed to be a full corridor redesign, not simply a bus-lane installation.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Bus",
+        "Displacement",
+        "Affordability"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p78",
+      "row": 78,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "An elected official said changing behavior was difficult and committed to continued enforcement before construction (the idea is changing the existing parking/traffic \"culture\" on the corridor)",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Parking",
+        "Traffic",
+        "Neighborhood identity"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p79",
+      "row": 79,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "More questions, but the meeting has to end. They have people’s contact information and would follow up.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Engagement"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p80",
+      "row": 80,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "Comment/survey period would remain open until October 14; another public session in November, and more detailed construction/traffic-management information would come once the project design is further along.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Traffic",
+        "Representation",
+        "Evidence"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p81",
+      "row": 81,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "The final message from the city/MBTA was that they wanted to keep refining the design but also did not want to keep postponing safety and transportation improvements that BHA has needed for decades.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Safety",
+        "Trust",
+        "Future planning"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
+    },
+    {
+      "id": "meeting-2026-09-30-p82",
+      "row": 82,
+      "thread": "Town hall at the Albert D. Holland School of Technology",
+      "text": "The meeting had to end because the school needed everyone out of the building before 9 pm.",
+      "author": "Notes by RS",
+      "date": "2026-09-30",
+      "topics": [
+        "Engagement",
+        "Access"
+      ],
+      "kind": "meeting",
+      "source": "BHA Town Hall Notes_RS (1).docx"
     }
   ]
 }

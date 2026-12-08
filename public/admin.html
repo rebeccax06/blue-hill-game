@@ -8,7 +8,8 @@
   </head>
   <body>
     <header>
-      <a href="/" id="back-to-game">← Back to Blue Hill Avenue</a><span>Study settings</span>
+      <a href="/" id="back-to-game">← Back to Blue Hill Avenue</a
+      ><span>Study settings</span>
     </header>
     <span id="signout-tooltip" role="status"></span>
     <main>
@@ -107,7 +108,12 @@
             <button type="button" class="quiet" id="add-question">
               + Add question
             </button>
-            <button type="submit" id="save-questions" aria-live="polite" disabled>
+            <button
+              type="submit"
+              id="save-questions"
+              aria-live="polite"
+              disabled
+            >
               Save questions
             </button>
           </fieldset>
@@ -115,12 +121,18 @@
         </form>
         <section aria-label="Game testing">
           <label class="visibility">
-            <input id="allow-skipping" type="checkbox" role="switch" aria-describedby="allow-skipping-help" />
+            <input
+              id="allow-skipping"
+              type="checkbox"
+              role="switch"
+              aria-describedby="allow-skipping-help"
+            />
             Allow skipping questions
           </label>
           <p class="muted" id="allow-skipping-help">
-            Applies in this browser when you open or reload the game.
-            Jump to any resident or expert. Questions you ask use the game’s dialogue connection. Test sessions are excluded from study collection.
+            Applies in this browser when you open or reload the game. Jump to
+            any resident or expert. Questions you ask use the game’s dialogue
+            connection. Test sessions are excluded from study collection.
           </p>
         </section>
         <button id="logout" class="quiet" type="button">Sign out</button>

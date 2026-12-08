@@ -6,9 +6,22 @@ const index = JSON.parse(
   await readFile(new URL("../public/comment-index.json", import.meta.url)),
 );
 test("all source comments have stable rows and searchable text", () => {
-  assert.equal(index.comments.length, 232);
-  assert.equal(new Set(index.comments.map((c) => c.id)).size, 232);
+  const reddit = index.comments.filter((c) => c.kind === "reddit");
+  assert.equal(reddit.length, 232);
+  assert.equal(
+    new Set(index.comments.map((c) => c.id)).size,
+    index.comments.length,
+  );
   assert.ok(index.comments.every((c) => c.row > 1 && c.text && c.thread));
+});
+test("meeting notes contribute the public Q&A without note-taker commentary", () => {
+  const meetings = index.comments.filter((c) => c.kind === "meeting");
+  assert.deepEqual([...new Set(meetings.map((c) => c.date))].sort(), [
+    "2026-09-10",
+    "2026-09-30",
+  ]);
+  assert.ok(meetings.every((c) => !/\bCZ\b/.test(c.text)));
+  assert.ok(!meetings.some((c) => c.text.startsWith("Improvements:")));
 });
 test("resident evidence reflects relevant topics and questions", () => {
   const matches = relatedComments(index, "Gloria", "rent landlord", 4);

@@ -70,6 +70,7 @@ export async function generate(body, { offline = false } = {}) {
     communityComments: evidence.map((c) => ({
       id: c.id,
       row: c.row,
+      source: c.kind === "meeting" ? `${c.thread}, ${c.date}` : "Reddit",
       text: c.text,
       topics: c.topics,
     })),
@@ -102,7 +103,11 @@ export async function generate(body, { offline = false } = {}) {
   if (kind === "dialogue" && content.experts.includes(speaker)) {
     const answer = await paperDialogue({
       request: (args) =>
-        requestClaude({ key, model: process.env.CLAUDE_MODEL || DEFAULT_MODEL, ...args }),
+        requestClaude({
+          key,
+          model: process.env.CLAUDE_MODEL || DEFAULT_MODEL,
+          ...args,
+        }),
       speaker,
       body,
       block,
@@ -183,7 +188,9 @@ function originAllowed(req) {
 }
 export async function handler(req, res) {
   try {
-    if (await handleSurveyAdmin(req, res, originAllowed, (body) => generate(body)))
+    if (
+      await handleSurveyAdmin(req, res, originAllowed, (body) => generate(body))
+    )
       return;
     if (req.url === "/api/surveys" && req.method === "GET")
       return send(res, 200, await surveyConfig());
@@ -261,7 +268,10 @@ export async function handler(req, res) {
       new URL(req.url, "http://localhost").pathname,
     );
     if (pathname.startsWith("/research/")) {
-      const html = evidencePage(pathname.slice("/research/".length), new URL(req.url, "http://localhost").searchParams);
+      const html = evidencePage(
+        pathname.slice("/research/".length),
+        new URL(req.url, "http://localhost").searchParams,
+      );
       if (!html) return send(res, 404, { error: "Unknown finding." });
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       return res.end(req.method === "HEAD" ? undefined : html);

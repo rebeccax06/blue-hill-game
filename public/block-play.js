@@ -1,12 +1,5 @@
-import { mountPlanViewer } from "./plan-viewer.js";
-const esc = (value) =>
-  String(value ?? "").replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
+import { escapeHtml } from "./escape-html.js";
+import { mountPlanViewer, planForSection } from "./plan-viewer.js";
 // Topic indices refer to the actual section-12 proposal notes; color groups are
 // deliberately kept distinct from individual engineering features.
 export const blockFeatures = [
@@ -105,6 +98,10 @@ export function featuresForBlock(block) {
     };
   });
 }
+function amendmentRow(amendment, chosen, editable) {
+  return `<div class="feature-amendment ${chosen ? "is-chosen" : ""}"><div><strong>${escapeHtml(amendment.name)}</strong><details><summary>Tradeoff</summary><p>${escapeHtml(amendment.tradeoff)}</p></details></div>${editable ? `<button type="button" data-feature-amendment="${amendment.id}" aria-pressed="${chosen}">${chosen ? "Remove ✓" : "Add +"}</button>` : '<span aria-label="Selected commitment">✓</span>'}</div>`;
+}
+
 export function mountBlockPlay(
   root,
   {
@@ -123,30 +120,36 @@ export function mountBlockPlay(
   let active =
     focus == null ? null : features.find((f) => f.id === focus) || null;
   let detailsOpen = !!state.proposalDetailsOpen;
-  root.innerHTML = `<section class="block-play" aria-label="Play this block"><div class="block-play-heading"><div><span class="eyebrow">Your block · ${block.number}</span><h2>${esc(block.title)}</h2></div><span class="proposal-badge">Actual proposal</span></div><p class="micro">Explore your neighborhood in 3D. Drag to orbit, or select a feature to see its proposal notes.</p><div class="game-plan"></div><nav class="block-feature-tabs" aria-label="Explore block features">${features.map((f) => `<button type="button" data-block-feature="${f.id}" aria-pressed="false">${esc(f.label)}</button>`).join("")}</nav><div class="block-feature-card" aria-live="polite"></div><details class="block-plan-source"><summary>Drawing & accuracy</summary><p>Proposal markings follow the original drawing. Buildings use Boston GIS footprints and available 2010 heights, approximately aligned at named intersections. Facades, trees, vehicles, and missing heights are illustrative. Color groups can include several uses. Recommendation markers represent policy choices, not engineered changes.</p><a href="${esc(block.slide)}" target="_blank" rel="noopener">Open extracted slide ${block.page} ↗</a></details></section>`;
-  const viewerBlock =
-    block.number === 12
-      ? {
-          ...block,
-          plan: {
-            ...block.plan,
-            layers: [
-              {
-                id: "platforms",
-                label: "Bus platform near Vesta Road (right side of drawing)",
-                image: "/explorer/assets/section-12-layer-platforms.png",
-                color: "#d7b829",
-                pixels: 2547,
-              },
-              ...block.plan.layers,
-            ],
-          },
-        }
-      : block;
+  root.innerHTML = `<section class="block-play" aria-label="Play this block">
+      <div class="block-play-heading">
+        <div>
+          <span class="eyebrow">Your block · ${block.number}</span>
+          <h2>${escapeHtml(block.title)}</h2>
+        </div>
+        <span class="proposal-badge">Actual proposal</span>
+      </div>
+      <p class="micro">Explore your neighborhood in 3D. Drag to orbit, or select a feature to see its proposal notes.</p>
+      <div class="game-plan"></div>
+      <nav class="block-feature-tabs" aria-label="Explore block features">${features.map((f) => `<button type="button" data-block-feature="${f.id}" aria-pressed="false">${escapeHtml(f.label)}</button>`).join("")}
+      </nav>
+      <div class="block-feature-card" aria-live="polite"></div>
+      <details class="block-plan-source">
+        <summary>Drawing & accuracy</summary>
+        <p>Proposal markings follow the original drawing. Buildings use Boston GIS footprints and available 2010 heights, approximately aligned at named intersections. Facades, trees, vehicles, and missing heights are illustrative. Color groups can include several uses. Recommendation markers represent policy choices, not engineered changes.</p>
+        <a href="${escapeHtml(block.slide)}" target="_blank" rel="noopener">Open extracted slide ${block.page} ↗</a>
+      </details>
+    </section>`;
+  const viewerBlock = {
+    ...block,
+    plan: planForSection(
+      block,
+      "Bus platform near Vesta Road (right side of drawing)",
+    ),
+  };
   const viewer = root.querySelector(".game-plan");
   const card = root.querySelector(".block-feature-card");
   const editable = !state.frozen && state.stage === "final";
-  function show(feature, highlight = true) {
+  function showFeature(feature, highlight = true) {
     const previousDetails = card.querySelector(".feature-detail");
     if (previousDetails) detailsOpen = previousDetails.open;
     active = feature;
@@ -181,19 +184,36 @@ export function mountBlockPlay(
     const commitments = feature.amendments.filter(
       (id) => editable || ids.includes(id),
     );
-    card.innerHTML = `<p class="proposal-fact">${esc(feature.summary)}</p><details class="feature-detail" ${detailsOpen ? "open" : ""}><summary>Proposal details</summary><p>${esc(block.topics[feature.topic].text)}</p>${block.number === 12 && feature.id === "bus" ? "<p>The visible platform is the long yellow island on the right. Green on the left is the bike path; the second platform described in the notes is beyond this drawing.</p>" : ""}</details>${availablePeople.length ? `<div class="feature-people">${availablePeople.map((name) => `<button type="button" data-feature-person="${name}">${state.stage === "interview" ? "Draft a question" : `Ask ${esc(name)}`} ↗</button>`).join("")}</div>` : ""}${
-      commitments.length
-        ? `<div class="feature-changes">${commitments
-            .map((id) => {
-              const a = content.amendments.find((a) => a.id === id),
-                chosen = ids.includes(id);
-              return `<div class="feature-amendment ${chosen ? "is-chosen" : ""}"><div><strong>${esc(a.name)}</strong><details><summary>Tradeoff</summary><p>${esc(a.tradeoff)}</p></details></div>${editable ? `<button type="button" data-feature-amendment="${id}" aria-pressed="${chosen}">${chosen ? "Remove ✓" : "Add +"}</button>` : '<span aria-label="Selected commitment">✓</span>'}</div>`;
-            })
-            .join(
-              "",
-            )}${editable ? `<p class="micro">${ids.length} of 2 commitments · Confirm in your recommendation.</p>` : ""}</div>`
-        : ""
-    }`;
+    const peopleButtons = availablePeople
+      .map((name) => {
+        const label =
+          state.stage === "interview"
+            ? "Draft a question"
+            : `Ask ${escapeHtml(name)}`;
+        return `<button type="button" data-feature-person="${name}">${label} ↗</button>`;
+      })
+      .join("");
+    const amendmentRows = commitments
+      .map((id) => {
+        const amendment = content.amendments.find((item) => item.id === id);
+        return amendmentRow(amendment, ids.includes(id), editable);
+      })
+      .join("");
+    const count = editable
+      ? `<p class="micro">${ids.length} of 2 commitments · Confirm in your recommendation.</p>`
+      : "";
+    const platformNote =
+      block.number === 12 && feature.id === "bus"
+        ? "<p>The visible platform is the long yellow island on the right. Green on the left is the bike path; the second platform described in the notes is beyond this drawing.</p>"
+        : "";
+    card.innerHTML = `<p class="proposal-fact">${escapeHtml(feature.summary)}</p>
+      <details class="feature-detail" ${detailsOpen ? "open" : ""}>
+        <summary>Proposal details</summary>
+        <p>${escapeHtml(block.topics[feature.topic].text)}</p>
+        ${platformNote}
+      </details>
+      ${peopleButtons ? `<div class="feature-people">${peopleButtons}</div>` : ""}
+      ${amendmentRows ? `<div class="feature-changes">${amendmentRows}${count}</div>` : ""}`;
     const details = card.querySelector(".feature-detail");
     details.addEventListener("toggle", () => {
       if (!details.isConnected) return;
@@ -226,8 +246,10 @@ export function mountBlockPlay(
           : `Source color group: ${viewerBlock.plan.layers.find((l) => l.id === layer)?.label || layer}`;
       if (layer === active?.layer || layer === "all") return;
       const feature =
-        layer === "red" ? features[1] : features.find((f) => f.layer === layer);
-      if (feature) show(feature, false);
+        layer === "red"
+          ? features.find((feature) => feature.id === "parking")
+          : features.find((f) => f.layer === layer);
+      if (feature) showFeature(feature, false);
     },
   });
   root
@@ -235,17 +257,17 @@ export function mountBlockPlay(
     .forEach(
       (b) =>
         (b.onclick = () =>
-          show(
+          showFeature(
             active?.id === b.dataset.blockFeature
               ? null
               : features.find((f) => f.id === b.dataset.blockFeature),
           )),
     );
-  show(active);
+  showFeature(active);
   if (selectedAmendments?.length) {
     const markers = document.createElement("div");
     markers.className = "plan-policy-markers";
-    markers.innerHTML = `<span class="eyebrow">Your policy commitments</span>${selectedAmendments.map((id) => `<span>✓ ${esc(content.amendments.find((a) => a.id === id)?.name)}</span>`).join("")}`;
+    markers.innerHTML = `<span class="eyebrow">Your policy commitments</span>${selectedAmendments.map((id) => `<span>✓ ${escapeHtml(content.amendments.find((a) => a.id === id)?.name)}</span>`).join("")}`;
     viewer.querySelector(".plan-canvas-wrap").after(markers);
   }
   return dispose;

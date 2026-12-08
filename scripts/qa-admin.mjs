@@ -25,10 +25,17 @@ await writeFile(process.env.SURVEY_CONFIG_PATH, JSON.stringify(config));
 process.env.CLAUDE_API_KEY = "browser-qa";
 const networkFetch = globalThis.fetch;
 globalThis.fetch = async (url, init) => {
-  if (url !== "https://api.anthropic.com/v1/messages") return networkFetch(url, init);
+  if (url !== "https://api.anthropic.com/v1/messages")
+    return networkFetch(url, init);
   const input = JSON.parse(JSON.parse(init.body).messages[0].content);
   const passage = input.passages[0];
-  const text = JSON.stringify([{ text: "Here is a passage about housing.", source: passage.id, quote: passage.text.slice(0, 75) }]);
+  const text = JSON.stringify([
+    {
+      text: "Here is a passage about housing.",
+      source: passage.id,
+      quote: passage.text.slice(0, 75),
+    },
+  ]);
   return Response.json({ content: [{ type: "text", text }] });
 };
 const { handler } = await import("../server.mjs");
@@ -290,13 +297,21 @@ try {
   assert.equal(await evaluate('localStorage.getItem("bha-game-v1")'), null);
   await command("Page.navigate", { url: origin + "/admin" });
   await wait('document.querySelector("#settings")?.hidden === false');
-  assert.equal(await evaluate('document.querySelector("#allow-skipping").checked'), true);
+  assert.equal(
+    await evaluate('document.querySelector("#allow-skipping").checked'),
+    true,
+  );
   await click("#allow-skipping");
   await click("#back-to-game");
   await wait('!!document.querySelector("[data-action=begin]")');
   await click("[data-action=begin]");
   await wait('!!document.querySelector("form[data-submit=survey]")');
-  assert.equal(await evaluate('!!document.querySelector("[data-action=test-skip-survey]")'), false);
+  assert.equal(
+    await evaluate(
+      '!!document.querySelector("[data-action=test-skip-survey]")',
+    ),
+    false,
+  );
   await command("Page.navigate", { url: origin + "/admin" });
   await wait('document.querySelector("#settings")?.hidden === false');
   await command("Page.addScriptToEvaluateOnNewDocument", {
@@ -340,13 +355,20 @@ try {
   );
   await evaluate('localStorage.setItem("bha-admin-allow-skipping", "on")');
   await click("#back-to-game");
-  await wait('location.pathname === "/" && !!document.querySelector("[data-action=exit-test-play]")');
-  assert.equal(await evaluate(`(() => {
+  await wait(
+    'location.pathname === "/" && !!document.querySelector("[data-action=exit-test-play]")',
+  );
+  assert.equal(
+    await evaluate(`(() => {
     document.querySelector("[data-action=exit-test-play]").click();
     return localStorage.getItem("bha-admin-allow-skipping");
-  })()`), null);
+  })()`),
+    null,
+  );
   await command("Page.navigate", { url: origin + "/" });
-  await wait('!!document.querySelector("form[data-submit=survey]") && !document.querySelector("[data-action=exit-test-play]")');
+  await wait(
+    '!!document.querySelector("form[data-submit=survey]") && !document.querySelector("[data-action=exit-test-play]")',
+  );
   assert.deepEqual(errors, []);
   console.log(
     "Admin browser QA passed: login, collection, survey editing and persistence, sign-out protection, desktop/mobile layouts.",

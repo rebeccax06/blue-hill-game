@@ -3,3 +3,6 @@ info/
 public/vendor/
 public/explorer/
 package-lock.json
+data/neighborhood/buildings.json
+data/neighborhood/streets.json
+public/comment-index.json
